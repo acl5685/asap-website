@@ -9,7 +9,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      # action-hosting-deploy is still on its latest (v0.10.0 via @v0) and remains node20 upstream;
+      # @v0 floats so it will auto-adopt a node24 release when the maintainers ship one.
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
