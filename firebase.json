@@ -4,9 +4,17 @@
     "public": ".",
     "ignore": [
       "firebase.json",
-      ".firebase",
-      ".claude",
-      ".firebaserc"
+      "**/.*",
+      ".git/**",
+      ".github/**",
+      ".firebase/**",
+      ".claude/**",
+      ".impeccable/**",
+      "design-motion-principles/**",
+      "impeccable-style-universal/**",
+      "taste-skill-main/**",
+      "**/*.md",
+      "DVIBE APPSimpeccable-results.json"
     ],
     "headers": [
       {

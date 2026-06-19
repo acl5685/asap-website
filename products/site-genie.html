@@ -63,20 +63,99 @@
     max-width: 68ch;
   }
 
-  /* Coming-soon banner */
-  .waitlist-banner {
+  /* Help-shape interactive card (replaces static banner) */
+  .shape-card {
     margin-top: 28px;
-    padding: 16px 22px;
-    background: color-mix(in srgb, #f4c430 14%, white);
-    border: 1.5px dashed color-mix(in srgb, #d4a020 50%, transparent);
-    border-radius: 10px;
-    font-size: 0.92rem;
+    padding: 24px 26px;
+    background: #fff;
+    border: 1px solid var(--p-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .shape-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8a6b00;
+    margin-bottom: 14px;
+  }
+  .shape-card__badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #d4a020;
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+  .shape-card__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    color: var(--p-dark);
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .shape-card__sub {
+    font-size: 0.9rem;
+    color: var(--p-text-dim);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .shape-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .shape-chip {
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--p-text);
+    background: #fff;
+    border: 1.5px solid var(--p-border);
+    border-radius: 50px;
+    padding: 9px 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .shape-chip::before {
+    content: '+';
+    font-weight: 700;
+    color: var(--p-muted);
+    font-size: 0.95em;
+    line-height: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .shape-chip:hover {
+      border-color: color-mix(in srgb, var(--p-primary) 45%, var(--p-border));
+      color: var(--p-dark);
+    }
+  }
+  .shape-chip:active { transform: scale(0.96); }
+  .shape-chip.is-selected {
+    background: color-mix(in srgb, var(--p-primary) 12%, white);
+    border-color: var(--p-primary);
+    color: var(--p-dark);
+    font-weight: 600;
+  }
+  .shape-chip.is-selected::before { content: '✓'; color: var(--p-mid); }
+  .shape-card__feedback {
+    display: none;
+    margin-top: 16px;
+    font-size: 0.9rem;
     color: var(--p-text);
     line-height: 1.5;
   }
-  .waitlist-banner strong {
-    color: #b07410;
-    font-weight: 700;
+  .shape-card__feedback.show { display: block; }
+  .shape-card__feedback strong { color: var(--p-mid); font-weight: 700; }
+  .shape-card__feedback a {
+    color: var(--p-mid);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
   }
 
   /* Compare two-column */
@@ -145,22 +224,31 @@
     flex-shrink: 0;
   }
 
-  /* Audience pill row */
-  .audience-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  /* Three audiences (mirrors fence-genie pattern) */
+  .audiences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
-  .audience-pill {
-    padding: 10px 22px;
-    border: 1.5px solid var(--p-primary);
-    border-radius: 50px;
-    background: #fff;
-    color: var(--p-dark);
+  @media (max-width: 880px) { .audiences { grid-template-columns: 1fr; } }
+  .audience {
+    padding: 26px 28px;
+    background: color-mix(in srgb, var(--p-primary) 8%, white);
+    border-top: 3px solid var(--p-primary);
+    border-radius: 10px;
+  }
+  .audience h3 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 0.92rem;
-    letter-spacing: -0.005em;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    color: var(--p-dark);
+    margin-bottom: 8px;
+  }
+  .audience p {
+    font-size: 0.9rem;
+    color: var(--p-text-dim);
+    line-height: 1.6;
   }
 </style>
 </head>
@@ -196,20 +284,27 @@
     <section class="hero">
       <div class="container">
         <div class="hero__inner">
-          <div class="status-pill status-pill--dev">
-            <span class="status-pill__dot"></span>
-            In Development
-          </div>
           <p class="hero__pace">The New Pace of Progress</p>
           <h1>Find the Right Site — <em>Before Your Competitors Do.</em></h1>
           <p class="hero__sub">Site Genie uses AI and spatial intelligence to analyze zoning, parcel data, and development feasibility — surfacing the best sites instantly so developers can move faster and make smarter decisions.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#waitlist">Join the Waitlist</a>
+            <a class="btn btn--primary" href="#" data-waitlist-open>Join the Waitlist</a>
             <a class="btn btn--outline" href="#features">See planned features</a>
           </div>
 
-          <div class="waitlist-banner">
-            <strong>Coming Soon</strong> — Site Genie is currently in development. Join the waitlist to be first to access early access and pilot pricing.
+          <div class="shape-card" id="shape">
+            <span class="shape-card__badge"><span class="shape-card__badge-dot"></span>In development — you can steer it</span>
+            <h3 class="shape-card__title">What would make Site Genie a must-have for your team?</h3>
+            <p class="shape-card__sub">Tap what matters most. We're building the roadmap around what real users need first.</p>
+            <div class="shape-chips" role="group" aria-label="Feature priorities">
+              <button type="button" class="shape-chip">AI site scoring</button>
+              <button type="button" class="shape-chip">Zoning compatibility</button>
+              <button type="button" class="shape-chip">Flood &amp; utility overlays</button>
+              <button type="button" class="shape-chip">Feasibility analysis</button>
+              <button type="button" class="shape-chip">Portfolio comparison</button>
+              <button type="button" class="shape-chip">Demographics &amp; transit</button>
+            </div>
+            <p class="shape-card__feedback" id="shape-feedback" aria-live="polite"></p>
           </div>
 
           <div class="promise">
@@ -268,7 +363,7 @@
           <div class="feature-pill fade-up" style="transition-delay:80ms"><span class="feature-pill__dot"></span><span>Spatial overlays: utilities, flood zones, transit, demographics</span></div>
           <div class="feature-pill fade-up" style="transition-delay:120ms"><span class="feature-pill__dot"></span><span>Development feasibility assessments with clear outputs</span></div>
           <div class="feature-pill fade-up" style="transition-delay:160ms"><span class="feature-pill__dot"></span><span>Portfolio-level site comparison and shortlisting tools</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:200ms"><span class="feature-pill__dot"></span><span>Seamless integration with Zone Genie and ASAP platform</span></div>
+          <div class="feature-pill fade-up" style="transition-delay:200ms"><span class="feature-pill__dot"></span><span>Seamless integration with other ASAP platform products</span></div>
         </div>
       </div>
     </section>
@@ -277,18 +372,24 @@
     <section class="section" id="audiences">
       <div class="container">
         <div class="section__head fade-up">
-          <p class="eyebrow">Who it's built for</p>
-          <h2>Anyone whose job depends on picking the right parcel.</h2>
-          <p>Six core audiences live in feasibility analysis. Site Genie is being designed so each of them can pull the answer they need without re-learning the tool.</p>
+          <p class="eyebrow">Three audiences, one tool</p>
+          <h2>Built for everyone in the land-deal chain.</h2>
+          <p>Site Genie isn't a developer tool with brokers and cities bolted on. Each of the three sides has a view designed for it — same spatial intelligence, different vantage points on the same parcel.</p>
         </div>
 
-        <div class="audience-pills fade-up">
-          <span class="audience-pill">Real Estate Developers</span>
-          <span class="audience-pill">Site Selectors</span>
-          <span class="audience-pill">Capital Planners</span>
-          <span class="audience-pill">Urban Planners</span>
-          <span class="audience-pill">Municipal Teams</span>
-          <span class="audience-pill">Investment Teams</span>
+        <div class="audiences">
+          <div class="audience fade-up">
+            <h3>Real Estate Developers</h3>
+            <p>Acquisitions teams and independent developers picking parcels to buy — multifamily, industrial, retail, mixed-use.</p>
+          </div>
+          <div class="audience fade-up" style="transition-delay:80ms">
+            <h3>Site Selectors &amp; Brokers</h3>
+            <p>Commercial brokers, industrial site consultants, and ROI analysts who hunt parcels on behalf of their clients.</p>
+          </div>
+          <div class="audience fade-up" style="transition-delay:160ms">
+            <h3>Cities &amp; Economic Development</h3>
+            <p>Municipal teams marketing parcels to attract investment — know what's developable on your land before pitching it.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -299,19 +400,74 @@
         <div class="cta__inner fade-up">
           <p class="eyebrow">Join the waitlist</p>
           <h2>Be first when Site Genie opens up.</h2>
-          <p>Early-access partners get pilot pricing and shape the product roadmap. If you're a developer, site selector, or planning team that wants in, drop your email below.</p>
+          <p>Early-access partners get pilot pricing and shape the product roadmap. If you're a developer, site selector, or planning team that wants in, join the waitlist and tell us what matters most.</p>
 
-          <form class="cta__form" id="sg-form" novalidate>
-            <input type="email" required placeholder="you@yourfirm.com" aria-label="Work email" autocomplete="email">
-            <button type="submit" class="btn btn--primary">Join the Waitlist →</button>
-          </form>
+          <div class="cta__actions">
+            <button type="button" class="btn btn--primary" data-waitlist-open>Join the Waitlist →</button>
+          </div>
           <p class="cta__note">We'll only contact you about Site Genie. No newsletter, no general updates.</p>
-          <p class="cta__success" id="sg-success">✓ You're on the waitlist. We'll be in touch when early access opens.</p>
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- ═══ WAITLIST MODAL ═══════════════════════════════════════════ -->
+  <style>
+  .modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; }
+  .modal.open { display: flex; }
+  .modal__backdrop { position: absolute; inset: 0; background: rgba(18, 36, 22, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: modal-fade 220ms var(--ease-out); }
+  .modal__dialog { position: relative; width: 100%; max-width: 480px; background: #fff; border-radius: 18px; padding: clamp(28px, 4vw, 40px); box-shadow: 0 24px 70px rgba(20, 60, 30, 0.30); animation: modal-rise 260ms var(--ease-out); max-height: calc(100vh - 48px); overflow-y: auto; }
+  @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modal-rise { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .modal__backdrop, .modal__dialog { animation: none; } }
+  .modal__close { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; border-radius: 8px; font-size: 1.5rem; line-height: 1; color: var(--p-muted, #6b7785); cursor: pointer; transition: background 160ms var(--ease-out), color 160ms var(--ease-out); }
+  .modal__close:hover { background: #eef4ec; color: var(--p-text, #20271f); }
+  .modal__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; color: var(--p-dark); margin: 6px 0 8px; }
+  .modal__sub { font-size: 0.94rem; color: var(--p-text-dim, #5c6e76); line-height: 1.55; margin-bottom: 22px; }
+  .modal__form { display: flex; flex-direction: column; gap: 18px; text-align: left; }
+  .modal__field { display: flex; flex-direction: column; gap: 9px; }
+  .modal__label { font-size: 0.82rem; font-weight: 600; color: var(--p-text, #20271f); }
+  .modal__label em { font-style: normal; font-weight: 400; color: var(--p-muted, #6b7785); }
+  .modal__field input { width: 100%; font-family: var(--font-body); font-size: 0.95rem; color: var(--p-text, #20271f); background: #f8fbf6; border: 1.5px solid var(--p-border, #dce4e4); border-radius: 10px; padding: 12px 16px; outline: none; transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out); }
+  .modal__field input::placeholder { color: var(--p-muted, #6b7785); }
+  .modal__field input:focus { border-color: var(--p-primary); background: #fff; }
+  #wl-chips { margin-top: 2px; }
+  .modal__submit { width: 100%; margin-top: 4px; padding: 15px 26px; }
+  .modal__note { font-size: 0.78rem; color: var(--p-muted, #6b7785); margin-top: 14px; text-align: center; }
+  .modal__success { display: none; font-size: 0.96rem; color: var(--p-mid); font-weight: 600; line-height: 1.5; text-align: center; padding: 12px 0; }
+  .modal__success.show { display: block; }
+  </style>
+  <div class="modal" id="waitlist-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-waitlist-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="wl-title">
+      <button class="modal__close" type="button" data-waitlist-close aria-label="Close">&times;</button>
+      <p class="eyebrow">Join the waitlist</p>
+      <h2 class="modal__title" id="wl-title">Join the Site Genie waitlist.</h2>
+      <p class="modal__sub">Early-access partners get pilot pricing and help shape the roadmap. Drop your email — and tell us what matters most.</p>
+
+      <form class="modal__form" id="sg-form" novalidate>
+        <label class="modal__field">
+          <span class="modal__label">Contact email</span>
+          <input type="email" name="email" required placeholder="you@email.com" autocomplete="email">
+        </label>
+        <div class="modal__field">
+          <span class="modal__label">What would make Site Genie a must-have? <em>(optional — tap any)</em></span>
+          <div class="shape-chips" id="wl-chips" role="group" aria-label="Feature priorities">
+            <button type="button" class="shape-chip">AI site scoring</button>
+            <button type="button" class="shape-chip">Zoning compatibility</button>
+            <button type="button" class="shape-chip">Flood &amp; utility overlays</button>
+            <button type="button" class="shape-chip">Feasibility analysis</button>
+            <button type="button" class="shape-chip">Portfolio comparison</button>
+            <button type="button" class="shape-chip">Demographics &amp; transit</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary modal__submit">Join the Waitlist →</button>
+      </form>
+      <p class="modal__note">We'll only contact you about Site Genie. No newsletter, no general updates.</p>
+      <p class="modal__success" id="sg-success">✓ You're on the waitlist. We'll be in touch when early access opens.</p>
+    </div>
+  </div>
 
   <!-- ═══ FOOTER ═══════════════════════════════════════════════════ -->
   <footer class="footer">
@@ -343,11 +499,107 @@
     } else {
       document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
     }
+    /* ── Waitlist modal open/close ───────────────────────────── */
+    const wlModal = document.getElementById('waitlist-modal');
+    let wlLastFocus = null;
+    function openWaitlist() {
+      wlLastFocus = document.activeElement;
+      wlModal.classList.add('open');
+      wlModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const firstInput = wlModal.querySelector('input[type=email]');
+      if (firstInput) setTimeout(() => firstInput.focus(), 60);
+    }
+    function closeWaitlist() {
+      wlModal.classList.remove('open');
+      wlModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (wlLastFocus) wlLastFocus.focus();
+    }
+    document.querySelectorAll('[data-waitlist-open]').forEach(el => {
+      el.addEventListener('click', e => { e.preventDefault(); openWaitlist(); });
+    });
+    document.querySelectorAll('[data-waitlist-close]').forEach(el => {
+      el.addEventListener('click', closeWaitlist);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && wlModal.classList.contains('open')) closeWaitlist();
+    });
+
+    /* ── Priority chips (modal chips = source of truth; hero chips mirror + open modal) ── */
+    const selected = [];
+    const feedback = document.getElementById('shape-feedback');
+    const modalChips = wlModal.querySelectorAll('.shape-chip');
+    const heroChips = document.querySelectorAll('#shape .shape-chip');
+    function renderChips() {
+      const paint = c => {
+        const on = selected.indexOf(c.textContent.trim()) !== -1;
+        c.classList.toggle('is-selected', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      };
+      modalChips.forEach(paint);
+      heroChips.forEach(paint);
+      if (feedback) {
+        if (selected.length === 0) {
+          feedback.classList.remove('show'); feedback.innerHTML = '';
+        } else if (selected.length === 1) {
+          feedback.innerHTML = '✓ We\'ll put <strong>' + selected[0] + '</strong> at the top of the roadmap. <a href="#" data-waitlist-open>Join the waitlist to lock it in →</a>';
+          feedback.classList.add('show');
+        } else {
+          feedback.innerHTML = '✓ Building around your top <strong>' + selected.length + ' priorities</strong>. <a href="#" data-waitlist-open>Join the waitlist to lock it in →</a>';
+          feedback.classList.add('show');
+        }
+        feedback.querySelectorAll('[data-waitlist-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openWaitlist(); }));
+      }
+    }
+    function togglePriority(label) {
+      const i = selected.indexOf(label);
+      if (i === -1) selected.push(label); else selected.splice(i, 1);
+      renderChips();
+    }
+    modalChips.forEach(c => c.addEventListener('click', () => togglePriority(c.textContent.trim())));
+    heroChips.forEach(c => c.addEventListener('click', () => {
+      const label = c.textContent.trim();
+      if (selected.indexOf(label) === -1) selected.push(label);
+      renderChips();
+      openWaitlist();
+    }));
+
+    /* ── Submit ──────────────────────────────────────────────── */
     const form = document.getElementById('sg-form');
-    form.addEventListener('submit', e => {
+    const status = document.getElementById('sg-success');
+    const btn = form.querySelector('[type="submit"]');
+    const ENDPOINT = 'https://us-central1-zone-genie.cloudfunctions.net/contactEmail';
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      form.style.display = 'none';
-      document.getElementById('sg-success').classList.add('show');
+      if (!form.reportValidity()) return;
+      const email = form.querySelector('[type="email"]').value.trim();
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Joining…';
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            firstName: 'Site Genie Waitlist',
+            lastName: '',
+            email: email,
+            message: 'Waitlist signup.\nPriorities: ' + (selected.length ? selected.join(', ') : '(none selected)')
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.style.display = 'none';
+        status.style.color = '';
+        status.classList.add('show');
+        status.textContent = "✓ You're on the waitlist. We'll be in touch when early access opens.";
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = label;
+        status.style.color = '#c0392b';
+        status.classList.add('show');
+        status.textContent = "Something went wrong — please email us directly at andie@asapgenie.com.";
+      }
     });
   </script>
 </body>

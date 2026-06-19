@@ -86,10 +86,6 @@
     <section class="hero">
       <div class="container">
         <div class="hero__inner">
-          <div class="status-pill">
-            <span class="status-pill__dot"></span>
-            Live in production · Built for cities of any size
-          </div>
           <h1>Zoning Review in <em>70 Seconds.</em></h1>
           <p class="hero__sub">Zone Genie automates zoning and permit compliance review for municipal planning departments — cutting weeks of manual staff time to minutes per application. Every finding cited. Every judgment call flagged for a human.</p>
           <div class="hero__actions">
@@ -308,7 +304,7 @@
           <p>We'll walk through a live review using your zoning code and real permit applications from your queue — so you can see exactly what your staff gets back. No pitch deck. Just the product.</p>
 
           <form class="cta__form" id="zg-form" novalidate>
-            <input type="email" required placeholder="you@yourcity.gov" aria-label="Work email" autocomplete="email">
+            <input type="email" required placeholder="Your contact email" aria-label="Contact email" autocomplete="email">
             <button type="submit" class="btn btn--primary">Request Demo →</button>
           </form>
           <p class="cta__note">Typical response within 1 business day. We'll never share your information.</p>
@@ -352,10 +348,39 @@
     }
     // Form submit (mock)
     const form = document.getElementById('zg-form');
-    form.addEventListener('submit', e => {
+    const status = document.getElementById('zg-success');
+    const btn = form.querySelector('[type="submit"]');
+    const ENDPOINT = 'https://us-central1-zone-genie.cloudfunctions.net/contactEmail';
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      form.style.display = 'none';
-      document.getElementById('zg-success').classList.add('show');
+      if (!form.reportValidity()) return;
+      const email = form.querySelector('[type="email"]').value.trim();
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            firstName: 'Zone Genie Demo',
+            lastName: '',
+            email: email,
+            message: 'Demo request from the Zone Genie product page.'
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.style.display = 'none';
+        status.style.color = '';
+        status.classList.add('show');
+        status.textContent = "✓ Thanks — we'll be in touch within one business day.";
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = label;
+        status.style.color = '#c0392b';
+        status.classList.add('show');
+        status.textContent = "Something went wrong — please email us directly at andie@asapgenie.com.";
+      }
     });
   </script>
 </body>
