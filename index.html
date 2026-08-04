@@ -25,6 +25,69 @@
   <meta name="twitter:title" content="ASAP | Zone Genie — Zoning Review in 70 Seconds">
   <meta name="twitter:description" content="AI-powered zoning and permit review for municipalities.">
   <meta name="twitter:image" content="https://asapgenie.com/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://asapgenie.com/#organization",
+        "name": "ASAP",
+        "alternateName": "Applied Spatial Analytics Platform",
+        "url": "https://asapgenie.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://asapgenie.com/og-image.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "description": "ASAP builds AI-powered spatial analytics software for zoning review, site selection, and permitting.",
+        "sameAs": [
+          "https://www.linkedin.com/company/asapgenie/"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "andie@asapgenie.com",
+          "url": "https://asapgenie.com/#demo"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://asapgenie.com/#website",
+        "url": "https://asapgenie.com/",
+        "name": "ASAP",
+        "publisher": { "@id": "https://asapgenie.com/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://asapgenie.com/#products",
+        "name": "ASAP product suite",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://asapgenie.com/products/zone-genie.html",
+            "name": "Zone Genie"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://asapgenie.com/products/site-genie.html",
+            "name": "Site Genie"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://asapgenie.com/products/fence-genie.html",
+            "name": "Fence Genie"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1272,7 +1335,7 @@
     <div class="container">
       <div class="nav__inner">
         <a class="nav__logo" href="index.html" aria-label="ASAP — Applied Spatial Analytics Platform (home)">
-          <img src="asap-logo-official-white-wordmark.png" alt="ASAP">
+          <img src="asap-logo-official-white-wordmark.webp" alt="ASAP" width="512" height="512" decoding="async">
         </a>
 
         <ul class="nav__links">
@@ -1466,20 +1529,20 @@
 
         <div class="suite__grid">
           <div class="suite-card suite-card--active suite-card--zg fade-up">
-              <div class="suite-card__mark suite-card__mark--zg" aria-label="Zone Genie logo mark"><img src="zone-genie-lamp.png" alt=""></div>
+              <div class="suite-card__mark suite-card__mark--zg" aria-label="Zone Genie logo mark"><img src="zone-genie-lamp.webp" alt="" width="79" height="160" loading="lazy" decoding="async"></div>
             <div class="suite-card__status suite-card__status--live">Live</div>
             <h3>Zone Genie</h3>
             <p>AI-powered zoning and permit compliance review for municipal planning departments. Reduces review time from weeks to minutes.</p>
           </div>
 
           <a class="suite-card suite-card--sg fade-up" style="transition-delay:80ms;" href="products/site-genie.html">
-            <div class="suite-card__mark suite-card__mark--sg" aria-label="Site Genie logo mark"><img src="site-genie-lamp.png" alt=""></div>
+            <div class="suite-card__mark suite-card__mark--sg" aria-label="Site Genie logo mark"><img src="site-genie-lamp.webp" alt="" width="80" height="160" loading="lazy" decoding="async"></div>
             <h3>Site Genie</h3>
             <p>AI-powered site selection and development feasibility analysis for real estate developers. Know what's buildable before you bid.</p>
           </a>
 
           <a class="suite-card suite-card--fg fade-up" style="transition-delay:160ms;" href="products/fence-genie.html">
-            <div class="suite-card__mark suite-card__mark--fg" aria-label="Fence Genie logo mark"><img src="fence-genie-lamp.png" alt=""></div>
+            <div class="suite-card__mark suite-card__mark--fg" aria-label="Fence Genie logo mark"><img src="fence-genie-lamp.webp" alt="" width="80" height="160" loading="lazy" decoding="async"></div>
             <h3>Fence Genie</h3>
             <p>Homeowner-facing fence permit and site plan generator. Instant setback guidance and permit-ready documents for any parcel.</p>
           </a>
@@ -1507,15 +1570,18 @@
               <p class="demo-form__sub">No pitch deck. Just the product, on your jurisdiction's data.</p>
 
               <!--
-                  Demo request submissions are routed to: andie@asapgenie.com
-                  Backend: Formspree. To change recipient, log in at formspree.io,
-                  open this form's settings, and update the email address.
-                  The Formspree form ID below currently points to the original
-                  recipient — swap it for a new form ID created under andie@.
+                  Demo requests are delivered to BOTH andie@asapgenie.com and
+                  arry@asapgenie.com. Backend: the `contactEmail` Cloud Function
+                  (zone-genie/functions/src/index.ts), which holds the recipient
+                  list server-side — same endpoint every other form on the site
+                  uses, so there is one place to change recipients.
+
+                  Previously this posted to Formspree (form mvzvqpww). That form
+                  was registered to a different account and Formspree ignores the
+                  `_to` field on free plans, so the recipient was whoever owned
+                  the form — not necessarily either address above.
               -->
-              <form id="demo-form" action="https://formspree.io/f/mvzvqpww" method="POST" novalidate>
-                <input type="hidden" name="_subject" value="ASAP — Zone Genie Demo Request">
-                <input type="hidden" name="_to" value="andie@asapgenie.com">
+              <form id="demo-form" action="https://us-central1-zone-genie.cloudfunctions.net/contactEmail" method="POST" novalidate>
                 <div class="form-row">
                   <div class="form-group">
                     <label for="first-name">First name</label>
@@ -1590,7 +1656,7 @@
     <div class="container">
       <div class="footer__inner">
         <a class="footer__brand" href="/" aria-label="ASAP home">
-          <img src="asap-logo-official-white-wordmark.png" alt="ASAP" style="height:72px;width:auto;">
+          <img src="asap-logo-official-white-wordmark.webp" alt="ASAP" width="512" height="512" loading="lazy" decoding="async" style="height:72px;width:auto;">
           <!-- legacy mark below kept for reference; hidden
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="display:none">
             <circle cx="18" cy="18" r="16" stroke="#3db5a6" stroke-width="1.5"/>
@@ -1748,27 +1814,55 @@
       demoForm.addEventListener('submit', async e => {
         e.preventDefault();
 
+        if (!demoForm.reportValidity()) return;
+
         const data = new FormData(demoForm);
+        const val = k => (data.get(k) || '').toString().trim();
+
+        // contactEmail accepts { firstName, lastName, email, message } and
+        // rejects an empty message with a 400. The extra demo fields are folded
+        // into the message body, which also guarantees it is never empty even
+        // though the free-text box is optional.
+        const notes = val('message');
+        const payload = {
+          firstName: val('firstName'),
+          lastName: val('lastName'),
+          email: val('email'),
+          message: [
+            'Demo request — homepage form',
+            '',
+            `Role: ${val('title') || '—'}`,
+            `City / Municipality: ${val('city') || '—'}`,
+            `Approx. population: ${val('population') || '—'}`,
+            '',
+            notes || '(no additional notes)'
+          ].join('\n')
+        };
+
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending…';
 
         try {
           const res = await fetch(demoForm.action, {
             method: 'POST',
-            body: data,
-            headers: { 'Accept': 'application/json' }
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
           });
 
           if (res.ok) {
             demoForm.style.display = 'none';
             formStatus.className = 'form-status success';
             formStatus.textContent = "✓ Request received. We'll be in touch within one business day.";
+          } else if (res.status === 429) {
+            throw new Error('Too many requests — please try again in a few minutes.');
           } else {
             throw new Error('Server error');
           }
-        } catch {
+        } catch (err) {
           formStatus.className = 'form-status error';
-          formStatus.textContent = 'Something went wrong. Please try again or use the Contact link below.';
+          formStatus.textContent = (err && err.message && err.message.startsWith('Too many'))
+            ? err.message
+            : 'Something went wrong. Please email us directly at andie@asapgenie.com or arry@asapgenie.com.';
           submitBtn.disabled = false;
           submitBtn.textContent = 'Request Demo →';
         }
