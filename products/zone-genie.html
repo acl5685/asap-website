@@ -103,15 +103,6 @@
   .finding__code { font-family: var(--font-display); font-size: 0.72rem; font-weight: 500; color: var(--p-muted); white-space: nowrap; }
   .finding__val { font-size: 0.85rem; color: var(--p-text); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-  /* Watch-it-run video */
-  .watch-frame { max-width: 980px; margin: 0 auto; }
-  .watch-frame video { display: block; width: 100%; border-radius: 0 0 14px 14px; background: #0d1626; }
-  .watch-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
-  .watch-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 50px; background: #fff; border: 1px solid var(--p-border); font-size: 0.82rem; font-weight: 600; color: var(--p-dark); }
-  .watch-chip em { font-style: normal; color: var(--p-primary); font-variant-numeric: tabular-nums; }
-  .watch-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 14px; font-size: 0.78rem; color: var(--p-muted); }
-  .watch-marks span em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--p-mid); font-weight: 600; }
-
   .use-cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   @media (max-width: 760px) { .use-cases { grid-template-columns: 1fr; } }
   .use-case { padding: 28px; background: var(--p-card); border: 1px solid var(--p-border); border-radius: 12px; }
@@ -214,43 +205,6 @@
             <h3>Trustworthy by design</h3>
             <p>Genie flags what it cannot determine. No hallucinated approvals. When something requires human judgment — variance requests, edge cases — it says so clearly.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ WATCH IT RUN ═════════════════════════════════════════════ -->
-    <section class="section section--alt" id="watch">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Watch it run</p>
-          <h2>A real permit. A hand-drawn site plan. Two minutes.</h2>
-          <p>This is an unedited screen recording from a live deployment — a residential fence application, reviewed start to finish. The site plan was sketched by hand; Zone Genie reads it anyway, checks every applicable code section, and returns a cited determination.</p>
-        </div>
-
-        <div class="watch-frame fade-up">
-          <div class="preview__chrome">
-            <span class="preview__dot"></span><span class="preview__dot"></span><span class="preview__dot"></span>
-            <span class="preview__url">Zone Genie · live permit review — unedited</span>
-          </div>
-          <video controls playsinline preload="metadata" poster="zone-genie-demo-poster.jpg"
-                 onplay="typeof gtag==='function'&&gtag('event','demo_video_play',{event_category:'engagement',event_label:'zone-genie-promo'})">
-            <source src="zone-genie-demo.mp4" type="video/mp4">
-            Your browser doesn't support embedded video.
-          </video>
-        </div>
-
-        <div class="watch-meta fade-up">
-          <span class="watch-chip"><em>2:08</em> unedited run</span>
-          <span class="watch-chip"><em>27</em> code sections examined</span>
-          <span class="watch-chip"><em>0</em> items outstanding</span>
-          <span class="watch-chip"><em>Every</em> finding cited to code</span>
-        </div>
-        <div class="watch-marks fade-up">
-          <span><em>0:05</em> permit number typed</span>
-          <span><em>0:15</em> parcel &amp; zoning resolve</span>
-          <span><em>0:25</em> plans read automatically</span>
-          <span><em>1:05</em> findings stream in</span>
-          <span><em>1:55</em> determination: approvable</span>
         </div>
       </div>
     </section>
