@@ -18,9 +18,33 @@
     ],
     "headers": [
       {
-        "source": "**",
+        "source": "/",
         "headers": [
-          { "key": "Cache-Control", "value": "max-age=3600" }
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "**/*.@(png|jpg|jpeg|gif|webp|svg|ico|mp4|webm|woff|woff2)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=2592000" }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=86400" }
+        ]
+      },
+      {
+        "source": "**/*.@(xml|txt)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
         ]
       }
     ]
