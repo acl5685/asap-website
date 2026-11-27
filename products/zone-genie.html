@@ -108,6 +108,16 @@
   .use-case { padding: 28px; background: var(--p-card); border: 1px solid var(--p-border); border-radius: 12px; }
   .use-case h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--p-dark); margin-bottom: 8px; }
   .use-case p { font-size: 0.92rem; color: var(--p-text-dim); line-height: 1.65; }
+
+  /* Two-stat hero strip */
+  .hero__stats { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 720px) { .hero__stats { grid-template-columns: 1fr; } }
+
+  /* Esri partner badge in footer */
+  .footer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  .footer__partner { display: flex; align-items: center; gap: 14px; }
+  .footer__partner-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-muted); }
+  .footer__partner img { height: 44px; width: auto; }
 </style>
 </head>
 <body>
@@ -125,7 +135,6 @@
         </div>
         <ul class="nav__links">
           <li><a href="#how">How it works</a></li>
-          <li><a href="#watch">Watch it run</a></li>
           <li><a href="#time-math">Time math</a></li>
           <li><a href="#preview">What planners see</a></li>
           <li><a href="../index.html#suite">Other products</a></li>
@@ -152,10 +161,6 @@
           </div>
 
           <div class="hero__stats">
-            <div class="hero__stat">
-              <div class="hero__stat__num">311<em>+</em></div>
-              <div class="hero__stat__label">Real permit applications benchmarked against the Genie pipeline</div>
-            </div>
             <div class="hero__stat">
               <div class="hero__stat__num"><em>&lt;</em>70<em>s</em></div>
               <div class="hero__stat__label">Median time per compliance review</div>
@@ -388,8 +393,16 @@
         </ul>
       </div>
       <div class="footer__bottom">
-        <p class="footer__copy">© 2025 ASAP LLC. All rights reserved.</p>
-        <p class="footer__tag">Applied Spatial Analytics Platform</p>
+        <div class="footer__meta">
+          <p class="footer__copy">© 2025 ASAP LLC. All rights reserved.</p>
+          <p class="footer__tag">Applied Spatial Analytics Platform</p>
+        </div>
+        <div class="footer__partner">
+          <span class="footer__partner-label">Partner</span>
+          <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
+            <img src="../esri-partner-startup.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
+          </a>
+        </div>
       </div>
     </div>
   </footer>
