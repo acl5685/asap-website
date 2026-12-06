@@ -388,8 +388,8 @@
             <input type="email" required placeholder="Your contact email" aria-label="Contact email" autocomplete="email">
             <button type="submit" class="btn btn--primary">Request Demo →</button>
           </form>
-          <p class="cta__note">Typical response within 1 business day. We'll never share your information.</p>
-          <p class="cta__success" id="zg-success">✓ Thanks — we'll be in touch within one business day.</p>
+          <p class="cta__note">We'll never share your information.</p>
+          <p class="cta__success" id="zg-success">✓ Thanks, we'll be in touch.</p>
         </div>
       </div>
     </section>
@@ -408,11 +408,13 @@
           <li><a href="site-genie.html">Site Genie</a></li>
           <li><a href="fence-genie.html">Fence Genie</a></li>
           <li><a href="../index.html">Platform</a></li>
+          <li><a href="../security/">Security</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
         </ul>
       </div>
       <div class="footer__bottom">
         <div class="footer__meta">
-          <p class="footer__copy">© 2025 ASAP LLC. All rights reserved.</p>
+          <p class="footer__copy">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</p>
           <p class="footer__tag">Applied Spatial Analytics Platform</p>
         </div>
         <div class="footer__partner">
@@ -462,13 +464,13 @@
         form.style.display = 'none';
         status.style.color = '';
         status.classList.add('show');
-        status.textContent = "✓ Thanks — we'll be in touch within one business day.";
+        status.textContent = "✓ Thanks, we'll be in touch.";
       } catch (err) {
         btn.disabled = false;
         btn.textContent = label;
         status.style.color = '#c0392b';
         status.classList.add('show');
-        status.textContent = "Something went wrong — please email us directly at " + ["andie", "arry"].map(function (n) { return n + String.fromCharCode(64) + "asapgenie.com"; }).join(" or ") + ".";
+        status.textContent = "Something went wrong. Please try again in a few minutes.";
       }
     });
   </script>

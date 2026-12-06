@@ -1728,6 +1728,8 @@
           <li><a href="#suite">Products</a></li>
           <li><a href="#demo">Demo</a></li>
           <li><a href="#" id="contact-link">Contact</a></li>
+          <li><a href="security/">Security</a></li>
+          <li><a href="privacy/">Privacy</a></li>
           <li>
             <a href="https://www.linkedin.com/company/asapgenie/" target="_blank" rel="noopener" aria-label="ASAP on LinkedIn" class="footer__social">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1741,7 +1743,7 @@
 
       <div class="footer__bottom">
         <div class="footer__meta">
-          <p class="footer__copy">© 2026 ASAP LLC. All rights reserved.</p>
+          <p class="footer__copy">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</p>
           <p class="footer__tagline">Applied Spatial Analytics Platform</p>
           <p class="footer__tm">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
         </div>
@@ -1914,7 +1916,7 @@
           if (res.ok) {
             demoForm.style.display = 'none';
             formStatus.className = 'form-status success';
-            formStatus.textContent = "✓ Request received. We'll be in touch within one business day.";
+            formStatus.textContent = "✓ Request received. We'll be in touch.";
           } else if (res.status === 429) {
             throw new Error('Too many requests — please try again in a few minutes.');
           } else {
@@ -1924,7 +1926,7 @@
           formStatus.className = 'form-status error';
           formStatus.textContent = (err && err.message && err.message.startsWith('Too many'))
             ? err.message
-            : 'Something went wrong. Please email us directly at ' + ['andie', 'arry'].map(function (n) { return n + String.fromCharCode(64) + 'asapgenie.com'; }).join(' or ') + '.';
+            : 'Something went wrong. Please try again in a few minutes.';
           submitBtn.disabled = false;
           submitBtn.textContent = 'Request Demo →';
         }

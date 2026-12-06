@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBQ2R1QBDS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZBQ2R1QBDS');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security and Data | Zone Genie by ASAP</title>
+<meta name="description" content="How Zone Genie handles a city's data: stored in the United States on Google Cloud, read from your own ArcGIS layers, separated by city, and never used to train AI.">
+<link rel="canonical" href="https://asapgenie.com/security/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asapgenie.com/security/">
+<meta property="og:title" content="Security and Data | Zone Genie by ASAP">
+<meta property="og:description" content="How Zone Genie handles a city's data: stored in the United States on Google Cloud, read from your own ArcGIS layers, separated by city, and never used to train AI.">
+<meta property="og:image" content="https://asapgenie.com/og-image.png">
+<meta property="og:site_name" content="ASAP — Applied Spatial Analytics Platform">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../products/_landing.css">
+<style>
+  :root { --p-primary: #3db5a6; --p-dark: #162060; --p-mid: #1e5a8a; --p-bg: #f0f9f8; --p-text: #1e2e34; }
+  .nav__crumb { display: flex; }
+  .doc { padding: calc(85px + clamp(40px, 6vw, 80px)) 0 clamp(64px, 8vw, 112px); }
+  .doc__inner { max-width: 760px; }
+  .doc h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--p-dark); margin: 10px 0 16px; }
+  .doc__lede { font-size: 1.12rem; line-height: 1.65; color: var(--p-text-dim); max-width: 62ch; }
+  .doc__date { margin-top: 14px; font-size: 0.85rem; color: var(--p-muted); }
+  .doc h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; color: var(--p-dark); margin: 48px 0 12px; padding-top: 28px; border-top: 1px solid var(--p-border); }
+  .doc h3 { font-weight: 600; font-size: 1rem; color: var(--p-dark); margin: 22px 0 6px; }
+  .doc p, .doc li { font-size: 0.98rem; line-height: 1.7; color: var(--p-text); }
+  .doc p + p { margin-top: 12px; }
+  .doc ul { margin: 10px 0 0; padding-left: 1.2em; }
+  .doc li + li { margin-top: 8px; }
+  .doc a { color: #1b6f66; text-decoration: underline; text-underline-offset: 3px; }
+  .doc table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+  .doc th { text-align: left; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-muted); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--p-border); }
+  .doc td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--p-border); vertical-align: top; color: var(--p-text); line-height: 1.55; }
+  .doc td:first-child { font-weight: 600; color: var(--p-dark); white-space: nowrap; }
+  .doc__cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
+  @media (max-width: 720px) { .doc__cards { grid-template-columns: 1fr; } .doc td:first-child { white-space: normal; } }
+  .doc__card { padding: 22px 24px; background: var(--p-card); border: 1px solid var(--p-border); border-radius: 12px; }
+  .doc__card strong { display: block; font-family: var(--font-display); font-weight: 600; color: var(--p-dark); margin-bottom: 4px; }
+  .doc__card span { font-size: 0.92rem; line-height: 1.6; color: var(--p-text-dim); }
+  .footer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  .footer__partner { display: flex; align-items: center; gap: 14px; }
+  .footer__partner-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-muted); }
+  .footer__partner img { height: 44px; width: auto; }
+  .footer__tm { flex-basis: 100%; margin-top: 14px; font-size: 0.75rem; color: var(--p-muted); }
+</style>
+</head>
+<body>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a class="nav__logo" href="../index.html" aria-label="ASAP home">
+          <img src="../asap-logo-official-transparent.webp" alt="ASAP" width="256" height="256" decoding="async">
+        </a>
+        <div class="nav__crumb">
+          <span class="nav__crumb-sep"></span>
+          <span class="nav__crumb-product">Security</span>
+        </div>
+        <ul class="nav__links">
+          <li><a href="../products/zone-genie.html">Zone Genie</a></li>
+          <li><a href="../products/site-genie.html">Site Genie</a></li>
+          <li><a href="../products/fence-genie.html">Fence Genie</a></li>
+        </ul>
+        <div class="nav__cta">
+          <a class="btn btn--primary" href="../index.html#demo">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="doc">
+    <div class="container">
+      <article class="doc__inner">
+        <p class="eyebrow">Security and data</p>
+        <h1>How Zone Genie handles your city's data</h1>
+        <p class="doc__lede">Before a city lets software read its permits, its IT and legal teams need straight answers. Here they are. If your team has a security questionnaire, send it to us and we will fill it in.</p>
+
+        <div class="doc__cards">
+          <div class="doc__card"><strong>Stored in the United States</strong><span>On Google Cloud, encrypted in transit and at rest.</span></div>
+          <div class="doc__card"><strong>Your GIS stays yours</strong><span>Genie reads your published ArcGIS layers when it reviews. It does not copy them.</span></div>
+          <div class="doc__card"><strong>Each city is separate</strong><span>Every account belongs to one city, and the database enforces it.</span></div>
+          <div class="doc__card"><strong>Not used to train AI</strong><span>Not by us, and not by the AI services we use.</span></div>
+        </div>
+
+        <h2>Where your data lives</h2>
+        <p>Zone Genie runs on Google Cloud through Firebase. Your reviews, settings and uploaded documents are stored in Google's United States region. Data is encrypted while it travels (HTTPS) and while it is stored.</p>
+
+        <h2>Your GIS stays yours</h2>
+        <p>Zone Genie reads parcels, zoning districts and overlays from the ArcGIS map services your city already publishes, at the moment it reviews a permit. We do not load a copy of your GIS into our system, so there is no second copy to fall out of date. Each review keeps its findings and the parcel facts it used, so you can see later exactly what Genie saw.</p>
+
+        <h2>Each city is separate</h2>
+        <p>Every user account belongs to one city. Our database rules check that on every read and every write, so staff in one city cannot see another city's reviews, settings or documents. Your city's administrators decide who has access and what each person can do.</p>
+        <p>Sign-in runs on Google's Firebase Authentication. We never see or store anyone's password.</p>
+
+        <h2>AI and your data</h2>
+        <p>Zone Genie uses AI models from established providers through their business services. Under those terms, the data we send is not used to train their models. We do not train AI models on your data either.</p>
+        <p>The AI drafts each review and cites the code section behind every finding. Your staff make the decision.</p>
+
+        <h2>If you leave</h2>
+        <p>Ask us and we will export your reviews and delete your city's data.</p>
+
+        <h2>Questions or a security concern</h2>
+        <p>Send security questions, questionnaires or a suspected vulnerability through the <a href="../index.html#demo">contact form</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a class="footer__brand" href="../index.html" aria-label="ASAP home">
+          <img src="../asap-logo-official-transparent.webp" alt="ASAP" width="256" height="256" decoding="async">
+        </a>
+        <ul class="footer__links">
+          <li><a href="../products/zone-genie.html">Zone Genie</a></li>
+          <li><a href="../products/site-genie.html">Site Genie</a></li>
+          <li><a href="../products/fence-genie.html">Fence Genie</a></li>
+          <li><a href="../security/">Security</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__meta">
+          <p class="footer__copy">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</p>
+          <p class="footer__tag">Applied Spatial Analytics Platform</p>
+        </div>
+        <div class="footer__partner">
+          <span class="footer__partner-label">Partner</span>
+          <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
+            <img src="../esri-partner-startup.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <p class="footer__tm">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
