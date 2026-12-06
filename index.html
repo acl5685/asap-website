@@ -48,7 +48,6 @@
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "sales",
-          "email": "andie@asapgenie.com",
           "url": "https://asapgenie.com/#demo"
         }
       },
@@ -1646,18 +1645,6 @@
               <h3>Book a 30-minute walkthrough</h3>
               <p class="demo-form__sub">No pitch deck. Just the product, on your jurisdiction's data.</p>
 
-              <!--
-                  Demo requests are delivered to BOTH andie@asapgenie.com and
-                  arry@asapgenie.com. Backend: the `contactEmail` Cloud Function
-                  (zone-genie/functions/src/index.ts), which holds the recipient
-                  list server-side — same endpoint every other form on the site
-                  uses, so there is one place to change recipients.
-
-                  Previously this posted to Formspree (form mvzvqpww). That form
-                  was registered to a different account and Formspree ignores the
-                  `_to` field on free plans, so the recipient was whoever owned
-                  the form — not necessarily either address above.
-              -->
               <form id="demo-form" action="https://us-central1-zone-genie.cloudfunctions.net/contactEmail" method="POST" novalidate>
                 <div class="form-row">
                   <div class="form-group">
@@ -1734,16 +1721,6 @@
       <div class="footer__inner">
         <a class="footer__brand" href="/" aria-label="ASAP home">
           <img src="asap-logo-official-white-wordmark.webp" alt="ASAP" width="512" height="512" loading="lazy" decoding="async" style="height:72px;width:auto;">
-          <!-- legacy mark below kept for reference; hidden
-          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="display:none">
-            <circle cx="18" cy="18" r="16" stroke="#3db5a6" stroke-width="1.5"/>
-            <ellipse cx="18" cy="18" rx="8" ry="16" stroke="#3db5a6" stroke-width="1.5"/>
-            <line x1="2" y1="18" x2="34" y2="18" stroke="#3db5a6" stroke-width="1.5"/>
-            <line x1="4.5" y1="10.5" x2="31.5" y2="10.5" stroke="#3db5a6" stroke-width="1.5"/>
-            <line x1="4.5" y1="25.5" x2="31.5" y2="25.5" stroke="#3db5a6" stroke-width="1.5"/>
-          </svg>
-          <span style="display:none;">ASAP</span>
-          -->
         </a>
 
         <ul class="footer__links">
@@ -1752,7 +1729,6 @@
           <li><a href="#demo">Demo</a></li>
           <li><a href="#" id="contact-link">Contact</a></li>
           <li>
-            <!-- TODO: replace # with the real LinkedIn company URL, e.g. https://www.linkedin.com/company/asapgenie/ -->
             <a href="https://www.linkedin.com/company/asapgenie/" target="_blank" rel="noopener" aria-label="ASAP on LinkedIn" class="footer__social">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34v-7.86H5.67v7.86h2.67zM7 9.34a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9V14a3.13 3.13 0 0 0-3.13-3.66 2.7 2.7 0 0 0-2.46 1.35v-1.16H10.1c.04.75 0 7.86 0 7.86h2.67v-4.39a1.83 1.83 0 0 1 .09-.65 1.46 1.46 0 0 1 1.37-.98c.97 0 1.36.74 1.36 1.83v4.19h2.67z"/>
@@ -1948,7 +1924,7 @@
           formStatus.className = 'form-status error';
           formStatus.textContent = (err && err.message && err.message.startsWith('Too many'))
             ? err.message
-            : 'Something went wrong. Please email us directly at andie@asapgenie.com or arry@asapgenie.com.';
+            : 'Something went wrong. Please email us directly at ' + ['andie', 'arry'].map(function (n) { return n + String.fromCharCode(64) + 'asapgenie.com'; }).join(' or ') + '.';
           submitBtn.disabled = false;
           submitBtn.textContent = 'Request Demo →';
         }

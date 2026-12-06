@@ -468,7 +468,7 @@
         btn.textContent = label;
         status.style.color = '#c0392b';
         status.classList.add('show');
-        status.textContent = "Something went wrong — please email us directly at andie@asapgenie.com or arry@asapgenie.com.";
+        status.textContent = "Something went wrong — please email us directly at " + ["andie", "arry"].map(function (n) { return n + String.fromCharCode(64) + "asapgenie.com"; }).join(" or ") + ".";
       }
     });
   </script>
