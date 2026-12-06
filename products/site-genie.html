@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBQ2R1QBDS"></script>
 <script>
@@ -63,621 +64,263 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="_landing.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <style>
-  /* Site Genie theme — DESIGN.md §3B — lime green */
-  :root {
-    --p-primary: #5ec42a;
-    --p-dark:    #1a5a22;
-    --p-mid:     #2d8a38;
-    --p-accent:  #78c820;
-    --p-bg:      #f2f9f0;
-    --p-text:    #1a2e1c;
-  }
+:root {
+  --p: #5ec42a;
+  --p-large: #2d8a38;
+  --p-ink: #1f6b29;
+  --dark: #1a5a22;
+  --bg: #f2f9f0;
+  --card: #ffffff;
+  --text: #1a2e1c;
+  --muted: #4f5f51;
+  --line: #d9e6d6;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+body { margin: 0; background: #ffffff; }
+a { color: #1f6b29; }
+a:hover { color: #1a5a22; }
+:focus-visible { outline: 2px solid #1f6b29; outline-offset: 2px; }
+.btn { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.btn:active { transform: scale(0.97); }
+.btn-solid { background: #1a5a22; color: #ffffff; }
+.btn-line { background: #ffffff; color: #1a5a22; border-color: #d9e6d6; }
+.btn-white { background: #ffffff; color: #1a5a22; }
+.navlink { color: #4f5f51; }
+.footlink { color: #4f5f51; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-solid:hover { background: #236f2c; color: #ffffff; }
+  .btn-line:hover { border-color: #5ec42a; color: #1f6b29; }
+  .btn-white:hover { background: #f2f9f0; color: #1a5a22; }
+  .navlink:hover, .footlink:hover { color: #1a5a22; }
+}
+.field::placeholder { color: rgba(255, 255, 255, 0.78); }
+.field:focus { border-color: #ffffff; outline: none; }
+@media (max-width: 860px) { .nav-links { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 
-  /* Hero pace tagline */
-  .hero__pace {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 500;
-    color: var(--p-primary);
-    font-size: 1rem;
-    margin-bottom: 10px;
-    letter-spacing: 0.02em;
-  }
+@media (max-width: 860px) { .nav-links { display: none !important; } }
+@media (max-width: 560px) { nav[aria-label="Primary"] > div > span { display: none !important; } nav[aria-label="Primary"] .btn { padding: 10px 16px !important; font-size: 0.85rem !important; } }
+.form-status { margin: 0; font-size: 0.9rem; color: #ffffff; }
+.form-status:empty { display: none; }
+.form-status.error { color: #ffe0d9; font-weight: 600; }
+.form-done { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: #ffffff; }
 
-  /* In-development pill */
-  .status-pill--dev {
-    background: color-mix(in srgb, #f4c430 22%, white);
-    border-color: color-mix(in srgb, #d4a020 38%, transparent);
-    color: #8a6b00;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-  .status-pill--dev .status-pill__dot { background: #d4a020; }
-
-  /* Promise dark-green lead block */
-  .promise {
-    background: var(--p-dark);
-    color: #fff;
-    border-radius: 16px;
-    padding: clamp(32px, 4vw, 48px);
-    margin-top: 56px;
-  }
-  .promise h2 {
-    color: #fff;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 12px;
-  }
-  .promise p {
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.84);
-    line-height: 1.65;
-    max-width: 68ch;
-  }
-
-  /* Help-shape interactive card (replaces static banner) */
-  .shape-card {
-    margin-top: 28px;
-    padding: 24px 26px;
-    background: #fff;
-    border: 1px solid var(--p-border);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
-  }
-  .shape-card__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #8a6b00;
-    margin-bottom: 14px;
-  }
-  .shape-card__badge-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: #d4a020;
-    animation: pulse-dot 2.4s ease-in-out infinite;
-  }
-  .shape-card__title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.15rem;
-    letter-spacing: -0.01em;
-    color: var(--p-dark);
-    line-height: 1.25;
-    margin-bottom: 6px;
-  }
-  .shape-card__sub {
-    font-size: 0.9rem;
-    color: var(--p-text-dim);
-    line-height: 1.5;
-    margin-bottom: 18px;
-  }
-  .shape-chips { display: flex; flex-wrap: wrap; gap: 9px; }
-  .shape-chip {
-    font-family: var(--font-body);
-    font-size: 0.86rem;
-    font-weight: 500;
-    color: var(--p-text);
-    background: #fff;
-    border: 1.5px solid var(--p-border);
-    border-radius: 50px;
-    padding: 9px 16px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: background 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
-  }
-  .shape-chip::before {
-    content: '+';
-    font-weight: 700;
-    color: var(--p-muted);
-    font-size: 0.95em;
-    line-height: 1;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .shape-chip:hover {
-      border-color: color-mix(in srgb, var(--p-primary) 45%, var(--p-border));
-      color: var(--p-dark);
-    }
-  }
-  .shape-chip:active { transform: scale(0.96); }
-  .shape-chip.is-selected {
-    background: color-mix(in srgb, var(--p-primary) 12%, white);
-    border-color: var(--p-primary);
-    color: var(--p-dark);
-    font-weight: 600;
-  }
-  .shape-chip.is-selected::before { content: '✓'; color: var(--p-mid); }
-  .shape-card__feedback {
-    display: none;
-    margin-top: 16px;
-    font-size: 0.9rem;
-    color: var(--p-text);
-    line-height: 1.5;
-  }
-  .shape-card__feedback.show { display: block; }
-  .shape-card__feedback strong { color: var(--p-mid); font-weight: 700; }
-  .shape-card__feedback a {
-    color: var(--p-mid);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    white-space: nowrap;
-  }
-
-  /* Compare two-column */
-  .compare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-  }
-  @media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
-  .compare__col {
-    background: color-mix(in srgb, var(--p-primary) 5%, white);
-    border-left: 3px solid var(--p-primary);
-    border-radius: 12px;
-    padding: 26px 28px;
-  }
-  .compare__col h3 {
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--p-dark);
-    margin-bottom: 14px;
-  }
-  .compare__col ul { list-style: none; padding: 0; }
-  .compare__col li {
-    font-size: 0.92rem;
-    color: var(--p-text);
-    line-height: 1.55;
-    padding: 7px 0;
-    padding-left: 14px;
-    position: relative;
-  }
-  .compare__col li::before {
-    content: '•';
-    position: absolute;
-    left: 0;
-    color: var(--p-primary);
-    font-weight: 700;
-  }
-
-  /* Feature pills */
-  .features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  @media (max-width: 760px) { .features { grid-template-columns: 1fr; } }
-  .feature-pill {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px 20px;
-    background: color-mix(in srgb, var(--p-primary) 10%, white);
-    border-radius: 10px;
-    font-size: 0.92rem;
-    color: var(--p-text);
-    line-height: 1.5;
-  }
-  .feature-pill__dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--p-primary);
-    margin-top: 6px;
-    flex-shrink: 0;
-  }
-
-  /* Three audiences (mirrors fence-genie pattern) */
-  .audiences {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  @media (max-width: 880px) { .audiences { grid-template-columns: 1fr; } }
-  .audience {
-    padding: 26px 28px;
-    background: color-mix(in srgb, var(--p-primary) 8%, white);
-    border-top: 3px solid var(--p-primary);
-    border-radius: 10px;
-  }
-  .audience h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.1rem;
-    letter-spacing: -0.01em;
-    color: var(--p-dark);
-    margin-bottom: 8px;
-  }
-  .audience p {
-    font-size: 0.9rem;
-    color: var(--p-text-dim);
-    line-height: 1.6;
-  }
 </style>
 </head>
 <body>
+<div style="background: var(--card); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased">
 
-  <!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
-  <nav class="nav" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <div class="nav__inner">
-        <a class="nav__logo" href="../index.html" aria-label="ASAP home">
-          <img src="../asap-logo-official-transparent.webp" alt="ASAP" width="256" height="256" decoding="async">
-        </a>
-        <div class="nav__crumb">
-          <span class="nav__crumb-sep"></span>
-          <span class="nav__crumb-product">Site Genie</span>
-        </div>
-        <ul class="nav__links">
-          <li><a href="#problem">The problem</a></li>
-          <li><a href="#features">Planned features</a></li>
-          <li><a href="#audiences">Who it's for</a></li>
-          <li><a href="../index.html#suite">Other products</a></li>
-        </ul>
-        <div class="nav__cta">
-          <a class="btn btn--primary" href="#waitlist">Join Waitlist</a>
-        </div>
+  <div style="background: var(--card); border-bottom: 1px solid var(--line)">
+    <nav aria-label="Primary" style="max-width: 1160px; margin: 0 auto; padding: 16px clamp(20px, 5vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 18px; min-width: 0">
+        <a href="/" aria-label="ASAP home" style="display: flex; align-items: center; text-decoration: none"><img src="/img/asap-logo-navy.webp" alt="ASAP, Applied Spatial Analytics Platform" style="height: 40px; width: auto; display: block"></a>
+        <span aria-hidden="true" style="width: 1px; height: 28px; background: var(--line); display: block"></span>
+        <span style="display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--dark); white-space: nowrap"><img src="/site-genie-lamp.webp" alt="" aria-hidden="true" style="height: 30px; width: auto; display: block">Site Genie</span>
       </div>
-    </div>
-  </nav>
-
-  <main>
-
-    <!-- ═══ HERO ════════════════════════════════════════════════════ -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero__inner">
-          <p class="hero__pace">The New Pace of Progress</p>
-          <h1>Find the Right Site — <em>Before Your Competitors Do.</em></h1>
-          <p class="hero__sub">Site Genie uses AI and spatial intelligence to analyze zoning, parcel data, and development feasibility — surfacing the best sites instantly so developers can move faster and make smarter decisions.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#" data-waitlist-open>Join the Waitlist</a>
-            <a class="btn btn--outline" href="#features">See planned features</a>
-          </div>
-
-          <div class="shape-card" id="shape">
-            <span class="shape-card__badge"><span class="shape-card__badge-dot"></span>In development — you can steer it</span>
-            <h3 class="shape-card__title">What would make Site Genie a must-have for your team?</h3>
-            <p class="shape-card__sub">Tap what matters most. We're building the roadmap around what real users need first.</p>
-            <div class="shape-chips" role="group" aria-label="Feature priorities">
-              <button type="button" class="shape-chip">AI site scoring</button>
-              <button type="button" class="shape-chip">Zoning compatibility</button>
-              <button type="button" class="shape-chip">Flood &amp; utility overlays</button>
-              <button type="button" class="shape-chip">Feasibility analysis</button>
-              <button type="button" class="shape-chip">Portfolio comparison</button>
-              <button type="button" class="shape-chip">Demographics &amp; transit</button>
-            </div>
-            <p class="shape-card__feedback" id="shape-feedback" aria-live="polite"></p>
-          </div>
-
-          <div class="promise">
-            <h2>The site-selection desk you'd hire — for every parcel, on demand.</h2>
-            <p>Stop spending Tuesdays pulling parcel data and Thursdays cross-referencing FEMA panels. Site Genie does it once, fast, with the sources cited — so your team can spend its time on the deals that need judgment.</p>
-          </div>
-        </div>
+      <div class="nav-links" style="display: flex; align-items: center; gap: 32px">
+        <a class="navlink" href="#answers" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">What It Answers</a>
+        <a class="navlink" href="#why" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">Why It Matters</a>
+        <a class="navlink" href="#audiences" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">Who It's For</a>
       </div>
-    </section>
-
-    <!-- ═══ PROBLEM / WITH SITE GENIE ═════════════════════════════ -->
-    <section class="section" id="problem">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Why it matters</p>
-          <h2>Site selection is the slowest, most error-prone part of development.</h2>
-          <p>The deals you win are the ones you find first. The deals you lose money on are the ones whose boundaries you didn't read carefully enough. Site Genie compresses both into a single workflow.</p>
-        </div>
-
-        <div class="compare">
-          <div class="compare__col fade-up">
-            <h3>The problem</h3>
-            <ul>
-              <li>Site selection requires hours of manual research</li>
-              <li>Zoning compatibility varies by parcel and is complex</li>
-              <li>Developers miss opportunities due to slow analysis</li>
-              <li>Cross-referencing spatial data is error-prone</li>
-              <li>No single tool brings it all together</li>
-            </ul>
-          </div>
-          <div class="compare__col fade-up" style="transition-delay:80ms">
-            <h3>With Site Genie</h3>
-            <ul>
-              <li>AI-powered site scoring in seconds</li>
-              <li>Instant zoning compatibility checks per parcel</li>
-              <li>Spatial overlays reveal hidden opportunities</li>
-              <li>Development feasibility assessed automatically</li>
-              <li>Integrated with the full ASAP platform</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ PLANNED KEY FEATURES ═════════════════════════════════ -->
-    <section class="section section--alt" id="features">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Planned key features</p>
-          <h2>The acquisitions desk, on demand.</h2>
-        </div>
-
-        <div class="features">
-          <div class="feature-pill fade-up"><span class="feature-pill__dot"></span><span>AI-powered site scoring and ranking by development potential</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:40ms"><span class="feature-pill__dot"></span><span>Zoning compatibility analysis per parcel, automatically checked</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:80ms"><span class="feature-pill__dot"></span><span>Spatial overlays: utilities, flood zones, transit, demographics</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:120ms"><span class="feature-pill__dot"></span><span>Development feasibility assessments with clear outputs</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:160ms"><span class="feature-pill__dot"></span><span>Portfolio-level site comparison and shortlisting tools</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:200ms"><span class="feature-pill__dot"></span><span>Seamless integration with other ASAP platform products</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ WHO IT'S FOR ═══════════════════════════════════════════ -->
-    <section class="section" id="audiences">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Three audiences, one tool</p>
-          <h2>Built for everyone in the land-deal chain.</h2>
-          <p>Site Genie isn't a developer tool with brokers and cities bolted on. Each of the three sides has a view designed for it — same spatial intelligence, different vantage points on the same parcel.</p>
-        </div>
-
-        <div class="audiences">
-          <div class="audience fade-up">
-            <h3>Real Estate Developers</h3>
-            <p>Acquisitions teams and independent developers picking parcels to buy — multifamily, industrial, retail, mixed-use.</p>
-          </div>
-          <div class="audience fade-up" style="transition-delay:80ms">
-            <h3>Site Selectors &amp; Brokers</h3>
-            <p>Commercial brokers, industrial site consultants, and ROI analysts who hunt parcels on behalf of their clients.</p>
-          </div>
-          <div class="audience fade-up" style="transition-delay:160ms">
-            <h3>Cities &amp; Economic Development</h3>
-            <p>Municipal teams marketing parcels to attract investment — know what's developable on your land before pitching it.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ BUILT ON ARCGIS ═════════════════════════════════════════ -->
-    <section class="section section--alt" id="arcgis" aria-labelledby="arcgis-title">
-      <div class="container built-on">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Built on Esri</p>
-          <h2 id="arcgis-title">Every site, mapped on ArcGIS<sup>®</sup>.</h2>
-          <p>Site Genie is built with the ArcGIS Maps SDK and ArcGIS Location Services. Address search, nearby places and drive-time areas come from Esri, so the parcel you are weighing sits in its real surroundings, not on a flat list.</p>
-          <p class="built-on__tm">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
-        </div>
-        <div class="fade-up" style="transition-delay:80ms">
-          <a class="built-on__badge" href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
-            <img src="../esri-partner-startup.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
-            <span>Member of the Esri Partner Network Startup Program.</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ WAITLIST ════════════════════════════════════════════════ -->
-    <section class="cta" id="waitlist">
-      <div class="container">
-        <div class="cta__inner fade-up">
-          <p class="eyebrow">Join the waitlist</p>
-          <h2>Be first when Site Genie opens up.</h2>
-          <p>Early-access partners get pilot pricing and shape the product roadmap. If you're a developer, site selector, or planning team that wants in, join the waitlist and tell us what matters most.</p>
-
-          <div class="cta__actions">
-            <button type="button" class="btn btn--primary" data-waitlist-open>Join the Waitlist →</button>
-          </div>
-          <p class="cta__note">We'll only contact you about Site Genie. No newsletter, no general updates.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ═══ WAITLIST MODAL ═══════════════════════════════════════════ -->
-  <style>
-  .modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; }
-  .modal.open { display: flex; }
-  .modal__backdrop { position: absolute; inset: 0; background: rgba(18, 36, 22, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: modal-fade 220ms var(--ease-out); }
-  .modal__dialog { position: relative; width: 100%; max-width: 480px; background: #fff; border-radius: 18px; padding: clamp(28px, 4vw, 40px); box-shadow: 0 24px 70px rgba(20, 60, 30, 0.30); animation: modal-rise 260ms var(--ease-out); max-height: calc(100vh - 48px); overflow-y: auto; }
-  @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes modal-rise { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .modal__backdrop, .modal__dialog { animation: none; } }
-  .modal__close { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; border-radius: 8px; font-size: 1.5rem; line-height: 1; color: var(--p-muted, #6b7785); cursor: pointer; transition: background 160ms var(--ease-out), color 160ms var(--ease-out); }
-  .modal__close:hover { background: #eef4ec; color: var(--p-text, #20271f); }
-  .modal__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; color: var(--p-dark); margin: 6px 0 8px; }
-  .modal__sub { font-size: 0.94rem; color: var(--p-text-dim, #5c6e76); line-height: 1.55; margin-bottom: 22px; }
-  .modal__form { display: flex; flex-direction: column; gap: 18px; text-align: left; }
-  .modal__field { display: flex; flex-direction: column; gap: 9px; }
-  .modal__label { font-size: 0.82rem; font-weight: 600; color: var(--p-text, #20271f); }
-  .modal__label em { font-style: normal; font-weight: 400; color: var(--p-muted, #6b7785); }
-  .modal__field input { width: 100%; font-family: var(--font-body); font-size: 0.95rem; color: var(--p-text, #20271f); background: #f8fbf6; border: 1.5px solid var(--p-border, #dce4e4); border-radius: 10px; padding: 12px 16px; outline: none; transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out); }
-  .modal__field input::placeholder { color: var(--p-muted, #6b7785); }
-  .modal__field input:focus { border-color: var(--p-primary); background: #fff; }
-  #wl-chips { margin-top: 2px; }
-  .modal__submit { width: 100%; margin-top: 4px; padding: 15px 26px; }
-  .modal__note { font-size: 0.78rem; color: var(--p-muted, #6b7785); margin-top: 14px; text-align: center; }
-  .modal__success { display: none; font-size: 0.96rem; color: var(--p-mid); font-weight: 600; line-height: 1.5; text-align: center; padding: 12px 0; }
-  .modal__success.show { display: block; }
-  </style>
-  <div class="modal" id="waitlist-modal" aria-hidden="true">
-    <div class="modal__backdrop" data-waitlist-close></div>
-    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="wl-title">
-      <button class="modal__close" type="button" data-waitlist-close aria-label="Close">&times;</button>
-      <p class="eyebrow">Join the waitlist</p>
-      <h2 class="modal__title" id="wl-title">Join the Site Genie waitlist.</h2>
-      <p class="modal__sub">Early-access partners get pilot pricing and help shape the roadmap. Drop your email — and tell us what matters most.</p>
-
-      <form class="modal__form" id="sg-form" novalidate>
-        <label class="modal__field">
-          <span class="modal__label">Contact email</span>
-          <input type="email" name="email" required placeholder="you@email.com" autocomplete="email">
-        </label>
-        <div class="modal__field">
-          <span class="modal__label">What would make Site Genie a must-have? <em>(optional — tap any)</em></span>
-          <div class="shape-chips" id="wl-chips" role="group" aria-label="Feature priorities">
-            <button type="button" class="shape-chip">AI site scoring</button>
-            <button type="button" class="shape-chip">Zoning compatibility</button>
-            <button type="button" class="shape-chip">Flood &amp; utility overlays</button>
-            <button type="button" class="shape-chip">Feasibility analysis</button>
-            <button type="button" class="shape-chip">Portfolio comparison</button>
-            <button type="button" class="shape-chip">Demographics &amp; transit</button>
-          </div>
-        </div>
-        <button type="submit" class="btn btn--primary modal__submit">Join the Waitlist →</button>
-      </form>
-      <p class="modal__note">We'll only contact you about Site Genie. No newsletter, no general updates.</p>
-      <p class="modal__success" id="sg-success">✓ You're on the waitlist. We'll be in touch when early access opens.</p>
-    </div>
+      <a class="btn btn-solid" href="#demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 10px 22px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Request a Demo</a>
+    </nav>
   </div>
 
-  <!-- ═══ FOOTER ═══════════════════════════════════════════════════ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <a class="footer__brand" href="../index.html" aria-label="ASAP home">
-          <img src="../asap-logo-official-transparent.webp" alt="ASAP" width="256" height="256" decoding="async">
-        </a>
-        <ul class="footer__links">
-          <li><a href="zone-genie.html">Zone Genie</a></li>
-          <li><a href="site-genie.html">Site Genie</a></li>
-          <li><a href="fence-genie.html">Fence Genie</a></li>
-          <li><a href="../index.html">Platform</a></li>
-          <li><a href="../security/">Security</a></li>
-          <li><a href="../privacy/">Privacy</a></li>
-        </ul>
+  <header style="background: var(--bg); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 48px) clamp(64px, 8vw, 110px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 860px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">For developers, architects and property investors</span>
+        <h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 5.8vw, 5rem); line-height: 1.04; letter-spacing: -0.035em; color: var(--dark)">Know what you can build <span style="color: var(--p-large)">before you buy.</span></h1>
+        <p style="margin: 0; max-width: 58ch; font-size: 1.125rem; color: var(--muted)">Site Genie lets you prospect properties with the right conditions for your next project, or understand the full zoning picture on any target parcel before you commit a dollar.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 4px">
+          <a class="btn btn-solid" href="#demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Request a Demo</a>
+          <a class="btn btn-line" href="https://site-genie.web.app/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; border-width: 1px; border-style: solid; border-radius: 50px; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Log In</a>
+        </div>
       </div>
-      <div class="footer__bottom">
-        <p class="footer__copy">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</p>
-        <p class="footer__tag">asapgenie.com</p>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #ffffff; box-shadow: 0 30px 80px rgba(15, 43, 74, 0.16)">
+          <span aria-hidden="true" style="display: flex; align-items: center; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--line); background: #ffffff">
+            <span style="display: flex; gap: 6px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #cfe0cc; display: block"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #cfe0cc; display: block"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #cfe0cc; display: block"></span></span>
+            <span style="font-size: 0.75rem; color: var(--muted)">site-genie.web.app</span>
+          </span>
+          <img src="/img/site-genie-report.webp" alt="Site Genie: a list of buildable parcels on the left, a map shaded by where a duplex is allowed, and a site report for the selected parcel showing zoning and development yield" style="display: block; width: 100%; height: auto">
+        </div>
+        <p style="margin: 0; font-size: 0.8125rem; color: var(--muted); text-align: center">Search by what you want to build. Site Genie shades every district that allows it and opens a site report for any parcel.</p>
       </div>
+    </div>
+  </header>
+
+  <section id="answers" style="background: var(--card); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">What it answers</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">The acquisitions desk, on demand.</h2>
+        <p style="margin: 0; max-width: 60ch; color: var(--muted)">Stop spending Tuesdays pulling parcel data and Thursdays cross-referencing FEMA panels. Site Genie does it once, fast, with the sources cited.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0 64px">
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 2px solid var(--dark)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--dark)">"Find me a property I could build a coffee shop on."</h3>
+          <p style="margin: 0; color: var(--muted)">Describe the project in plain language. Site Genie returns the parcels where the zoning allows it.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 2px solid var(--dark)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--dark)">How big can it be?</h3>
+          <p style="margin: 0; color: var(--muted)">Max building size, setbacks and height limits for any parcel, instantly.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--line)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--dark)">What is allowed here?</h3>
+          <p style="margin: 0; color: var(--muted)">A full zoning capability report: what's allowed, what's not, and at what scale.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--line)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--dark)">What else is on the land?</h3>
+          <p style="margin: 0; color: var(--muted)">Spatial overlays for utilities, flood zones, transit and demographics, on the same map as the parcel.</p>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 64px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.18; letter-spacing: -0.02em; color: var(--dark)">Then lay out the lot.</h3>
+          <p style="margin: 0; max-width: 50ch; color: var(--muted)">Pick homes or a single building and Site Genie draws a layout that fits, with the front, side and rear yards the code requires, the unit count and each code section it checked.</p>
+        </div>
+        <img src="/img/site-genie-develop.webp" alt="Site Genie's Develop this lot view: two duplex lots laid out on a vacant lot on a neighborhood street, with the front, side and rear yards labelled" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 16px 48px rgba(15, 43, 74, 0.12)">
+      </div>
+    </div>
+  </section>
+
+  <section id="why" style="background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">Why it matters</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Site selection is the slowest, most error-prone part of development.</h2>
+        <p style="margin: 0; max-width: 60ch; color: var(--muted)">The deals you win are the ones you find first. The deals you lose money on are the ones whose boundaries you didn't read carefully enough.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 36px); background: var(--card); border: 1px solid var(--line); border-radius: 16px">
+          <h3 style="margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted)">The problem</h3>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--text)">
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>Site selection requires hours of manual research</span></li>
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>Zoning compatibility varies by parcel and is complex</span></li>
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>Opportunities are missed while the analysis is still running</span></li>
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>Cross-referencing spatial data is error-prone</span></li>
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>No single tool brings it all together</span></li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 36px); background: var(--dark); border-radius: 16px">
+          <h3 style="margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #c5ecb2">With Site Genie</h3>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #ffffff">
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9be070" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Site scoring in seconds</span></li>
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9be070" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Zoning compatibility checked per parcel</span></li>
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9be070" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Spatial overlays reveal hidden opportunities</span></li>
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9be070" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Development feasibility assessed automatically</span></li>
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9be070" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Days of due diligence become a 10-minute conversation</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="audiences" style="background: var(--card); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">Three audiences, one tool</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Built for everyone in the land-deal chain.</h2>
+        <p style="margin: 0; max-width: 60ch; color: var(--muted)">Each side has a view designed for it: the same spatial intelligence, different vantage points on the same parcel.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px 48px">
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Real estate developers</h3>
+          <p style="margin: 0; color: var(--muted)">Acquisitions teams and independent developers picking parcels to buy: multifamily, industrial, retail, mixed-use.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Site selectors &amp; brokers</h3>
+          <p style="margin: 0; color: var(--muted)">Commercial brokers, industrial site consultants and ROI analysts who hunt parcels on behalf of their clients.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Cities &amp; economic development</h3>
+          <p style="margin: 0; color: var(--muted)">Municipal teams marketing parcels to attract investment. Know what's developable on your land before pitching it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="arcgis" style="background: var(--bg); border-top: 1px solid var(--line); padding: clamp(64px, 8vw, 104px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 72px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">Built on Esri</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Every site, mapped on ArcGIS<sup style="font-size: 0.45em; vertical-align: super">®</sup>.</h2>
+        <p style="margin: 0; max-width: 56ch; color: var(--muted)">Site Genie is built with the ArcGIS Maps SDK and ArcGIS Location Services. Address search, nearby places and drive-time areas come from Esri, so the parcel you are weighing sits in its real surroundings, not on a flat list.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; padding: clamp(24px, 3vw, 36px); background: var(--card); border: 1px solid var(--line); border-radius: 16px">
+        <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: block; width: 100%; max-width: 300px"><img src="/esri-partner-startup.png" alt="Esri Partner Network Startup" style="width: 100%; height: auto; display: block"></a>
+        <span style="font-size: 0.875rem; color: var(--muted)">Member of the Esri Partner Network Startup Program.</span>
+      </div>
+    </div>
+  </section>
+
+<section id="demo" style="background: linear-gradient(135deg, #14481b 0%, #1a5a22 45%, #2d8a38 100%); padding: clamp(72px, 9vw, 120px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+      <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #ffffff">Request a demo</span>
+      <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.025em; color: #ffffff">See it on a site you're weighing.</h2>
+      <p style="margin: 0; max-width: 56ch; font-size: 1.0625rem; color: rgba(255, 255, 255, 0.92)">Bring an address or a parcel. We'll walk through what the code allows there, and why.</p>
+      <form id="pg-form" aria-label="Request a demo" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding-top: 8px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="sg-email" style="font-size: 0.8125rem; font-weight: 500; color: #ffffff">Work email</label>
+          <input class="field" id="sg-email" required name="email" type="email" autocomplete="email" placeholder="you@yourfirm.com" style="box-sizing: border-box; width: min(320px, 78vw); min-height: 50px; padding: 12px 18px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.12); color: #ffffff; font-family: var(--font-body); font-size: 0.95rem">
+        </div>
+        <button class="btn btn-white" type="submit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 14px 28px; border: none; border-radius: 50px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1; cursor: pointer">Request Demo</button>
+      </form>
+      <p class="form-status" id="pg-status" role="status" aria-live="polite"></p>
+      <p style="margin: 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.92)">We'll only contact you about Site Genie.</p>
+    </div>
+  </section>
+
+  <footer style="background: var(--card); padding: 48px 0 36px">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+        <a href="/" aria-label="ASAP home" style="display: flex; text-decoration: none"><img src="/img/asap-logo-navy.webp" alt="ASAP, Applied Spatial Analytics Platform" style="height: 44px; width: auto; display: block"></a>
+        <nav aria-label="Products" style="display: flex; flex-wrap: wrap; gap: 8px 28px">
+          <a class="footlink" href="/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Platform</a>
+          <a class="footlink" href="/products/zone-genie.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Zone Genie</a>
+          <a class="footlink" href="/products/fence-genie.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Fence Genie</a>
+          <a class="footlink" href="/security/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Security</a>
+          <a class="footlink" href="/privacy/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Privacy</a>
+        </nav>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 20px; border-top: 1px solid var(--line)">
+        <span style="font-size: 0.8125rem; color: var(--muted)">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</span>
+        <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: block; width: 190px"><img src="/esri-partner-startup.png" alt="Esri Partner Network Startup" style="width: 100%; height: auto; display: block"></a>
+      </div>
+      <p style="margin: 0; font-size: 0.75rem; color: var(--muted)">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
     </div>
   </footer>
 
-  <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
-    } else {
-      document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
-    }
-    /* ── Waitlist modal open/close ───────────────────────────── */
-    const wlModal = document.getElementById('waitlist-modal');
-    let wlLastFocus = null;
-    function openWaitlist() {
-      wlLastFocus = document.activeElement;
-      wlModal.classList.add('open');
-      wlModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      const firstInput = wlModal.querySelector('input[type=email]');
-      if (firstInput) setTimeout(() => firstInput.focus(), 60);
-    }
-    function closeWaitlist() {
-      wlModal.classList.remove('open');
-      wlModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (wlLastFocus) wlLastFocus.focus();
-    }
-    document.querySelectorAll('[data-waitlist-open]').forEach(el => {
-      el.addEventListener('click', e => { e.preventDefault(); openWaitlist(); });
-    });
-    document.querySelectorAll('[data-waitlist-close]').forEach(el => {
-      el.addEventListener('click', closeWaitlist);
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && wlModal.classList.contains('open')) closeWaitlist();
-    });
+</div>
+<script>
 
-    /* ── Priority chips (modal chips = source of truth; hero chips mirror + open modal) ── */
-    const selected = [];
-    const feedback = document.getElementById('shape-feedback');
-    const modalChips = wlModal.querySelectorAll('.shape-chip');
-    const heroChips = document.querySelectorAll('#shape .shape-chip');
-    function renderChips() {
-      const paint = c => {
-        const on = selected.indexOf(c.textContent.trim()) !== -1;
-        c.classList.toggle('is-selected', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      };
-      modalChips.forEach(paint);
-      heroChips.forEach(paint);
-      if (feedback) {
-        if (selected.length === 0) {
-          feedback.classList.remove('show'); feedback.innerHTML = '';
-        } else if (selected.length === 1) {
-          feedback.innerHTML = '✓ We\'ll put <strong>' + selected[0] + '</strong> at the top of the roadmap. <a href="#" data-waitlist-open>Join the waitlist to lock it in →</a>';
-          feedback.classList.add('show');
-        } else {
-          feedback.innerHTML = '✓ Building around your top <strong>' + selected.length + ' priorities</strong>. <a href="#" data-waitlist-open>Join the waitlist to lock it in →</a>';
-          feedback.classList.add('show');
-        }
-        feedback.querySelectorAll('[data-waitlist-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openWaitlist(); }));
-      }
-    }
-    function togglePriority(label) {
-      const i = selected.indexOf(label);
-      if (i === -1) selected.push(label); else selected.splice(i, 1);
-      renderChips();
-    }
-    modalChips.forEach(c => c.addEventListener('click', () => togglePriority(c.textContent.trim())));
-    heroChips.forEach(c => c.addEventListener('click', () => {
-      const label = c.textContent.trim();
-      if (selected.indexOf(label) === -1) selected.push(label);
-      renderChips();
-      openWaitlist();
-    }));
+function postContact(payload) {
+  return fetch("https://us-central1-zone-genie.cloudfunctions.net/contactEmail", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    .then(function (r) { if (r.status === 429) throw new Error("busy"); if (!r.ok) throw new Error("http"); });
+}
+function errText(e) { return e && e.message === "busy" ? "Too many requests. Please try again in a few minutes." : "Something went wrong. Please try again in a few minutes."; }
 
-    /* ── Submit ──────────────────────────────────────────────── */
-    const form = document.getElementById('sg-form');
-    const status = document.getElementById('sg-success');
-    const btn = form.querySelector('[type="submit"]');
-    const ENDPOINT = 'https://us-central1-zone-genie.cloudfunctions.net/contactEmail';
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const email = form.querySelector('[type="email"]').value.trim();
-      const label = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Joining…';
-      try {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            firstName: 'Site Genie Waitlist',
-            lastName: '',
-            email: email,
-            message: 'Waitlist signup.\nPriorities: ' + (selected.length ? selected.join(', ') : '(none selected)')
-          })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        form.style.display = 'none';
-        status.style.color = '';
-        status.classList.add('show');
-        status.textContent = "✓ You're on the waitlist. We'll be in touch when early access opens.";
-      } catch (err) {
-        btn.disabled = false;
-        btn.textContent = label;
-        status.style.color = '#c0392b';
-        status.classList.add('show');
-        status.textContent = "Something went wrong. Please try again in a few minutes.";
-      }
+(function () {
+  var form = document.getElementById("pg-form"), status = document.getElementById("pg-status");
+  var btn = form.querySelector('[type="submit"]');
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var v = function (n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; };
+    var label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…"; status.className = "form-status"; status.textContent = "";
+    postContact({ firstName: 'Site Genie Demo', lastName: '', email: v('email'), message: 'Demo request from the Site Genie product page.' }).then(function () {
+      form.outerHTML = '<p class="form-done" role="status">✓ Thanks. We\'ll be in touch.</p>';
+    }).catch(function (err) {
+      status.className = "form-status error"; status.textContent = errText(err);
+      btn.disabled = false; btn.textContent = label;
     });
-  </script>
+  });
+})();
+
+</script>
 </body>
 </html>

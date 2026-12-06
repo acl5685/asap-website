@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBQ2R1QBDS"></script>
   <script>
@@ -93,1912 +94,521 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    /* ─── Reset ─────────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-    /* ─── Tokens ─────────────────────────────────────────────────── */
-    :root {
-      --bg-base:     #080f1a;
-      --bg-surface:  #0a1628;
-      --bg-elevated: #0f2b4a;
-      --bg-card:     #0d1f38;
-
-      --text-primary:   #e8f0f4;
-      --text-secondary: rgba(232,240,244,0.58);
-      --text-tertiary:  rgba(232,240,244,0.32);
-
-      --accent:       #3db5a6;
-      --accent-dim:   #2a8a7e;
-      --accent-glow:  rgba(61,181,166,0.10);
-      --accent-border: rgba(61,181,166,0.20);
-
-      /* Product brand colors */
-      --color-zg:        #3db5a6;
-      --color-zg-border: rgba(61,181,166,0.28);
-      --color-zg-bg:     rgba(61,181,166,0.06);
-      --color-sg:        #5ec42a;
-      --color-sg-border: rgba(94,196,42,0.28);
-      --color-sg-bg:     rgba(94,196,42,0.06);
-      --color-fg:        #d4831c;
-      --color-fg-border: rgba(212,131,28,0.28);
-      --color-fg-bg:     rgba(212,131,28,0.06);
-
-      --border:       rgba(255,255,255,0.07);
-      --border-light: rgba(255,255,255,0.11);
-
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body:    'Inter', sans-serif;
-
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-
-      --section-pad: clamp(80px, 10vw, 140px);
-      --container:   1160px;
-      --gutter:      clamp(20px, 5vw, 48px);
-    }
-
-    /* ─── Base ───────────────────────────────────────────────────── */
-    body {
-      background: var(--bg-base);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    ::selection { background: var(--accent); color: #080f1a; }
-
-    a { color: inherit; text-decoration: none; }
-
-    img { display: block; max-width: 100%; }
-
-    .container {
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-    }
-
-    /* ─── Nav ────────────────────────────────────────────────────── */
-    .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 12px 0;
-      transition: background-color 280ms var(--ease-out),
-                  box-shadow 280ms var(--ease-out),
-                  padding 280ms var(--ease-out);
-    }
-
-    .nav.scrolled {
-      background: rgba(8,15,26,0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 1px 0 var(--border);
-      padding: 8px 0;
-    }
-
-
-    .nav__inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 36px;
-    }
-
-    .nav__logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .nav__logo img {
-      height: 200px;
-      width: auto;
-      display: block;
-      transition: height 320ms var(--ease-out);
-    }
-
-    .nav.scrolled .nav__logo img {
-      height: 72px;
-    }
-
-    .nav__links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-      flex-shrink: 0;
-    }
-
-    .nav__links a {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: rgba(232,240,244,0.70);
-      transition: color 200ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .nav__links a:hover { color: var(--text-primary); }
-    }
-
-    .nav__cta {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .nav__hamburger {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-      color: var(--text-primary);
-    }
-
-    /* ─── Buttons ────────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 160ms var(--ease-out),
-                  box-shadow 160ms var(--ease-out),
-                  background-color 160ms var(--ease-out);
-    }
-
-    .btn:active { transform: scale(0.97); }
-
-    .btn--ghost {
-      padding: 10px 20px;
-      background: rgba(255,255,255,0.06);
-      color: var(--text-primary);
-      border: 1px solid var(--border-light);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn--ghost:hover {
-        background: rgba(255,255,255,0.10);
-        border-color: rgba(255,255,255,0.18);
-      }
-    }
-
-    .btn--primary {
-      padding: 14px 28px;
-      background: var(--accent);
-      color: #080f1a;
-      font-size: 0.95rem;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn--primary:hover {
-        background: #4ec9b9;
-        box-shadow: 0 8px 32px rgba(61,181,166,0.28);
-        transform: translateY(-1px);
-      }
-    }
-
-    .btn--primary:active { transform: scale(0.97); }
-
-    .btn--outline {
-      padding: 14px 28px;
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border-light);
-      font-size: 0.95rem;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn--outline:hover {
-        border-color: var(--accent-border);
-        color: var(--accent);
-        transform: translateY(-1px);
-      }
-    }
-
-    .btn--outline:active { transform: scale(0.97); }
-
-    /* ─── Mobile Menu ────────────────────────────────────────────── */
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      z-index: 99;
-      background: var(--bg-base);
-      padding: 100px var(--gutter) 40px;
-      flex-direction: column;
-      gap: 8px;
-      opacity: 0;
-      transform: translateY(-8px);
-      transition: opacity 200ms var(--ease-out),
-                  transform 200ms var(--ease-out);
-    }
-
-    .mobile-menu.open {
-      display: flex;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .mobile-menu a {
-      font-size: 1.4rem;
-      font-family: var(--font-display);
-      font-weight: 600;
-      color: var(--text-secondary);
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      transition: color 150ms var(--ease-out);
-    }
-
-    .mobile-menu a:hover { color: var(--text-primary); }
-
-    .mobile-menu .btn--primary { margin-top: 24px; width: fit-content; }
-
-    /* ─── Fade-up animation (scroll-triggered, below fold) ─────── */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 400ms var(--ease-out),
-                  transform 400ms var(--ease-out);
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ─── Hero entrance (fires on load, no observer needed) ─────── */
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-enter {
-        animation: heroFadeUp 500ms var(--ease-out) both;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-enter { opacity: 1; transform: none; }
-    }
-
-    /* ─── Section label ──────────────────────────────────────────── */
-    .eyebrow {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
-    /* ═══════════════════════════════════════════════════════════════
-       HERO
-    ═══════════════════════════════════════════════════════════════ */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      padding: 260px 0 100px;
-      overflow: hidden;
-    }
-
-    /* Ambient grid texture */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(61,181,166,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(61,181,166,0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-      pointer-events: none;
-    }
-
-    /* Ambient radial glow */
-    .hero::after {
-      content: '';
-      position: absolute;
-      top: -20%;
-      right: -10%;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(ellipse at center, rgba(61,181,166,0.07) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .hero__globe {
-      position: absolute;
-      right: -60px;
-      bottom: -40px;
-      width: clamp(380px, 50vw, 680px);
-      height: auto;
-      opacity: 0.055;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .hero__content {
-      position: relative;
-      max-width: 780px;
-    }
-
-    .hero__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 50px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent-glow);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      margin-bottom: 32px;
-    }
-
-    .hero__badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse-dot 2.4s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.75); }
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(3.0rem, 7.2vw, 6.2rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-      color: var(--text-primary);
-      margin-bottom: 28px;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--accent);
-    }
-
-    .hero__sub {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--text-secondary);
-      line-height: 1.65;
-      max-width: 560px;
-      margin-bottom: 48px;
-    }
-
-    .hero__actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .hero__trust {
-      margin-top: 64px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--text-tertiary);
-    }
-
-    .hero__trust-line {
-      width: 24px;
-      height: 1px;
-      background: var(--border-light);
-    }
-
-    /* ═══════════════════════════════════════════════════════════════
-       STATS
-    ═══════════════════════════════════════════════════════════════ */
-    .stats {
-      padding: 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-surface);
-    }
-
-    .stats__grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .stats__item {
-      padding: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 56px);
-      border-right: 1px solid var(--border);
-    }
-
-    .stats__item:last-child { border-right: none; }
-
-    .stats__number {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 5vw, 4.2rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 10px;
-    }
-
-    .stats__number span {
-      color: var(--accent);
-    }
-
-    .stats__label {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
-      max-width: 180px;
-    }
-
-    /* ═══════════════════════════════════════════════════════════════
-       PILLARS
-    ═══════════════════════════════════════════════════════════════ */
-    .pillars {
-      padding: var(--section-pad) 0;
-    }
-
-    .pillars__header {
-      margin-bottom: clamp(48px, 7vw, 80px);
-    }
-
-    .pillars__header h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      max-width: 560px;
-    }
-
-    .pillars__grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .pillar {
-      background: var(--bg-card);
-      padding: clamp(32px, 4vw, 48px) clamp(24px, 3vw, 40px);
-      transition: background-color 200ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .pillar:hover { background: #10253e; }
-    }
-
-    .pillar__num {
-      font-family: var(--font-display);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.10em;
-      color: var(--accent);
-      margin-bottom: 24px;
-    }
-
-    .pillar__icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--accent-glow);
-      border: 1px solid var(--accent-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .pillar__icon svg {
-      width: 20px;
-      height: 20px;
-      stroke: var(--accent);
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .pillar h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 12px;
-      line-height: 1.2;
-    }
-
-    .pillar p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    /* ═══════════════════════════════════════════════════════════════
-       VALIDATION
-    ═══════════════════════════════════════════════════════════════ */
-    .validation {
-      padding: var(--section-pad) 0 clamp(48px, 6vw, 80px);
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .validation__inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(48px, 7vw, 96px);
-      align-items: start;
-    }
-
-    .validation__prose h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.7rem, 3vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-
-    .validation__prose p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 16px;
-      max-width: 480px;
-    }
-
-    .validation__cite {
-      margin-top: 32px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 20px;
-      border-radius: 10px;
-      background: var(--accent-glow);
-      border: 1px solid var(--accent-border);
-    }
-
-    .validation__cite-bar {
-      width: 3px;
-      height: 40px;
-      background: var(--accent);
-      border-radius: 2px;
-      flex-shrink: 0;
-    }
-
-    .validation__cite p {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin: 0;
-      max-width: none;
-    }
-
-    .validation__cite strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Time math table */
-    .time-math {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .time-math__header {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-    }
-
-    .time-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .time-table th {
-      padding: 12px 24px;
-      text-align: left;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-      border-bottom: 1px solid var(--border);
-      background: rgba(0,0,0,0.15);
-    }
-
-    .time-table th:last-child { text-align: right; }
-
-    .time-table td {
-      padding: 14px 24px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    .time-table tr:last-child td { border-bottom: none; }
-
-    .time-table td:last-child {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      font-weight: 500;
-    }
-
-    .time-table .auto {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .time-table .manual {
-      color: var(--text-tertiary);
-    }
-
-    .time-table .total-row td {
-      font-weight: 600;
-      color: var(--text-primary);
-      background: rgba(61,181,166,0.05);
-      border-top: 1px solid var(--accent-border);
-    }
-
-    .time-table .total-row td:last-child {
-      color: var(--accent);
-    }
-
-    /* ═══════════════════════════════════════════════════════════════
-       SUITE
-    ═══════════════════════════════════════════════════════════════ */
-    .suite {
-      padding: clamp(48px, 6vw, 80px) 0 var(--section-pad);
-    }
-
-    .suite__header {
-      text-align: center;
-      margin-bottom: clamp(48px, 7vw, 72px);
-    }
-
-    .suite__header h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
-
-    .suite__header p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-
-    .suite__grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .suite-card {
-      display: block;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: clamp(28px, 3.5vw, 40px);
-      background: var(--bg-card);
-      color: inherit;
-      text-decoration: none;
-      transition: border-color 200ms var(--ease-out),
-                  transform 200ms var(--ease-out);
-    }
-
-    .suite-card--active {
-      border-color: var(--color-zg-border);
-      background: linear-gradient(160deg, #081e22 0%, #071520 100%);
-    }
-
-    .suite-card--pipeline {
-      opacity: 0.55;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .suite-card--zg:hover {
-        border-color: var(--color-zg-border);
-        transform: translateY(-3px);
-      }
-
-      .suite-card--sg:hover {
-        border-color: var(--color-sg-border);
-        transform: translateY(-3px);
-      }
-
-      .suite-card--fg:hover {
-        border-color: var(--color-fg-border);
-        transform: translateY(-3px);
-      }
-
-      .suite-card--pipeline:hover {
-        opacity: 0.75;
-      }
-    }
-
-    .suite-card:active { transform: scale(0.98); }
-
-    .suite-card__mark {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .suite-card__mark img {
-      width: 76%;
-      height: 76%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .suite-card__mark--zg {
-      background: linear-gradient(135deg, #061e20, #0d4840);
-      color: var(--color-zg);
-      border: 1px solid rgba(61,181,166,0.20);
-    }
-
-    .suite-card__mark--sg {
-      background: linear-gradient(135deg, #0c1e06, #1c4208);
-      color: var(--color-sg);
-      border: 1px solid rgba(94,196,42,0.20);
-    }
-
-    .suite-card__mark--fg {
-      background: linear-gradient(135deg, #1e0e00, #4a2600);
-      color: var(--color-fg);
-      border: 1px solid rgba(212,131,28,0.20);
-    }
-
-    .suite-card__status {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 50px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      margin-bottom: 12px;
-    }
-
-    .suite-card__status--live {
-      background: rgba(61,181,166,0.12);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-
-    .suite-card__status--pipeline {
-      background: rgba(255,255,255,0.05);
-      color: var(--text-tertiary);
-      border: 1px solid var(--border);
-    }
-
-    .suite-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 8px;
-    }
-
-    .suite-card p {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* ═══════════════════════════════════════════════════════════════
-       CTA / FORM
-    ═══════════════════════════════════════════════════════════════ */
-    .cta-section {
-      padding: var(--section-pad) 0;
-      border-top: 1px solid var(--border);
-      background: var(--bg-surface);
-    }
-
-    .cta-section__inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(48px, 7vw, 96px);
-      align-items: center;
-    }
-
-    .cta-section__left h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-
-    .cta-section__left > p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 36px;
-      max-width: 460px;
-    }
-
-
-    /* Form */
-    .demo-form {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: clamp(28px, 4vw, 44px);
-    }
-
-    .demo-form h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .demo-form__sub {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 28px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .form-group.full { grid-column: 1 / -1; }
-
-    label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-    }
-
-    input, select, textarea {
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 11px 14px;
-      outline: none;
-      width: 100%;
-      transition: border-color 150ms var(--ease-out),
-                  background-color 150ms var(--ease-out);
-      -webkit-appearance: none;
-    }
-
-    input::placeholder, textarea::placeholder {
-      color: var(--text-tertiary);
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      background: rgba(61,181,166,0.04);
-    }
-
-    select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(232,240,244,0.4)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      padding-right: 36px;
-      cursor: pointer;
-    }
-
-    select option {
-      background: #0d1f38;
-      color: var(--text-primary);
-    }
-
-    textarea { resize: vertical; min-height: 90px; }
-
-    .form-submit {
-      margin-top: 4px;
-    }
-
-    .form-submit .btn--primary {
-      width: 100%;
-      padding: 15px;
-      font-size: 1rem;
-    }
-
-    .form-note {
-      margin-top: 12px;
-      font-size: 0.75rem;
-      color: var(--text-tertiary);
-      text-align: center;
-    }
-
-    .form-status {
-      display: none;
-      text-align: center;
-      padding: 20px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-
-    .form-status.success {
-      display: block;
-      background: rgba(61,181,166,0.08);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-    }
-
-    .form-status.error {
-      display: block;
-      background: rgba(220,60,60,0.08);
-      border: 1px solid rgba(220,60,60,0.2);
-      color: #f87171;
-    }
-
-    /* ═══════════════════════════════════════════════════════════════
-       FOOTER
-    ═══════════════════════════════════════════════════════════════ */
-    .footer {
-      padding: 28px 0 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer__inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    .footer__brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .footer__brand img {
-      height: 28px;
-      width: auto;
-    }
-
-    .footer__links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .footer__links a {
-      font-size: 0.85rem;
-      color: var(--text-tertiary);
-      transition: color 150ms var(--ease-out);
-    }
-
-    .footer__social {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .footer__social svg { display: block; }
-      transition: color 150ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .footer__links a:hover { color: var(--text-secondary); }
-    }
-
-    .footer__bottom {
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer__copy {
-      font-size: 0.8rem;
-      color: var(--text-tertiary);
-    }
-
-    .footer__tagline {
-      font-size: 0.8rem;
-      color: var(--text-tertiary);
-      font-family: var(--font-display);
-      font-weight: 500;
-    }
-
-    /* ─── Reduced motion ─────────────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      .fade-up {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-
-      .hero__badge-dot { animation: none; }
-
-      .btn, .suite-card, .pillar, .nav, input, select, textarea {
-        transition: none;
-      }
-    }
-
-    /* ─── Responsive ─────────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .nav__links { display: none; }
-      .nav__cta .btn--ghost { display: none; }
-      .nav__hamburger { display: flex; }
-
-      .stats__grid { grid-template-columns: 1fr; }
-      .stats__item {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 36px var(--gutter);
-      }
-      .stats__item:last-child { border-bottom: none; }
-
-      .pillars__grid { grid-template-columns: 1fr; gap: 1px; }
-
-      .validation__inner { grid-template-columns: 1fr; gap: 40px; }
-
-      .suite__grid { grid-template-columns: 1fr; }
-
-      .cta-section__inner { grid-template-columns: 1fr; }
-
-      .form-row { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 { font-size: clamp(2.4rem, 11vw, 3.4rem); }
-      .hero__actions { flex-direction: column; align-items: flex-start; }
-      .hero__actions .btn { width: 100%; justify-content: center; }
-
-      .footer__inner { flex-direction: column; gap: 24px; }
-      .footer__links { flex-direction: column; gap: 12px; }
-      .footer__bottom { flex-direction: column; align-items: flex-start; }
-    }
-
-    /* ─── Contact Modal ──────────────────────────────────────── */
-    .contact-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(8,15,26,0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms var(--ease-out);
-    }
-
-    .contact-modal.open {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    .contact-modal__card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 40px;
-      width: 100%;
-      max-width: 480px;
-      position: relative;
-      transform: translateY(16px);
-      transition: transform 240ms var(--ease-out);
-    }
-
-    .contact-modal.open .contact-modal__card {
-      transform: translateY(0);
-    }
-
-    .contact-modal__close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text-tertiary);
-      padding: 6px;
-      line-height: 1;
-      transition: color 150ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .contact-modal__close:hover { color: var(--text-primary); }
-    }
-
-    .contact-modal__title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .contact-modal__sub {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin-bottom: 28px;
-    }
-
-    .contact-modal__status {
-      margin-top: 14px;
-      font-size: 0.875rem;
-      min-height: 20px;
-    }
-
-    .contact-modal__status.error { color: #f87171; }
-
-    .contact-modal__thanks {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 16px 0 8px;
-      opacity: 0;
-      transition: opacity 300ms var(--ease-out);
-    }
-
-    .contact-modal__thanks.visible { opacity: 1; }
-
-    .contact-modal__check {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--accent-glow);
-      border: 1px solid var(--accent-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      color: var(--accent);
-    }
-
-    .contact-modal__thanks h3 {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .contact-modal__thanks p {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin-bottom: 28px;
-      max-width: 300px;
-    }
-
-    /* ─── Esri Partner band + footer badge ───────────────────── */
-    .built-on {
-      padding: clamp(64px, 8vw, 104px) 0;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .built-on__grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 40px 72px;
-      align-items: start;
-    }
-    .built-on__intro p { margin-top: 16px; max-width: 48ch; color: rgba(232,240,244,0.70); }
-    .built-on__badge { display: inline-flex; align-items: center; gap: 18px; margin-top: 28px; text-decoration: none; }
-    .built-on__badge img { height: 48px; width: auto; }
-    .built-on__badge span { max-width: 22ch; padding-left: 18px; border-left: 1px solid var(--border-light); font-size: 0.85rem; line-height: 1.45; color: rgba(232,240,244,0.70); }
-    .built-on__intro .built-on__ready { margin-top: 24px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; font-size: 0.95rem; line-height: 1.6; }
-    .built-on__ready strong { color: var(--text-primary, #e8f0f4); font-weight: 600; }
-    .built-on__list { list-style: none; margin: 0; padding: 0; }
-    .built-on__list li { padding: 20px 0; border-top: 1px solid var(--border); }
-    .built-on__list li:last-child { border-bottom: 1px solid var(--border); }
-    .built-on__list h3 { font-size: 1.05rem; margin: 0 0 6px; }
-    .built-on__list p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: rgba(232,240,244,0.70); }
-    .built-on__intro h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      text-wrap: balance;
-    }
-    .built-on h2 sup { font-size: 0.42em; vertical-align: super; line-height: 0; }
-    .footer__tm { flex-basis: 100%; font-size: 0.75rem; color: rgba(232,240,244,0.50); }
-    .footer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
-    .footer__partner { display: flex; align-items: center; gap: 14px; }
-    .footer__partner-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-    .footer__partner img { height: 44px; width: auto; }
-    @media (max-width: 600px) {
-      .built-on__badge span { display: none; }
-    }
-  </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+:root {
+  --bg-base: #080f1a;
+  --bg-surface: #0a1628;
+  --bg-elevated: #0f2b4a;
+  --bg-card: #0d1f38;
+  --text-primary: #e8f0f4;
+  --text-secondary: rgba(232, 240, 244, 0.66);
+  --text-quiet: rgba(232, 240, 244, 0.58);
+  --accent: #3db5a6;
+  --accent-bright: #4ec9b9;
+  --accent-glow: rgba(61, 181, 166, 0.10);
+  --accent-border: rgba(61, 181, 166, 0.20);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-light: rgba(255, 255, 255, 0.11);
+  --color-sg: #5ec42a;
+  --color-fg: #d4831c;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+body { margin: 0; background: #080f1a; }
+a { color: #3db5a6; }
+a:hover { color: #4ec9b9; }
+:focus-visible { outline: 2px solid #3db5a6; outline-offset: 2px; }
+.btn { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), color 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: #3db5a6; color: #080f1a; }
+.btn-outline { background: transparent; color: #e8f0f4; border-color: rgba(255, 255, 255, 0.18); }
+.btn-ghost { background: rgba(255, 255, 255, 0.06); color: #e8f0f4; border-color: rgba(255, 255, 255, 0.11); }
+.navlink { color: rgba(232, 240, 244, 0.74); }
+.footlink { color: rgba(232, 240, 244, 0.66); }
+.textlink { color: #3db5a6; }
+.shot { border-color: rgba(255, 255, 255, 0.12); transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: #4ec9b9; color: #080f1a; }
+  .btn-outline:hover { border-color: rgba(61, 181, 166, 0.45); color: #3db5a6; }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.10); color: #e8f0f4; }
+  .navlink:hover, .footlink:hover { color: #e8f0f4; }
+  .textlink:hover { color: #4ec9b9; }
+  .shot:hover { border-color: rgba(61, 181, 166, 0.45); transform: translateY(-3px); }
+}
+.field { transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.field:focus { border-color: #3db5a6; outline: none; }
+.field::placeholder { color: rgba(232, 240, 244, 0.42); }
+@media (max-width: 860px) { .nav-links { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .field, .shot { transition: none; } .btn:active, .shot:hover { transform: none; } }
+
+@media (max-width: 860px) { .nav-links { display: none !important; } }
+@media (max-width: 420px) { nav[aria-label="Primary"] .btn { padding: 10px 16px !important; font-size: 0.85rem !important; } nav[aria-label="Primary"] img { height: 38px !important; } }
+.lk-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; margin: 0; padding: 6px; list-style: none; background: #0d1f38; border: 1px solid rgba(61, 181, 166, 0.45); border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); max-height: 320px; overflow: auto; }
+.lk-list[hidden] { display: none; }
+.lk-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; cursor: pointer; color: #e8f0f4; }
+.lk-list li span { color: rgba(232, 240, 244, 0.58); font-size: 0.85rem; }
+.lk-list li[aria-selected="true"], .lk-list li:hover { background: rgba(61, 181, 166, 0.16); }
+.lk-hint { margin: 0; font-size: 0.8125rem; color: var(--text-quiet); }
+.lk-result { padding: 20px 22px; border-radius: 16px; border: 1px solid rgba(61, 181, 166, 0.55); background: linear-gradient(180deg, rgba(61, 181, 166, 0.14), rgba(61, 181, 166, 0.03)), var(--bg-surface); }
+.lk-result.no { border-color: rgba(212, 131, 28, 0.55); background: linear-gradient(180deg, rgba(212, 131, 28, 0.14), rgba(212, 131, 28, 0.03)), var(--bg-surface); }
+.lk-result.miss { border-color: var(--border-light); background: var(--bg-surface); }
+.lk-tag { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 50px; background: rgba(61, 181, 166, 0.2); color: #7fe0d3; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.lk-result.no .lk-tag { background: rgba(212, 131, 28, 0.2); color: #f2b86b; }
+.lk-result.miss .lk-tag { background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
+.lk-title { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.25; color: var(--text-primary); }
+.lk-body { margin: 8px 0 0; font-size: 0.95rem; color: var(--text-secondary); }
+.lk-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.form-status { margin: 0; font-size: 0.875rem; text-align: center; color: var(--text-secondary); }
+.form-status:empty { display: none; }
+.form-status.error { color: #ffb4a8; }
+.form-done { margin: 0; padding: 28px 8px; text-align: center; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--text-primary); }
+
+</style>
 </head>
 <body>
+<div style="background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased">
 
-  <!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
-  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <div class="nav__inner">
-        <a class="nav__logo" href="index.html" aria-label="ASAP — Applied Spatial Analytics Platform (home)">
-          <img src="asap-logo-official-white-wordmark.webp" alt="ASAP" width="512" height="512" decoding="async">
+  <header style="position: relative; background-color: var(--bg-base); background-image: radial-gradient(720px circle at 88% 0%, rgba(61, 181, 166, 0.10), rgba(61, 181, 166, 0) 62%), linear-gradient(rgba(61, 181, 166, 0.035) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(61, 181, 166, 0.035) 1px, rgba(0, 0, 0, 0) 1px); background-size: auto, 64px 64px, 64px 64px; border-bottom: 1px solid var(--border)">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+
+      <nav aria-label="Primary" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0">
+        <a href="/" aria-label="ASAP home" style="display: flex; align-items: center; text-decoration: none">
+          <img src="/img/asap-logo-white.webp" alt="ASAP, Applied Spatial Analytics Platform" style="height: 46px; width: auto; display: block">
         </a>
-
-        <ul class="nav__links">
-          <li><a href="#pillars">How It Works</a></li>
-          <li><a href="#validation">Validation</a></li>
-          <li><a href="#suite">Products</a></li>
-          <li><a href="#arcgis">ArcGIS</a></li>
-        </ul>
-
-        <div class="nav__cta">
-          <a class="btn btn--primary" href="#demo">Request Demo</a>
+        <div class="nav-links" style="display: flex; align-items: center; gap: 36px">
+          <a class="navlink" href="#approach" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">How It Works</a>
+          <a class="navlink" href="#time-math" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">Time Math</a>
+          <a class="navlink" href="#products" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">Products</a>
+          <a class="navlink" href="#esri" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">ArcGIS</a>
         </div>
+        <a class="btn btn-ghost" href="#demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 10px 22px; border-width: 1px; border-style: solid; border-radius: 50px; font-size: 0.9rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Request a Demo</a>
+      </nav>
 
-        <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-            <line x1="3" y1="7" x2="19" y2="7"/>
-            <line x1="3" y1="15" x2="19" y2="15"/>
-          </svg>
-        </button>
+      <div id="top" style="display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 5vw, 56px)">
+        <h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1.05; letter-spacing: -0.035em; color: var(--text-primary)">Zoning answers in seconds.<br><span style="color: var(--accent)">Cited to the code.</span></h1>
+        <p style="margin: 0; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary)">ASAP is the Applied Spatial Analytics Platform. Zone Genie, Site Genie and Fence Genie read the parcel, the zoning code and the map, then tell planners, developers and homeowners what is allowed, and why. Genie's library holds the zoning codes of 1,000+ municipalities.</p>
+        <div style="align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding-top: 8px">
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <a class="btn btn-primary" href="#demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Request a Demo</a>
+            <a class="btn btn-outline" href="#products" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; border-width: 1px; border-style: solid; border-radius: 50px; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Explore the Products</a>
+          </div>
+          <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+            <img src="/esri-partner-startup-rev.png" alt="Esri Partner Network Startup" style="width: 210px; height: auto; display: block">
+            <span style="max-width: 21ch; padding-left: 18px; border-left: 1px solid var(--border-light); font-size: 0.8125rem; line-height: 1.45; color: var(--text-secondary)">Member of the Esri Partner Network Startup Program.</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="lookup" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 40px 64px; align-items: center; margin-bottom: clamp(48px, 6vw, 80px); padding: clamp(28px, 4vw, 48px); border-radius: 22px; border: 1px solid var(--accent-border); background: linear-gradient(160deg, rgba(61, 181, 166, 0.10), rgba(15, 43, 74, 0.35) 55%, rgba(8, 15, 26, 0.6)); box-shadow: 0 40px 120px rgba(15, 43, 74, 0.55)">
+        <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent)">Code library</span>
+          <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.025em; color: var(--text-primary)">Is your city in Genie's library?</h2>
+          <p style="margin: 0; max-width: 46ch; color: var(--text-secondary)">Look up any city, village or county. If its zoning code is loaded, Genie can read it and cite it today. If not, ask us to add it.</p>
+          <p style="margin: 0; font-size: 0.8125rem; color: var(--text-quiet)">A code in the library means Genie can read it. It does not mean the municipality uses ASAP.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+          <form id="lk-form" role="search" aria-label="Look up a city" autocomplete="off" novalidate style="position: relative; display: flex; gap: 10px; padding: 8px; border-radius: 16px; background: var(--bg-card); border: 1px solid rgba(61, 181, 166, 0.55)">
+            <label for="lk-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">City, village or county, with its state</label>
+            <input class="field" id="lk-q" name="q" type="text" placeholder="City, village or county, e.g. Parma, OH" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lk-list" spellcheck="false" style="flex: 1; min-width: 0; min-height: 52px; box-sizing: border-box; padding: 0 14px; border: 0; background: transparent; color: var(--text-primary); font-family: var(--font-body); font-size: 1.0625rem">
+            <button class="btn btn-primary" id="lk-go" type="submit" style="flex: none; min-height: 52px; padding: 0 26px; border: none; border-radius: 11px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1; cursor: pointer">Check</button>
+            <ul class="lk-list" id="lk-list" role="listbox" aria-label="Matching places" hidden></ul>
+          </form>
+          <p class="lk-hint" id="lk-hint">Pick a place from the list, or type the name and state.</p>
+          <div class="lk-result" id="lk-result" role="status" aria-live="polite" hidden></div>
+        </div>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
-    <a href="#pillars" class="mobile-menu__link">How It Works</a>
-    <a href="#validation" class="mobile-menu__link">Validation</a>
-    <a href="#suite" class="mobile-menu__link">Products</a>
-    <a href="#arcgis" class="mobile-menu__link">ArcGIS</a>
-    <a class="btn btn--primary" href="#demo">Request Demo</a>
-  </div>
-
-  <main>
-
-    <!-- ═══ HERO ════════════════════════════════════════════════════ -->
-    <section class="hero" aria-label="Hero">
-      <img class="hero__globe" src="asap-globe.svg" alt="" aria-hidden="true">
-
-      <div class="container">
-        <div class="hero__content">
-          <div class="hero__badge hero-enter" style="animation-delay: 0ms;">
-            <span class="hero__badge-dot" aria-hidden="true"></span>
-            Zone Genie, Site Genie &amp; Fence Genie — Live in Production
-          </div>
-
-          <h1 class="hero-enter" style="animation-delay: 80ms;">
-            Zoning Review<br>in <em>70 Seconds.</em>
-          </h1>
-
-          <p class="hero__sub hero-enter" style="animation-delay: 160ms;">
-            Zone Genie automates zoning and permit compliance review for municipal planning departments — cutting weeks of manual staff time to minutes per application.
-          </p>
-
-          <div class="hero__actions hero-enter" style="animation-delay: 240ms;">
-            <a class="btn btn--primary" href="#demo">Request a Demo</a>
-            <a class="btn btn--outline" href="#validation">See Real Results</a>
-          </div>
-
-          <div class="hero__trust hero-enter" style="animation-delay: 320ms;">
-            <span class="hero__trust-line" aria-hidden="true"></span>
-            Built for cities of any size
-          </div>
+  <section id="approach" style="background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: clamp(64px, 8vw, 108px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 64px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent)">How it works</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary)">Everything a planner checks, done automatically.</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px 48px">
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--border-light)">
+          <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--accent); font-variant-numeric: tabular-nums">01</span>
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--text-primary)">Built for the queue</h3>
+          <p style="margin: 0; color: var(--text-secondary)">Zone Genie fits the workflow your department already has. Applicants submit. Genie runs the review. Staff review the structured output.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--border-light)">
+          <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--accent); font-variant-numeric: tabular-nums">02</span>
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--text-primary)">Validated, not vibes</h3>
+          <p style="margin: 0; color: var(--text-secondary)">Every finding is traceable to a specific code section. Genie cites its source. Staff can verify in seconds, and residents get answers.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--border-light)">
+          <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--accent); font-variant-numeric: tabular-nums">03</span>
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--text-primary)">Trustworthy by design</h3>
+          <p style="margin: 0; color: var(--text-secondary)">Genie flags what it cannot determine. When something requires human judgment, such as a variance request or an edge case, it says so clearly.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ═══ PILLARS ══════════════════════════════════════════════════ -->
-    <section class="pillars" id="pillars" aria-label="How it works">
-      <div class="container">
-        <div class="pillars__header fade-up">
-          <p class="eyebrow">How It Works</p>
-          <h2>Everything a planner checks, done automatically.</h2>
-        </div>
+  <section id="time-math" style="background: var(--bg-base); border-bottom: 1px solid var(--border); padding: clamp(64px, 8vw, 108px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 56px 80px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent)">The time math</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary)">What happens to the hours your staff used to spend.</h2>
+        <p style="margin: 0; max-width: 54ch; color: var(--text-secondary)">A standard zoning review takes a skilled planner 1 to 1.5 hours per application: pulling the parcel, reading the district code, checking setbacks, flagging use compliance. Zone Genie does the same work in under 70 seconds.</p>
+        <p style="margin: 0; max-width: 54ch; color: var(--text-secondary)">That time does not disappear. It moves to the work that still requires a human: site visits, community input, complex projects.</p>
+      </div>
+      <div style="min-width: 0; overflow-x: auto; padding: clamp(20px, 2.5vw, 32px); background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px">
+        <table style="width: 100%; min-width: 360px; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums">
+          <caption style="caption-side: top; text-align: left; padding-bottom: 12px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary)">Review step breakdown</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary)">Step</th>
+              <th scope="col" style="text-align: right; padding: 10px 0 10px 16px; border-bottom: 1px solid var(--border-light); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary)">Manual</th>
+              <th scope="col" style="text-align: right; padding: 10px 0 10px 16px; border-bottom: 1px solid var(--border-light); font-size: 0.75rem; font-weight: 600; color: var(--accent)">Genie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text-primary)">Parcel &amp; zoning lookup</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border); text-align: right; color: var(--text-secondary); white-space: nowrap">~5 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border); text-align: right; color: var(--accent); white-space: nowrap">&lt;5 sec</td></tr>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text-primary)">District code retrieval</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border); text-align: right; color: var(--text-secondary); white-space: nowrap">~15 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border); text-align: right; color: var(--accent); white-space: nowrap">Automatic</td></tr>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text-primary)">Setback &amp; dimensional check</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border); text-align: right; color: var(--text-secondary); white-space: nowrap">~5 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border); text-align: right; color: var(--accent); white-space: nowrap">Automatic</td></tr>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text-primary)">Use compliance review</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border); text-align: right; color: var(--text-secondary); white-space: nowrap">15–40 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border); text-align: right; color: var(--accent); white-space: nowrap">Automatic</td></tr>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--border-light); color: var(--text-primary)">Findings writeup</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border-light); text-align: right; color: var(--text-secondary); white-space: nowrap">~25 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--border-light); text-align: right; color: var(--accent); white-space: nowrap">Automatic</td></tr>
+            <tr><td style="padding: 16px 0 0; font-weight: 600; color: var(--text-primary)">Total per application</td><td style="padding: 16px 0 0 16px; text-align: right; font-weight: 600; color: var(--text-primary); white-space: nowrap">1–1.5 hours</td><td style="padding: 16px 0 0 16px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap">&lt;70 seconds</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-        <div class="pillars__grid fade-up" style="transition-delay:60ms;">
+  <section id="products" style="background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: clamp(64px, 8vw, 108px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent)">The ASAP platform</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary)">One platform. Every permit touchpoint.</h2>
+        <p style="margin: 0; max-width: 62ch; color: var(--text-secondary)">The same engine answers the same question for three different people: what does the code allow here?</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
 
-          <div class="pillar">
-            <div class="pillar__num">01</div>
-            <div class="pillar__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/>
-                <circle cx="17.5" cy="17.5" r="3.5"/>
-              </svg>
+        <article style="display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; min-width: 0">
+          <a href="/products/zone-genie.html" aria-label="Open the Zone Genie page" style="display: block; border-bottom: 1px solid var(--border)"><img src="/img/thumb-zone-genie.webp" alt="The Zone Genie page: Zoning review in 70 seconds" style="display: block; width: 100%; height: auto"></a>
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px">
+            <div style="display: flex; align-items: center; gap: 14px">
+              <div style="width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #061e20, #0d4840); border: 1px solid rgba(61, 181, 166, 0.20); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="/zone-genie-lamp.webp" alt="" aria-hidden="true" style="height: 34px; width: auto; display: block"></div>
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--text-primary)">Zone Genie</h3>
+                <span style="font-size: 0.8125rem; color: var(--text-secondary)">For municipal planning departments</span>
+              </div>
             </div>
-            <h3>Built for the Queue</h3>
-            <p>Zone Genie fits the workflow your department already has. Applicants submit. Genie runs the review. Staff review the structured output.</p>
+            <p style="margin: 0; color: var(--text-secondary)">Reads the application, pulls the parcel, references your zoning code and returns a complete, cited review in under 70 seconds.</p>
+            <a class="textlink" href="/products/zone-genie.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; font-size: 0.95rem; font-weight: 600; text-decoration: none">Explore Zone Genie<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
           </div>
+        </article>
 
-          <div class="pillar">
-            <div class="pillar__num">02</div>
-            <div class="pillar__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M9 12l2 2 4-4"/>
-                <path d="M12 3a9 9 0 100 18A9 9 0 0012 3z"/>
-              </svg>
+        <article style="display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; min-width: 0">
+          <a href="/products/site-genie.html" aria-label="Open the Site Genie page" style="display: block; border-bottom: 1px solid var(--border)"><img src="/img/thumb-site-genie.webp" alt="The Site Genie page: Know what you can build before you buy" style="display: block; width: 100%; height: auto"></a>
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px">
+            <div style="display: flex; align-items: center; gap: 14px">
+              <div style="width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #0c1e06, #1c4208); border: 1px solid rgba(94, 196, 42, 0.20); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="/site-genie-lamp.webp" alt="" aria-hidden="true" style="height: 34px; width: auto; display: block"></div>
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--text-primary)">Site Genie</h3>
+                <span style="font-size: 0.8125rem; color: var(--text-secondary)">For developers and site selectors</span>
+              </div>
             </div>
-            <h3>Validated, Not Vibes</h3>
-            <p>Every finding is traceable to a specific code section. Genie cites its source. Staff can verify in seconds — and residents get answers.</p>
+            <p style="margin: 0; color: var(--text-secondary)">Finds the lots where your project is allowed and shows what each one can hold, before you commit a dollar.</p>
+            <a class="textlink" href="/products/site-genie.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; font-size: 0.95rem; font-weight: 600; text-decoration: none">Explore Site Genie<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
           </div>
+        </article>
 
-          <div class="pillar">
-            <div class="pillar__num">03</div>
-            <div class="pillar__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 3l8 3.5v5c0 4.5-3.4 8.7-8 10-4.6-1.3-8-5.5-8-10v-5L12 3z"/>
-              </svg>
+        <article style="display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; min-width: 0">
+          <a href="/products/fence-genie.html" aria-label="Open the Fence Genie page" style="display: block; border-bottom: 1px solid var(--border)"><img src="/img/thumb-fence-genie.webp" alt="The Fence Genie page: Find out how tall your fence can be, before you buy it" style="display: block; width: 100%; height: auto"></a>
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px">
+            <div style="display: flex; align-items: center; gap: 14px">
+              <div style="width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #1e0e00, #4a2600); border: 1px solid rgba(212, 131, 28, 0.20); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="/fence-genie-lamp.webp" alt="" aria-hidden="true" style="height: 34px; width: auto; display: block"></div>
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--text-primary)">Fence Genie</h3>
+                <span style="font-size: 0.8125rem; color: var(--text-secondary)">For homeowners and fence contractors</span>
+              </div>
             </div>
-            <h3>Trustworthy by Design</h3>
-            <p>Genie flags what it cannot determine. When something requires human judgment — variance requests, edge cases — it says so clearly.</p>
+            <p style="margin: 0; color: var(--text-secondary)">Pulls the lot lines, colours the yard by what the code allows and produces a site plan for the permit counter.</p>
+            <a class="textlink" href="/products/fence-genie.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; font-size: 0.95rem; font-weight: 600; text-decoration: none">Explore Fence Genie<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
           </div>
+        </article>
 
-        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ═══ VALIDATION ════════════════════════════════════════════════ -->
-    <section class="validation" id="validation" aria-label="Real results">
-      <div class="container">
-        <div class="validation__inner">
+  
 
-          <div class="validation__prose fade-up">
-            <p class="eyebrow">The Time Math</p>
-            <h2>What happens to the hours your staff used to spend.</h2>
-            <p>
-              A standard zoning review — pulling the parcel, reading the district code, checking setbacks, flagging use compliance — takes a skilled planner 1 to 1.5 hours per application. Zone Genie does the same work in under 70 seconds.
-            </p>
-            <p>
-              That time doesn't disappear. It moves to the work that still requires a human: site visits, community input, complex projects. The queue moves. Staff morale improves.
-            </p>
-          </div>
-
-          <div class="fade-up" style="transition-delay:80ms;">
-            <div class="time-math">
-              <div class="time-math__header">Review Step Breakdown</div>
-              <table class="time-table" aria-label="Time comparison per review step">
-                <thead>
-                  <tr>
-                    <th scope="col">Step</th>
-                    <th scope="col">Manual</th>
-                    <th scope="col" style="color: var(--accent);">Genie</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Parcel &amp; zoning lookup</td>
-                    <td class="manual">~5 min</td>
-                    <td class="auto">&lt;5 sec</td>
-                  </tr>
-                  <tr>
-                    <td>District code retrieval</td>
-                    <td class="manual">~15 min</td>
-                    <td class="auto">Automatic</td>
-                  </tr>
-                  <tr>
-                    <td>Setback &amp; dimensional check</td>
-                    <td class="manual">~5 min</td>
-                    <td class="auto">Automatic</td>
-                  </tr>
-                  <tr>
-                    <td>Use compliance review</td>
-                    <td class="manual">15–40 min</td>
-                    <td class="auto">Automatic</td>
-                  </tr>
-                  <tr>
-                    <td>Findings writeup</td>
-                    <td class="manual">~25 min</td>
-                    <td class="auto">Automatic</td>
-                  </tr>
-                  <tr class="total-row">
-                    <td><strong>Total per application</strong></td>
-                    <td><strong>1–1.5 hours</strong></td>
-                    <td><strong>&lt;70 seconds</strong></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ SUITE ════════════════════════════════════════════════════ -->
-    <section class="suite" id="suite" aria-label="Product suite">
-      <div class="container">
-        <div class="suite__header fade-up">
-          <p class="eyebrow">The ASAP Platform</p>
-          <h2>One platform. Every permit touchpoint.</h2>
-        </div>
-
-        <div class="suite__grid">
-          <a class="suite-card suite-card--active suite-card--zg fade-up" href="products/zone-genie.html">
-            <div class="suite-card__mark suite-card__mark--zg" aria-label="Zone Genie logo mark"><img src="zone-genie-lamp.webp" alt="" width="79" height="160" loading="lazy" decoding="async"></div>
-            <h3>Zone Genie</h3>
-            <p>AI-powered zoning and permit compliance review for municipal planning departments. Reduces review time from weeks to minutes.</p>
-          </a>
-
-          <a class="suite-card suite-card--sg fade-up" style="transition-delay:80ms;" href="products/site-genie.html">
-            <div class="suite-card__mark suite-card__mark--sg" aria-label="Site Genie logo mark"><img src="site-genie-lamp.webp" alt="" width="80" height="160" loading="lazy" decoding="async"></div>
-            <h3>Site Genie</h3>
-            <p>AI-powered site selection and development feasibility analysis for real estate developers. Know what's buildable before you bid.</p>
-          </a>
-
-          <a class="suite-card suite-card--fg fade-up" style="transition-delay:160ms;" href="products/fence-genie.html">
-            <div class="suite-card__mark suite-card__mark--fg" aria-label="Fence Genie logo mark"><img src="fence-genie-lamp.webp" alt="" width="80" height="160" loading="lazy" decoding="async"></div>
-            <h3>Fence Genie</h3>
-            <p>Homeowner-facing fence permit and site plan generator. Instant setback guidance and permit-ready documents for any parcel.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ BUILT ON ARCGIS ═══════════════════════════════════════ -->
-    <section class="built-on" id="arcgis" aria-labelledby="arcgis-title">
-      <div class="container">
-        <div class="built-on__grid">
-          <div class="built-on__intro fade-up">
-            <p class="eyebrow">Built on Esri</p>
-            <h2 id="arcgis-title">The map behind every answer is ArcGIS<sup>®</sup>.</h2>
-            <p>A zoning answer is only as good as the map data it starts from. Each Genie reads that ground truth from ArcGIS, then checks it against the zoning code and cites the section.</p>
-            <a class="built-on__badge" href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
-              <img src="esri-partner-startup-rev.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
-              <span>Member of the Esri Partner Network Startup Program.</span>
-            </a>
-            <p class="built-on__ready"><strong>Already on ArcGIS? You’re ready.</strong> We connect Genie to the map services your city already publishes, with nothing to install or convert. Esri’s tools and support stand behind the platform, and you work directly with the team that builds it.</p>
-          </div>
-          <ul class="built-on__list fade-up" style="transition-delay:80ms;">
-            <li>
-              <h3>Zone Genie</h3>
-              <p>Reads the ArcGIS map services a city already publishes, at the moment of review, so every finding matches the official GIS.</p>
-            </li>
-            <li>
-              <h3>Site Genie</h3>
-              <p>Built with the ArcGIS Maps SDK and ArcGIS Location Services: address search, nearby places and drive-time areas around every site a developer weighs.</p>
-            </li>
-            <li>
-              <h3>Fence Genie</h3>
-              <p>Finds the property with ArcGIS geocoding, outlines the lot from county parcel data and draws the fence plan over Esri basemaps.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ CTA / FORM ════════════════════════════════════════════════ -->
-    <section class="cta-section" id="demo" aria-label="Request a demo">
-      <div class="container">
-        <div class="cta-section__inner">
-
-          <div class="cta-section__left fade-up">
-            <p class="eyebrow">Request a Demo</p>
-            <h2>See it on your city's data.</h2>
-            <p>
-              We'll walk through a live review using your zoning code and real permit applications from your queue — so you can see exactly what your staff gets back.
-            </p>
-
-          </div>
-
-          <div class="fade-up" style="transition-delay:80ms;">
-            <div class="demo-form">
-              <h3>Book a 30-minute walkthrough</h3>
-              <p class="demo-form__sub">No pitch deck. Just the product, on your jurisdiction's data.</p>
-
-              <form id="demo-form" action="https://us-central1-zone-genie.cloudfunctions.net/contactEmail" method="POST" novalidate>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="first-name">First name</label>
-                    <input type="text" id="first-name" name="firstName" placeholder="Maria" required autocomplete="given-name">
-                  </div>
-                  <div class="form-group">
-                    <label for="last-name">Last name</label>
-                    <input type="text" id="last-name" name="lastName" placeholder="Chen" required autocomplete="family-name">
-                  </div>
-                </div>
-
-                <div class="form-group full">
-                  <label for="email">Work email</label>
-                  <input type="email" id="email" name="email" placeholder="mchen@cityofyourcity.gov" required autocomplete="email">
-                </div>
-
-                <div class="form-group full">
-                  <label for="title">Your role</label>
-                  <select id="title" name="title" required>
-                    <option value="" disabled selected>Select your role</option>
-                    <option>Zoning Administrator</option>
-                    <option>Planning Director</option>
-                    <option>Building Official</option>
-                    <option>City Manager / Administrator</option>
-                    <option>GIS / Data Staff</option>
-                    <option>IT Director</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-
-                <div class="form-group full">
-                  <label for="city">City / Municipality</label>
-                  <input type="text" id="city" name="city" placeholder="City of Springfield, OH" required autocomplete="organization">
-                </div>
-
-                <div class="form-group full">
-                  <label for="population">Approximate population</label>
-                  <select id="population" name="population">
-                    <option value="" disabled selected>Select range</option>
-                    <option>Under 25,000</option>
-                    <option>25,000 – 75,000</option>
-                    <option>75,000 – 150,000</option>
-                    <option>150,000 – 300,000</option>
-                    <option>Over 300,000</option>
-                  </select>
-                </div>
-
-                <div class="form-group full">
-                  <label for="message">Anything specific you want to see? (optional)</label>
-                  <textarea id="message" name="message" placeholder="e.g. We handle ~200 fence permit applications per month and our backlog is growing..."></textarea>
-                </div>
-
-                <div class="form-submit">
-                  <button type="submit" class="btn btn--primary">Request Demo →</button>
-                </div>
-                <p class="form-note">
-</p>
-              </form>
-
-              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ═══ FOOTER ═══════════════════════════════════════════════════ -->
-  <footer class="footer" aria-label="Site footer">
-    <div class="container">
-      <div class="footer__inner">
-        <a class="footer__brand" href="/" aria-label="ASAP home">
-          <img src="asap-logo-official-white-wordmark.webp" alt="ASAP" width="512" height="512" loading="lazy" decoding="async" style="height:72px;width:auto;">
+  <section id="esri" style="background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: clamp(64px, 8vw, 108px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 56px 80px; align-items: center">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent)">Built on Esri</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary)">The map behind every answer is ArcGIS<sup style="font-size: 0.45em; vertical-align: super">®</sup>.</h2>
+        <p style="margin: 0; max-width: 54ch; color: var(--text-secondary)">A zoning answer is only as good as the map data it starts from. Each Genie reads that ground truth from ArcGIS, then checks it against the zoning code and cites the section.</p>
+        <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: block; width: 100%; max-width: 320px; margin-left: -14px; margin-top: 6px">
+          <img src="/esri-partner-startup-rev.png" alt="Esri Partner Network Startup" style="width: 100%; height: auto; display: block">
         </a>
-
-        <ul class="footer__links">
-          <li><a href="#pillars">How It Works</a></li>
-          <li><a href="#suite">Products</a></li>
-          <li><a href="#demo">Demo</a></li>
-          <li><a href="#" id="contact-link">Contact</a></li>
-          <li><a href="security/">Security</a></li>
-          <li><a href="privacy/">Privacy</a></li>
-          <li>
-            <a href="https://www.linkedin.com/company/asapgenie/" target="_blank" rel="noopener" aria-label="ASAP on LinkedIn" class="footer__social">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34v-7.86H5.67v7.86h2.67zM7 9.34a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9V14a3.13 3.13 0 0 0-3.13-3.66 2.7 2.7 0 0 0-2.46 1.35v-1.16H10.1c.04.75 0 7.86 0 7.86h2.67v-4.39a1.83 1.83 0 0 1 .09-.65 1.46 1.46 0 0 1 1.37-.98c.97 0 1.36.74 1.36 1.83v4.19h2.67z"/>
-              </svg>
-              <span class="footer__social-label">LinkedIn</span>
-            </a>
-          </li>
-        </ul>
+        <span style="font-size: 0.875rem; color: var(--text-secondary)">Member of the Esri Partner Network Startup Program.</span>
+        <p style="margin: 6px 0 0; max-width: 54ch; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; color: var(--text-secondary)"><strong style="color: var(--text-primary); font-weight: 600">Already on ArcGIS? You're ready.</strong> We connect Genie to the map services your city already publishes, with nothing to install or convert. Esri's tools and support stand behind the platform, and you work directly with the team that builds it.</p>
       </div>
-
-      <div class="footer__bottom">
-        <div class="footer__meta">
-          <p class="footer__copy">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</p>
-          <p class="footer__tagline">Applied Spatial Analytics Platform</p>
-          <p class="footer__tm">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
+      <div style="display: flex; flex-direction: column; min-width: 0">
+        <span style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding-bottom: 14px">How each Genie uses ArcGIS</span>
+        <div style="display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-top: 1px solid var(--border-light)">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3db5a6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M12 3l9 5-9 5-9-5 9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-weight: 600; color: var(--text-primary)">Zone Genie</span><span style="font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary)">Reads the ArcGIS map services a city already publishes, at the moment of review, so every finding matches the official GIS.</span></div>
         </div>
-        <div class="footer__partner">
-          <span class="footer__partner-label">Partner</span>
-          <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
-            <img src="esri-partner-startup-rev.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
+        <div style="display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-top: 1px solid var(--border)">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3db5a6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2.25"></circle></svg>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-weight: 600; color: var(--text-primary)">Site Genie</span><span style="font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary)">Built with the ArcGIS Maps SDK and ArcGIS Location Services: address search, nearby places and drive-time areas around every site a developer weighs.</span></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border-light)">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3db5a6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M4 5h16v14H4z"></path><path d="M4 12h16"></path><path d="M11 5v14"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-weight: 600; color: var(--text-primary)">Fence Genie</span><span style="font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary)">Finds the property with ArcGIS geocoding, outlines the lot from county parcel data and draws the fence plan over Esri basemaps.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" style="background: linear-gradient(135deg, #0f2b4a 0%, #1e5a8a 42%, #2a8a7e 78%, #3db5a6 100%); padding: clamp(64px, 8vw, 108px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px 72px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #ffffff">Get in touch</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.025em; color: #ffffff">Interested to learn more?</h2>
+        <p style="margin: 0; max-width: 46ch; font-size: 1.0625rem; color: rgba(255, 255, 255, 0.9)">Tell us what you are working on: zoning review for your city, a site you are weighing, or a fence project. A person on our team will reply.</p>
+        <p style="margin: 0; max-width: 46ch; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.9)">Planning department? Ask for a 30-minute walkthrough on your own zoning code and permit queue.</p>      </div>
+      <form id="contact-form" aria-label="Contact ASAP" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 36px); background: var(--bg-base); border: 1px solid var(--border-light); border-radius: 20px; box-shadow: 0 24px 80px rgba(15, 43, 74, 0.45); min-width: 0">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="contact-first" style="font-size: 0.8125rem; font-weight: 500; color: var(--text-primary)">First name</label>
+            <input class="field" id="contact-first" name="firstName" type="text" autocomplete="given-name" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.20); background: rgba(255, 255, 255, 0.06); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="contact-last" style="font-size: 0.8125rem; font-weight: 500; color: var(--text-primary)">Last name</label>
+            <input class="field" id="contact-last" name="lastName" type="text" autocomplete="family-name" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.20); background: rgba(255, 255, 255, 0.06); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem">
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="contact-email" style="font-size: 0.8125rem; font-weight: 500; color: var(--text-primary)">Email</label>
+          <input class="field" id="contact-email" name="email" type="email" autocomplete="email" required="" placeholder="you@example.com" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.20); background: rgba(255, 255, 255, 0.06); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem">
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="contact-city" style="font-size: 0.8125rem; font-weight: 500; color: var(--text-primary)">City you're asking about</label>
+            <input class="field" id="contact-city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Parma, OH" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.20); background: rgba(255, 255, 255, 0.06); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="contact-esri" style="font-size: 0.8125rem; font-weight: 500; color: var(--text-primary)">Do you use Esri products?</label>
+            <select class="field" id="contact-esri" name="usesEsri" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.20); background: #111c2b; color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem">
+              <option value="">Choose one</option>
+              <option value="yes">Yes</option>
+              
+              
+              <option value="no">No</option>
+              
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="contact-interest" style="font-size: 0.8125rem; font-weight: 500; color: var(--text-primary)">I'm interested in</label>
+            <select class="field" id="contact-interest" name="interest" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.20); background: #111c2b; color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem">
+              <option value="">Choose one</option>
+              <option value="zone-genie">Zone Genie for my city</option>
+              <option value="zone-genie-demo">A walkthrough on our code</option>
+              <option value="site-genie">Site Genie</option>
+              <option value="fence-genie">Fence Genie</option>
+              <option value="partnership">A partnership</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="contact-org" style="font-size: 0.8125rem; font-weight: 500; color: var(--text-primary)">Organization (optional)</label>
+            <input class="field" id="contact-org" name="organization" type="text" autocomplete="organization" placeholder="City, firm or company" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.20); background: rgba(255, 255, 255, 0.06); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem">
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="contact-message" style="font-size: 0.8125rem; font-weight: 500; color: var(--text-primary)">What would you like to know? (optional)</label>
+          <textarea class="field" id="contact-message" name="message" rows="3" style="box-sizing: border-box; width: 100%; min-height: 92px; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.20); background: rgba(255, 255, 255, 0.06); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem; line-height: 1.5; resize: vertical"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin-top: 6px; padding: 14px 28px; border: none; border-radius: 50px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1; cursor: pointer">Get in Touch</button>
+        <p style="margin: 0; font-size: 0.8125rem; color: var(--text-secondary); text-align: center">Goes straight to our team. We will never share your information.</p>
+        <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+<footer style="background: #060b14; padding: 72px 0 40px">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px 64px">
+        <div style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 360px">
+          <img src="/img/asap-logo-white.webp" alt="ASAP, Applied Spatial Analytics Platform" style="height: 56px; width: auto; display: block">
+          <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary)">Spatial intelligence for land, permits and property.</p>
+        </div>
+        <nav aria-label="Products" style="display: flex; flex-direction: column; gap: 4px; min-width: 140px">
+          <span style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding-bottom: 8px">Products</span>
+          <a class="footlink" href="/products/zone-genie.html" style="display: flex; align-items: center; min-height: 36px; font-size: 0.9rem; text-decoration: none">Zone Genie</a>
+          <a class="footlink" href="/products/site-genie.html" style="display: flex; align-items: center; min-height: 36px; font-size: 0.9rem; text-decoration: none">Site Genie</a>
+          <a class="footlink" href="/products/fence-genie.html" style="display: flex; align-items: center; min-height: 36px; font-size: 0.9rem; text-decoration: none">Fence Genie</a>
+        </nav>
+        <nav aria-label="Company" style="display: flex; flex-direction: column; gap: 4px; min-width: 140px">
+          <span style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding-bottom: 8px">Company</span>
+          <a class="footlink" href="#approach" style="display: flex; align-items: center; min-height: 36px; font-size: 0.9rem; text-decoration: none">How It Works</a>
+          <a class="footlink" href="#demo" style="display: flex; align-items: center; min-height: 36px; font-size: 0.9rem; text-decoration: none">Contact</a>
+          <a class="footlink" href="https://www.linkedin.com/company/asapgenie/" target="_blank" rel="noopener" style="display: flex; align-items: center; min-height: 36px; font-size: 0.9rem; text-decoration: none">LinkedIn</a>
+          <a class="footlink" href="/security/" style="display: flex; align-items: center; min-height: 36px; font-size: 0.9rem; text-decoration: none">Security</a>
+          <a class="footlink" href="/privacy/" style="display: flex; align-items: center; min-height: 36px; font-size: 0.9rem; text-decoration: none">Privacy</a>
+        </nav>
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 200px">
+          <span style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding-bottom: 2px">Partner</span>
+          <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: block; width: 220px; margin-left: -11px">
+            <img src="/esri-partner-startup-rev.png" alt="Esri Partner Network Startup" style="width: 100%; height: auto; display: block">
           </a>
         </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--text-quiet)">
+        <span>© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</span>
+        <span style="flex-basis: 100%; font-size: 0.75rem">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</span>
       </div>
     </div>
   </footer>
 
-  <!-- ═══ CONTACT MODAL ══════════════════════════════════════════ -->
-  <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
-    <div class="contact-modal__card">
-      <button class="contact-modal__close" id="contact-modal-close" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="3" x2="15" y2="15"/><line x1="15" y1="3" x2="3" y2="15"/>
-        </svg>
-      </button>
-      <h2 class="contact-modal__title" id="contact-modal-title">Get in touch</h2>
-      <p class="contact-modal__sub">Questions, partnerships, or just want to learn more — we read every message.</p>
-      <form id="contact-form" action="https://us-central1-zone-genie.cloudfunctions.net/contactEmail" method="POST" novalidate>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="contact-first">First name</label>
-            <input type="text" id="contact-first" name="firstName" placeholder="Maria" required autocomplete="given-name">
-          </div>
-          <div class="form-group">
-            <label for="contact-last">Last name</label>
-            <input type="text" id="contact-last" name="lastName" placeholder="Chen" required autocomplete="family-name">
-          </div>
-        </div>
-        <div class="form-group full">
-          <label for="contact-email">Email</label>
-          <input type="email" id="contact-email" name="email" placeholder="you@example.com" required autocomplete="email">
-        </div>
-        <div class="form-group full">
-          <label for="contact-message">Message</label>
-          <textarea id="contact-message" name="message" placeholder="What's on your mind?" required></textarea>
-        </div>
-        <div class="form-submit">
-          <button type="submit" class="btn btn--primary" style="width:100%;">Send Message →</button>
-        </div>
-        <div class="contact-modal__status" id="contact-status" role="status" aria-live="polite"></div>
-      </form>
+</div>
+<script>
 
-      <div class="contact-modal__thanks" id="contact-thanks">
-        <div class="contact-modal__check">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        </div>
-        <h3>Thank you!</h3>
-        <p>We'll get back to you ASAP.</p>
-        <button class="btn btn--primary" id="contact-thanks-close">Done</button>
-      </div>
-    </div>
-  </div>
+function postContact(payload) {
+  return fetch("https://us-central1-zone-genie.cloudfunctions.net/contactEmail", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    .then(function (r) { if (r.status === 429) throw new Error("busy"); if (!r.ok) throw new Error("http"); });
+}
+function errText(e) { return e && e.message === "busy" ? "Too many requests. Please try again in a few minutes." : "Something went wrong. Please try again in a few minutes."; }
 
-  <!-- ═══ SCRIPTS ══════════════════════════════════════════════════ -->
-  <script>
-    // Nav scroll state
-    const nav = document.getElementById('nav');
-    const onScroll = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 24);
+(function () {
+  var LOOKUP = "https://us-central1-zone-genie.cloudfunctions.net/hqCitySearch";
+  // Public Esri Living Atlas layers (shared with Everyone): no sign-in or API key.
+  var ESRI = "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/";
+  var STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+  var BY_NAME = {};
+  Object.keys(STATES).forEach(function (k) { BY_NAME[STATES[k].toLowerCase()] = k; });
+  var form = document.getElementById("lk-form"), input = document.getElementById("lk-q"), list = document.getElementById("lk-list");
+  var go = document.getElementById("lk-go"), result = document.getElementById("lk-result"), hint = document.getElementById("lk-hint");
+  var items = [], active = -1, picked = null, timer = null, seq = 0, lastPlace = null;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function cleanName(s) { return s.replace(/[^A-Za-z .'-]/g, "").replace(/\s+/g, " ").trim(); }
+  function label(p) { return p.name + ", " + p.state; }
+  function parse(text) {
+    var t = text.replace(/\s+/g, " ").trim();
+    var m = t.match(/^(.*?)[,\s]+([A-Za-z]{2})$/);
+    if (m && STATES[m[2].toUpperCase()]) return { name: cleanName(m[1]), state: m[2].toUpperCase() };
+    var low = t.toLowerCase();
+    var names = Object.keys(BY_NAME).sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < names.length; i++) {
+      var n = names[i];
+      if (low.length > n.length && low.slice(-n.length) === n) return { name: cleanName(t.slice(0, -n.length).replace(/[,\s]+$/, "")), state: BY_NAME[n] };
+    }
+    return null;
+  }
+  function query(layer, stField, prefix) {
+    var p = new URLSearchParams({ where: "UPPER(NAME) LIKE '" + prefix.toUpperCase().replace(/'/g, "''") + "%'", outFields: "NAME," + stField + ",POPULATION", orderByFields: "POPULATION DESC", resultRecordCount: "8", returnGeometry: "false", f: "json" });
+    return fetch(ESRI + layer + "/FeatureServer/0/query?" + p).then(function (r) { return r.json(); }).then(function (j) {
+      return (j.features || []).map(function (f) { return { name: f.attributes.NAME, state: f.attributes[stField], pop: f.attributes.POPULATION || 0 }; });
+    });
+  }
+  function suggest() {
+    var raw = input.value, parsed = parse(raw);
+    var prefix = cleanName(parsed ? parsed.name : raw.split(",")[0]);
+    if (prefix.length < 2) { close(); return; }
+    var mine = ++seq;
+    Promise.all([query("USA_Census_Populated_Places", "ST", prefix), prefix.length >= 3 ? query("USA_Counties_Generalized_Boundaries", "STATE_ABBR", prefix) : Promise.resolve([])]).then(function (res) {
+      if (mine !== seq) return;
+      var seen = {};
+      items = res[0].concat(res[1]).filter(function (p) { return STATES[p.state] && (!parsed || p.state === parsed.state); })
+        .sort(function (a, b) { return b.pop - a.pop; })
+        .filter(function (p) { var k = label(p); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 8);
+      render();
+    }).catch(function () { if (mine === seq) close(); });
+  }
+  function render() {
+    active = -1;
+    if (!items.length) { close(); return; }
+    list.innerHTML = items.map(function (p, i) { return '<li role="option" id="lk-opt-' + i + '" aria-selected="false" data-i="' + i + '">' + esc(p.name) + "<span>" + esc(STATES[p.state]) + "</span></li>"; }).join("");
+    list.hidden = false; input.setAttribute("aria-expanded", "true");
+  }
+  function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; }
+  function highlight(i) {
+    active = i;
+    Array.prototype.forEach.call(list.children, function (li, j) { li.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    if (i >= 0) input.setAttribute("aria-activedescendant", "lk-opt-" + i); else input.removeAttribute("aria-activedescendant");
+  }
+  function choose(i) { picked = items[i]; input.value = label(picked); close(); check(picked); }
+  var ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>';
+  function show(kind, tag, title, body, cta) {
+    result.className = "lk-result " + kind;
+    result.innerHTML = '<span class="lk-tag">' + esc(tag) + '</span><p class="lk-title">' + esc(title) + '</p><p class="lk-body">' + esc(body) + "</p>" + (cta ? '<a class="textlink lk-cta" href="#demo" data-prefill="1">' + esc(cta) + ARROW + "</a>" : "");
+    result.hidden = false;
+  }
+  result.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-prefill]");
+    if (!a || !lastPlace) return;
+    var city = document.getElementById("contact-city"), interest = document.getElementById("contact-interest");
+    if (city && !city.value) city.value = label(lastPlace);
+    if (interest && !interest.value) interest.value = "zone-genie";
+  });
+  function check(place) {
+    lastPlace = place; go.disabled = true; go.textContent = "Checking…";
+    fetch(LOOKUP, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: place.name, state: place.state, dryRun: /[?&]dryrun=1/.test(location.search) }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        var j = x.j, where = (j.name || place.name) + ", " + place.state;
+        if (!x.ok) show("miss", "Try again", x.status === 429 ? "That's a lot of searches." : "We couldn't check that.", j.error || "Please try again in a minute.");
+        else if (j.inLibrary) show("yes", "In the library", "Yes. " + where + " is in Genie's library.", "Genie can already read its zoning code section by section and cite it.", "See it on a real permit");
+        else if (j.known) show("no", "Not yet", where + " isn't in the library yet.", "Want it added? Ask us and we can start that conversation.", "Ask us to add it");
+        else show("miss", "Not found", "We couldn't find " + where + ".", "Try the name as the Census lists it, with its state, like \"Parma, OH\" or \"Lake County, IL\".");
+      })
+      .catch(function () { show("miss", "Try again", "The lookup isn't responding.", "Please try again in a minute."); })
+      .then(function () { go.disabled = false; go.textContent = "Check"; });
+  }
+  input.addEventListener("input", function () { picked = null; clearTimeout(timer); timer = setTimeout(suggest, 200); });
+  input.addEventListener("keydown", function (e) {
+    if (list.hidden) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); highlight(Math.min(active + 1, items.length - 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); highlight(Math.max(active - 1, -1)); }
+    else if (e.key === "Escape") { close(); }
+    else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(active); }
+  });
+  list.addEventListener("mousedown", function (e) { var li = e.target.closest("li"); if (li) { e.preventDefault(); choose(Number(li.getAttribute("data-i"))); } });
+  input.addEventListener("blur", function () { setTimeout(close, 120); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); clearTimeout(timer);
+    var place = picked || parse(input.value);
+    if (!place && items.length === 1) place = items[0];
+    if (!place && items.length > 1) { render(); hint.textContent = "Which one? Pick it from the list."; input.focus(); return; }
+    if (!place || !place.name) { hint.textContent = "Add the state, like \"Parma, OH\", or pick a place from the list."; input.focus(); return; }
+    hint.textContent = "Pick a place from the list, or type the name and state.";
+    input.value = label(place); close(); check(place);
+  });
+})();
+
+(function () {
+  var form = document.getElementById("contact-form"), status = document.getElementById("contact-status");
+  var btn = form.querySelector('[type="submit"]');
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var v = function (n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; };
+    var interestEl = form.elements.interest, interest = interestEl && interestEl.value ? interestEl.options[interestEl.selectedIndex].text : "";
+    var payload = {
+      firstName: v("firstName"), lastName: v("lastName"), email: v("email"),
+      message: ["Contact form, homepage", "", "Interested in: " + (interest || "—"), "City: " + (v("city") || "—"),
+        "Uses Esri products: " + (v("usesEsri") || "—"), "Organization: " + (v("organization") || "—"), "", v("message") || "(no message)"].join("\n")
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // Mobile menu
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    let menuOpen = false;
-
-    hamburger.addEventListener('click', () => {
-      menuOpen = !menuOpen;
-      hamburger.setAttribute('aria-expanded', menuOpen);
-      if (menuOpen) {
-        mobileMenu.style.display = 'flex';
-        // Force reflow then animate in
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            mobileMenu.classList.add('open');
-          });
-        });
-        document.body.style.overflow = 'hidden';
-      } else {
-        mobileMenu.classList.remove('open');
-        document.body.style.overflow = '';
-        setTimeout(() => {
-          mobileMenu.style.display = 'none';
-        }, 220);
-      }
+    var label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…"; status.className = "form-status"; status.textContent = "";
+    postContact(payload).then(function () {
+      form.innerHTML = '<p class="form-done" role="status">✓ Thanks. We\'ll be in touch.</p>';
+    }).catch(function (err) {
+      status.className = "form-status error"; status.textContent = errText(err);
+      btn.disabled = false; btn.textContent = label;
     });
+  });
+})();
 
-    // Close mobile menu on link click
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuOpen = false;
-        hamburger.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.remove('open');
-        document.body.style.overflow = '';
-        setTimeout(() => { mobileMenu.style.display = 'none'; }, 220);
-      });
-    });
-
-    // Fade-up IntersectionObserver
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!prefersReduced) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.08 });
-
-      document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
-    } else {
-      document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
-    }
-
-    // Demo form — async Formspree submit
-    const demoForm = document.getElementById('demo-form');
-    const formStatus = document.getElementById('form-status');
-    const submitBtn = demoForm ? demoForm.querySelector('[type="submit"]') : null;
-
-    if (demoForm) {
-      demoForm.addEventListener('submit', async e => {
-        e.preventDefault();
-
-        if (!demoForm.reportValidity()) return;
-
-        const data = new FormData(demoForm);
-        const val = k => (data.get(k) || '').toString().trim();
-
-        // contactEmail accepts { firstName, lastName, email, message } and
-        // rejects an empty message with a 400. The extra demo fields are folded
-        // into the message body, which also guarantees it is never empty even
-        // though the free-text box is optional.
-        const notes = val('message');
-        const payload = {
-          firstName: val('firstName'),
-          lastName: val('lastName'),
-          email: val('email'),
-          message: [
-            'Demo request — homepage form',
-            '',
-            `Role: ${val('title') || '—'}`,
-            `City / Municipality: ${val('city') || '—'}`,
-            `Approx. population: ${val('population') || '—'}`,
-            '',
-            notes || '(no additional notes)'
-          ].join('\n')
-        };
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending…';
-
-        try {
-          const res = await fetch(demoForm.action, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          if (res.ok) {
-            demoForm.style.display = 'none';
-            formStatus.className = 'form-status success';
-            formStatus.textContent = "✓ Request received. We'll be in touch.";
-          } else if (res.status === 429) {
-            throw new Error('Too many requests — please try again in a few minutes.');
-          } else {
-            throw new Error('Server error');
-          }
-        } catch (err) {
-          formStatus.className = 'form-status error';
-          formStatus.textContent = (err && err.message && err.message.startsWith('Too many'))
-            ? err.message
-            : 'Something went wrong. Please try again in a few minutes.';
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Request Demo →';
-        }
-      });
-    }
-
-    // Contact modal
-    const contactModal = document.getElementById('contact-modal');
-    const contactLink  = document.getElementById('contact-link');
-    const contactClose = document.getElementById('contact-modal-close');
-    const contactForm  = document.getElementById('contact-form');
-    const contactStatus = document.getElementById('contact-status');
-    const contactSubmit = contactForm ? contactForm.querySelector('[type="submit"]') : null;
-
-    function openContactModal(e) {
-      e && e.preventDefault();
-      contactModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      contactClose.focus();
-    }
-
-    function closeContactModal() {
-      contactModal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    contactLink && contactLink.addEventListener('click', openContactModal);
-    contactClose && contactClose.addEventListener('click', closeContactModal);
-
-    contactModal && contactModal.addEventListener('click', e => {
-      if (e.target === contactModal) closeContactModal();
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && contactModal.classList.contains('open')) closeContactModal();
-    });
-
-    if (contactForm) {
-      contactForm.addEventListener('submit', async e => {
-        e.preventDefault();
-        contactSubmit.disabled = true;
-        contactSubmit.textContent = 'Sending…';
-
-        try {
-          const fd = new FormData(contactForm);
-          const body = Object.fromEntries(fd.entries());
-          const res = await fetch(contactForm.action, {
-            method: 'POST',
-            body: JSON.stringify(body),
-            headers: { 'Content-Type': 'application/json' }
-          });
-
-          if (res.ok) {
-            const thanks = document.getElementById('contact-thanks');
-            contactForm.style.display = 'none';
-            thanks.style.display = 'flex';
-            requestAnimationFrame(() => thanks.classList.add('visible'));
-            document.getElementById('contact-thanks-close').onclick = closeContactModal;
-          } else {
-            throw new Error();
-          }
-        } catch {
-          contactStatus.className = 'contact-modal__status error';
-          contactStatus.textContent = 'Something went wrong. Please try again.';
-          contactSubmit.disabled = false;
-          contactSubmit.textContent = 'Send Message →';
-        }
-      });
-    }
-  </script>
+</script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBQ2R1QBDS"></script>
 <script>
@@ -63,424 +64,266 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="_landing.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <style>
-  /* Zone Genie theme — DESIGN.md §3A */
-  :root {
-    --p-primary: #3db5a6;
-    --p-dark:    #162060;
-    --p-mid:     #1e5a8a;
-    --p-accent:  #00c8e8;
-    --p-bg:      #f0f9f8;
-    --p-text:    #1e2e34;
-  }
+:root {
+  --p: #3db5a6;
+  --p-large: #24857a;
+  --p-ink: #1b6f66;
+  --dark: #162060;
+  --bg: #f0f9f8;
+  --card: #ffffff;
+  --text: #1e2e34;
+  --muted: #53626a;
+  --line: #dce4e4;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+body { margin: 0; background: #ffffff; }
+a { color: #1b6f66; }
+a:hover { color: #162060; }
+:focus-visible { outline: 2px solid #1b6f66; outline-offset: 2px; }
+.btn { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.btn:active { transform: scale(0.97); }
+.btn-solid { background: #162060; color: #ffffff; }
+.btn-line { background: #ffffff; color: #162060; border-color: #dce4e4; }
+.btn-white { background: #ffffff; color: #162060; }
+.navlink { color: #53626a; }
+.footlink { color: #53626a; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-solid:hover { background: #1f2d7d; color: #ffffff; }
+  .btn-line:hover { border-color: #3db5a6; color: #1b6f66; }
+  .btn-white:hover { background: #f0f9f8; color: #162060; }
+  .navlink:hover, .footlink:hover { color: #162060; }
+}
+.field::placeholder { color: rgba(255, 255, 255, 0.72); }
+.field:focus { border-color: #ffffff; outline: none; }
+@media (max-width: 860px) { .nav-links { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 
-  /* Time-math table */
-  .time-math { background: #fff; border: 1px solid var(--p-border); border-radius: 14px; overflow: hidden; }
-  .time-math__head { padding: 18px 24px; border-bottom: 1px solid var(--p-border); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-muted); }
-  .time-math table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .time-math th { padding: 12px 24px; text-align: left; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-muted); border-bottom: 1px solid var(--p-border); background: var(--p-bg); }
-  .time-math th:last-child { text-align: right; color: var(--p-primary); }
-  .time-math td { padding: 14px 24px; border-bottom: 1px solid var(--p-border); color: var(--p-text); }
-  .time-math tr:last-child td { border-bottom: none; }
-  .time-math td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-  .time-math .manual { color: var(--p-muted); }
-  .time-math .auto { color: var(--p-primary); font-weight: 600; }
-  .time-math .total td { background: color-mix(in srgb, var(--p-primary) 7%, white); font-weight: 600; color: var(--p-dark); }
-  .time-math .total td:last-child { color: var(--p-primary); }
+@media (max-width: 860px) { .nav-links { display: none !important; } }
+@media (max-width: 560px) { nav[aria-label="Primary"] > div > span { display: none !important; } nav[aria-label="Primary"] .btn { padding: 10px 16px !important; font-size: 0.85rem !important; } }
+.form-status { margin: 0; font-size: 0.9rem; color: #ffffff; }
+.form-status:empty { display: none; }
+.form-status.error { color: #ffe0d9; font-weight: 600; }
+.form-done { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: #ffffff; }
 
-  /* Review preview */
-  .review-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(40px, 5vw, 72px); align-items: start; }
-  @media (max-width: 880px) { .review-grid { grid-template-columns: 1fr; } }
-  .finding { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--p-border); }
-  .finding:last-child { border-bottom: none; }
-  .finding__check { width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, #1a9d5e 14%, white); color: #1a7a4a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .finding__check svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  .finding--warn .finding__check { background: color-mix(in srgb, #d4831c 14%, white); color: #b06a14; }
-  .finding__body { flex: 1; min-width: 0; }
-  .finding__row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
-  .finding__label { font-weight: 600; color: var(--p-dark); }
-  .finding__code { font-family: var(--font-display); font-size: 0.72rem; font-weight: 500; color: var(--p-muted); white-space: nowrap; }
-  .finding__val { font-size: 0.85rem; color: var(--p-text); margin-top: 2px; font-variant-numeric: tabular-nums; }
-
-  .use-cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  @media (max-width: 760px) { .use-cases { grid-template-columns: 1fr; } }
-  .use-case { padding: 28px; background: var(--p-card); border: 1px solid var(--p-border); border-radius: 12px; }
-  .use-case h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--p-dark); margin-bottom: 8px; }
-  .use-case p { font-size: 0.92rem; color: var(--p-text-dim); line-height: 1.65; }
-
-  /* Two-stat hero strip */
-  .hero__stats { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 720px) { .hero__stats { grid-template-columns: 1fr; } }
-
-  /* Esri partner badge in footer */
-  .footer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
-  .footer__partner { display: flex; align-items: center; gap: 14px; }
-  .footer__partner-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-muted); }
-  .footer__partner img { height: 44px; width: auto; }
 </style>
 </head>
 <body>
+<div style="background: var(--card); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased">
 
-  <!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
-  <nav class="nav" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <div class="nav__inner">
-        <a class="nav__logo" href="../index.html" aria-label="ASAP home">
-          <img src="../asap-logo-official-transparent.webp" alt="ASAP" width="256" height="256" decoding="async">
-        </a>
-        <div class="nav__crumb">
-          <span class="nav__crumb-sep"></span>
-          <span class="nav__crumb-product">Zone Genie</span>
+  <div style="background: var(--card); border-bottom: 1px solid var(--line)">
+    <nav aria-label="Primary" style="max-width: 1160px; margin: 0 auto; padding: 16px clamp(20px, 5vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 18px; min-width: 0">
+        <a href="/" aria-label="ASAP home" style="display: flex; align-items: center; text-decoration: none"><img src="/img/asap-logo-navy.webp" alt="ASAP, Applied Spatial Analytics Platform" style="height: 40px; width: auto; display: block"></a>
+        <span aria-hidden="true" style="width: 1px; height: 28px; background: var(--line); display: block"></span>
+        <span style="display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--dark); white-space: nowrap"><img src="/zone-genie-lamp.webp" alt="" aria-hidden="true" style="height: 30px; width: auto; display: block">Zone Genie</span>
+      </div>
+      <div class="nav-links" style="display: flex; align-items: center; gap: 32px">
+        <a class="navlink" href="#how" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">How It Works</a>
+        <a class="navlink" href="#time-math" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">Time Math</a>
+        <a class="navlink" href="#fits" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">Where It Fits</a>
+      </div>
+      <a class="btn btn-solid" href="#demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 10px 22px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Request a Demo</a>
+    </nav>
+  </div>
+
+  <header style="background: var(--bg); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 48px) clamp(64px, 8vw, 110px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px 64px">
+        <div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+          <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">For municipal planning departments</span>
+          <h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 5.8vw, 5rem); line-height: 1.04; letter-spacing: -0.035em; color: var(--dark)">Zoning review<br>in <span style="color: var(--p-large)">70 seconds.</span></h1>
+          <p style="margin: 0; max-width: 56ch; font-size: 1.125rem; color: var(--muted)">Zone Genie automates zoning and permit compliance review, cutting weeks of manual staff time to minutes per application. Every finding cited. Every judgment call flagged for a human.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 4px">
+            <a class="btn btn-solid" href="#demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Request a Demo</a>
+            <a class="btn btn-line" href="#how" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; border-width: 1px; border-style: solid; border-radius: 50px; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">See the Workflow</a>
+          </div>
         </div>
-        <ul class="nav__links">
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#time-math">Time math</a></li>
-          <li><a href="#preview">What planners see</a></li>
-          <li><a href="../index.html#suite">Other products</a></li>
-        </ul>
-        <div class="nav__cta">
-          <a class="btn btn--ghost" href="../index.html#demo">Log In</a>
-          <a class="btn btn--primary" href="#demo">Request Demo</a>
+        <dl style="flex: 1 1 260px; max-width: 340px; margin: 0; display: flex; flex-direction: column">
+          <div style="display: flex; align-items: baseline; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line)">
+            <dt style="order: 2; font-size: 0.9rem; color: var(--muted)">Median time per compliance review</dt>
+            <dd style="order: 1; margin: 0; min-width: 76px; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--dark); font-variant-numeric: tabular-nums">&lt;70s</dd>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+            <dt style="order: 2; font-size: 0.9rem; color: var(--muted)">Code-section citations per review, on average</dt>
+            <dd style="order: 1; margin: 0; min-width: 76px; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--dark); font-variant-numeric: tabular-nums">7×</dd>
+          </div>
+        </dl>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <img src="/img/zone-genie-review.webp" alt="A Zone Genie review of permit PA-2026-0481: six findings, each with its code section, one flagged rear setback and the parcel details" style="display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(15, 43, 74, 0.14)">
+        <p style="margin: 0; font-size: 0.8125rem; color: var(--muted); text-align: center">What your staff opens after Genie runs. Sample review; parcel and permit details are illustrative.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="how" style="background: var(--card); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">How it works</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Everything a planner checks, done automatically.</h2>
+        <p style="margin: 0; max-width: 60ch; color: var(--muted)">Zone Genie reads the application, pulls the parcel, references your zoning code and returns a complete review. The output is structured for staff, not a raw code dump.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px 48px">
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--p-ink); font-variant-numeric: tabular-nums">01</span>
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Built for the queue</h3>
+          <p style="margin: 0; color: var(--muted)">Fits the workflow your department already has. Applicants submit through your portal. Genie runs the review. Staff review structured output.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--p-ink); font-variant-numeric: tabular-nums">02</span>
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Validated, not vibes</h3>
+          <p style="margin: 0; color: var(--muted)">Every finding is traceable to a specific code section. Staff can verify in seconds, and residents get answers that hold up at appeal.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--p-ink); font-variant-numeric: tabular-nums">03</span>
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Trustworthy by design</h3>
+          <p style="margin: 0; color: var(--muted)">Genie flags what it cannot determine. No hallucinated approvals. When something requires human judgment, it says so clearly.</p>
         </div>
       </div>
     </div>
-  </nav>
+  </section>
 
-  <main>
+  <section id="time-math" style="background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px 72px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">The time math</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">What happens to the hours your staff used to spend.</h2>
+        <p style="margin: 0; max-width: 54ch; color: var(--muted)">A standard zoning review takes a skilled planner 1 to 1.5 hours per application: pulling the parcel, reading the district code, checking setbacks, flagging use compliance. Zone Genie does the same work in under 70 seconds.</p>
+      </div>
+      <div style="min-width: 0; overflow-x: auto; padding: clamp(20px, 2.5vw, 32px); background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 40px rgba(15, 43, 74, 0.08)">
+        <table style="width: 100%; min-width: 360px; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums">
+          <caption style="caption-side: top; text-align: left; padding-bottom: 12px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted)">Review step breakdown</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.75rem; font-weight: 600; color: var(--muted)">Step</th>
+              <th scope="col" style="text-align: right; padding: 10px 0 10px 16px; border-bottom: 1px solid var(--line); font-size: 0.75rem; font-weight: 600; color: var(--muted)">Manual</th>
+              <th scope="col" style="text-align: right; padding: 10px 0 10px 16px; border-bottom: 1px solid var(--line); font-size: 0.75rem; font-weight: 600; color: var(--p-ink)">Genie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--text)">Parcel &amp; zoning lookup</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); white-space: nowrap">~5 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 600; color: var(--p-ink); white-space: nowrap">&lt;5 sec</td></tr>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--text)">District code retrieval</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); white-space: nowrap">~15 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 600; color: var(--p-ink); white-space: nowrap">Automatic</td></tr>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--text)">Setback &amp; dimensional check</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); white-space: nowrap">~5 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 600; color: var(--p-ink); white-space: nowrap">Automatic</td></tr>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--text)">Use compliance review</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); white-space: nowrap">15–40 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 600; color: var(--p-ink); white-space: nowrap">Automatic</td></tr>
+            <tr><td style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--text)">Findings writeup</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); white-space: nowrap">~25 min</td><td style="padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 600; color: var(--p-ink); white-space: nowrap">Automatic</td></tr>
+            <tr><td style="padding: 16px 0 0; font-weight: 600; color: var(--dark)">Total per application</td><td style="padding: 16px 0 0 16px; text-align: right; font-weight: 600; color: var(--dark); white-space: nowrap">1–1.5 hours</td><td style="padding: 16px 0 0 16px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--p-ink); white-space: nowrap">&lt;70 seconds</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-    <!-- ═══ HERO ════════════════════════════════════════════════════ -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero__inner">
-          <h1>Zoning Review in <em>70 Seconds.</em></h1>
-          <p class="hero__sub">Zone Genie automates zoning and permit compliance review for municipal planning departments — cutting weeks of manual staff time to minutes per application. Every finding cited. Every judgment call flagged for a human.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#demo">Request a Demo</a>
-            <a class="btn btn--outline" href="#preview">See the workflow</a>
-          </div>
-
-          <div class="hero__stats">
-            <div class="hero__stat">
-              <div class="hero__stat__num"><em>&lt;</em>70<em>s</em></div>
-              <div class="hero__stat__label">Median time per compliance review</div>
-            </div>
-            <div class="hero__stat">
-              <div class="hero__stat__num">7<em>×</em></div>
-              <div class="hero__stat__label">Code-section citations per review, on average</div>
-            </div>
-          </div>
+  <section id="fits" style="background: var(--card); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">Where it fits</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Built for the work your department actually does.</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0 64px">
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--line)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--dark)">Residential additions &amp; ADUs</h3>
+          <p style="margin: 0; color: var(--muted)">The bread and butter of a planning queue. Setbacks, lot coverage, height and use compliance, checked against your code with identical standards across every reviewer.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--line)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--dark)">Fence &amp; accessory structure permits</h3>
+          <p style="margin: 0; color: var(--muted)">The high-volume permits that swamp staff time. Genie handles the routine reviews so your planners stay on the work that needs judgment.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--line)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--dark)">Commercial signs &amp; small projects</h3>
+          <p style="margin: 0; color: var(--muted)">Sign ordinance, dimensional checks, district overlays. All the rules that exist only in the code books, applied consistently across applicants.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--line)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--dark)">Pre-application screening</h3>
+          <p style="margin: 0; color: var(--muted)">Drop a sketch and an address. Genie tells the applicant what the code says before they submit. Fewer rejected packets.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ═══ PILLARS ══════════════════════════════════════════════════ -->
-    <section class="section" id="how">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">How it works</p>
-          <h2>Everything a planner checks, done automatically.</h2>
-          <p>Zone Genie reads the application, pulls the parcel, references your zoning code, and returns a complete review in under 70 seconds. The output is structured for staff — not a raw code dump.</p>
-        </div>
-
-        <div class="pillars">
-          <div class="pillar fade-up">
-            <div class="pillar__num">01</div>
-            <div class="pillar__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
-            </div>
-            <h3>Built for the queue</h3>
-            <p>Fits the workflow your department already has. Applicants submit through your portal. Genie runs the review. Staff review structured output — not a raw code dump.</p>
-          </div>
-
-          <div class="pillar fade-up" style="transition-delay:80ms">
-            <div class="pillar__num">02</div>
-            <div class="pillar__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-            </div>
-            <h3>Validated, not vibes</h3>
-            <p>Every finding is traceable to a specific code section. Genie cites its source. Staff can verify in seconds — and residents get answers that hold up at appeal.</p>
-          </div>
-
-          <div class="pillar fade-up" style="transition-delay:160ms">
-            <div class="pillar__num">03</div>
-            <div class="pillar__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l8 3.5v5c0 4.5-3.4 8.7-8 10-4.6-1.3-8-5.5-8-10v-5L12 3z"/></svg>
-            </div>
-            <h3>Trustworthy by design</h3>
-            <p>Genie flags what it cannot determine. No hallucinated approvals. When something requires human judgment — variance requests, edge cases — it says so clearly.</p>
-          </div>
-        </div>
+    <section id="arcgis" style="background: var(--bg); border-top: 1px solid var(--line); padding: clamp(64px, 8vw, 104px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 72px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">Built on Esri</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Parcel facts straight from your city's ArcGIS<sup style="font-size: 0.45em; vertical-align: super">®</sup> layers.</h2>
+        <p style="margin: 0; max-width: 56ch; color: var(--muted)">Zone Genie reads the ArcGIS map services your city already publishes, at the moment it reviews a permit. The facts in every finding come from the layers your GIS staff maintain, and the rules come from your code.</p>
       </div>
-    </section>
-
-    <!-- ═══ TIME MATH ════════════════════════════════════════════════ -->
-    <section class="section" id="time-math">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">The time math</p>
-          <h2>What happens to the hours your staff used to spend.</h2>
-          <p>A standard zoning review — pulling the parcel, reading the district code, checking setbacks, flagging use compliance — takes a skilled planner 1 to 1.5 hours per application. Zone Genie does the same work in under 70 seconds.</p>
-        </div>
-
-        <div class="time-math fade-up">
-          <div class="time-math__head">Review step breakdown</div>
-          <table>
-            <thead>
-              <tr><th>Step</th><th>Manual</th><th>Genie</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Parcel &amp; zoning lookup</td><td class="manual">~5 min</td><td class="auto">&lt;5 sec</td></tr>
-              <tr><td>District code retrieval</td><td class="manual">~15 min</td><td class="auto">Automatic</td></tr>
-              <tr><td>Setback &amp; dimensional check</td><td class="manual">~5 min</td><td class="auto">Automatic</td></tr>
-              <tr><td>Use compliance review</td><td class="manual">15–40 min</td><td class="auto">Automatic</td></tr>
-              <tr><td>Findings writeup</td><td class="manual">~25 min</td><td class="auto">Automatic</td></tr>
-              <tr class="total"><td>Total per application</td><td>1–1.5 hours</td><td>&lt;70 seconds</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; padding: clamp(24px, 3vw, 36px); background: var(--card); border: 1px solid var(--line); border-radius: 16px">
+        <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: block; width: 100%; max-width: 300px"><img src="/esri-partner-startup.png" alt="Esri Partner Network Startup" style="width: 100%; height: auto; display: block"></a>
+        <span style="font-size: 0.875rem; color: var(--muted)">Member of the Esri Partner Network Startup Program.</span>
+        <span style="margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); width: 100%; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--dark)">Already on ArcGIS? You're ready.</span>
+        <div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--p-large)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="font-size: 0.92rem; line-height: 1.55; color: var(--muted)"><strong style="color: var(--dark); font-weight: 600">Nothing to install or convert.</strong> We connect Genie to the ArcGIS map services you already publish.</span></div>
+        <div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--p-large)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="font-size: 0.92rem; line-height: 1.55; color: var(--muted)"><strong style="color: var(--dark); font-weight: 600">Your GIS team keeps its workflow.</strong> They update ArcGIS the way they do today, and Genie reads the current version at every review.</span></div>
+        <div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--p-large)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="font-size: 0.92rem; line-height: 1.55; color: var(--muted)"><strong style="color: var(--dark); font-weight: 600">Esri behind it, a startup beside you.</strong> Built with Esri's tools and support, with direct access to the team that builds Genie.</span></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ═══ PRODUCT PREVIEW ══════════════════════════════════════════ -->
-    <section class="section section--alt" id="preview">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">What planners see</p>
-          <h2>A complete review. Cited. Ready in under a minute.</h2>
-          <p>This is what your staff opens after Genie runs. Each finding traces to a code section. The one judgment call — a 3-foot rear setback shortfall — is surfaced with adjacent-parcel precedent.</p>
+<section id="demo" style="background: linear-gradient(135deg, #162060 0%, #1e5a8a 60%, #24857a 100%); padding: clamp(72px, 9vw, 120px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+      <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #ffffff">Request a demo</span>
+      <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.025em; color: #ffffff">See it on your city's data.</h2>
+      <p style="margin: 0; max-width: 56ch; font-size: 1.0625rem; color: rgba(255, 255, 255, 0.9)">We'll walk through a live review using your zoning code and real permit applications from your queue. No pitch deck. Just the product.</p>
+      <form id="pg-form" aria-label="Request a demo" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding-top: 8px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="zg-email" style="font-size: 0.8125rem; font-weight: 500; color: #ffffff">Work email</label>
+          <input class="field" id="zg-email" required name="email" type="email" autocomplete="email" placeholder="you@yourcity.gov" style="box-sizing: border-box; width: min(320px, 78vw); min-height: 50px; padding: 12px 18px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.12); color: #ffffff; font-family: var(--font-body); font-size: 0.95rem">
         </div>
+        <button class="btn btn-white" type="submit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 14px 28px; border: none; border-radius: 50px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1; cursor: pointer">Request Demo</button>
+      </form>
+      <p class="form-status" id="pg-status" role="status" aria-live="polite"></p>
+      <p style="margin: 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.9)">We'll never share your information.</p>
+    </div>
+  </section>
 
-        <div class="preview fade-up">
-          <div class="preview__chrome">
-            <span class="preview__dot"></span><span class="preview__dot"></span><span class="preview__dot"></span>
-            <span class="preview__url">zone-genie.app / permits / PA-2026-0481</span>
-          </div>
-          <div class="review-grid">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;">
-                <div>
-                  <div class="eyebrow" style="margin-bottom:6px;">PA-2026-0481</div>
-                  <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.6rem;letter-spacing:-.02em;color:var(--p-dark);margin-bottom:4px;">847 Maple Ave</h3>
-                  <div style="font-size:.88rem;color:var(--p-text-dim);">Single-family addition · Henderson Construction</div>
-                </div>
-                <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:50px;background:color-mix(in srgb, var(--p-primary) 14%, white);color:var(--p-dark);font-size:.74rem;font-weight:600;">
-                  <span style="width:6px;height:6px;border-radius:50%;background:var(--p-primary);"></span> Reviewed in 64s
-                </span>
-              </div>
-              <div class="finding">
-                <div class="finding__check"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div>
-                <div class="finding__body">
-                  <div class="finding__row"><span class="finding__label">Lot coverage</span><span class="finding__code">§ 21-204.3</span></div>
-                  <div class="finding__val">28.4% of lot · max 35%</div>
-                </div>
-              </div>
-              <div class="finding">
-                <div class="finding__check"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div>
-                <div class="finding__body">
-                  <div class="finding__row"><span class="finding__label">Front setback</span><span class="finding__code">§ 21-204.5(a)</span></div>
-                  <div class="finding__val">25′ actual · 20′ required</div>
-                </div>
-              </div>
-              <div class="finding">
-                <div class="finding__check"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div>
-                <div class="finding__body">
-                  <div class="finding__row"><span class="finding__label">Side setbacks</span><span class="finding__code">§ 21-204.5(b)</span></div>
-                  <div class="finding__val">8′ / 9′ · 5′ required</div>
-                </div>
-              </div>
-              <div class="finding finding--warn">
-                <div class="finding__check"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h0"/><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
-                <div class="finding__body">
-                  <div class="finding__row"><span class="finding__label">Rear setback</span><span class="finding__code">§ 21-204.5(c)</span></div>
-                  <div class="finding__val">12′ actual · 15′ required — variance request needed</div>
-                </div>
-              </div>
-              <div class="finding">
-                <div class="finding__check"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div>
-                <div class="finding__body">
-                  <div class="finding__row"><span class="finding__label">Use compliance</span><span class="finding__code">§ 21-102</span></div>
-                  <div class="finding__val">Single-family residential — permitted</div>
-                </div>
-              </div>
-              <div class="finding">
-                <div class="finding__check"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div>
-                <div class="finding__body">
-                  <div class="finding__row"><span class="finding__label">Height</span><span class="finding__code">§ 21-204.7</span></div>
-                  <div class="finding__val">24′ actual · 35′ max</div>
-                </div>
-              </div>
-            </div>
-
-            <aside style="display:flex;flex-direction:column;gap:14px;">
-              <div style="background:var(--p-bg);border-radius:10px;padding:18px 20px;">
-                <p class="eyebrow" style="margin-bottom:10px;">One thing to look at</p>
-                <p style="font-size:.92rem;color:var(--p-text);line-height:1.55;margin-bottom:10px;">Rear setback is 3 feet short. Adjacent parcel granted a similar variance in 2023 (PA-2023-1142). Judgment call lives with you.</p>
-              </div>
-              <div style="background:var(--p-card);border:1px solid var(--p-border);border-radius:10px;padding:18px 20px;">
-                <p class="eyebrow" style="margin-bottom:10px;">Parcel</p>
-                <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.85rem;border-bottom:1px solid var(--p-border);"><span style="color:var(--p-muted)">APN</span><span style="font-weight:500;font-variant-numeric:tabular-nums;">018-2-04-022</span></div>
-                <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.85rem;border-bottom:1px solid var(--p-border);"><span style="color:var(--p-muted)">Lot</span><span style="font-weight:500;font-variant-numeric:tabular-nums;">9,840 sq ft</span></div>
-                <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.85rem;border-bottom:1px solid var(--p-border);"><span style="color:var(--p-muted)">Zoning</span><span style="font-weight:500;">R-1 Residential</span></div>
-                <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.85rem;"><span style="color:var(--p-muted)">Flood zone</span><span style="font-weight:500;">X — minimal</span></div>
-              </div>
-            </aside>
-          </div>
-        </div>
+  <footer style="background: var(--card); padding: 48px 0 36px">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+        <a href="/" aria-label="ASAP home" style="display: flex; text-decoration: none"><img src="/img/asap-logo-navy.webp" alt="ASAP, Applied Spatial Analytics Platform" style="height: 44px; width: auto; display: block"></a>
+        <nav aria-label="Products" style="display: flex; flex-wrap: wrap; gap: 8px 28px">
+          <a class="footlink" href="/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Platform</a>
+          <a class="footlink" href="/products/site-genie.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Site Genie</a>
+          <a class="footlink" href="/products/fence-genie.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Fence Genie</a>
+          <a class="footlink" href="/security/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Security</a>
+          <a class="footlink" href="/privacy/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Privacy</a>
+        </nav>
       </div>
-    </section>
-
-    <!-- ═══ USE CASES ════════════════════════════════════════════════ -->
-    <section class="section">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Where it fits</p>
-          <h2>Built for the work your department actually does.</h2>
-        </div>
-        <div class="use-cases">
-          <div class="use-case fade-up">
-            <h3>Residential additions &amp; ADUs</h3>
-            <p>The bread-and-butter of a planning queue. Setbacks, lot coverage, height, use compliance — checked against your code in seconds, every time, identical standards across every reviewer.</p>
-          </div>
-          <div class="use-case fade-up" style="transition-delay:60ms">
-            <h3>Fence &amp; accessory structure permits</h3>
-            <p>The high-volume permits that swamp staff time. Genie handles the routine reviews so your planners stay on the work that needs judgment.</p>
-          </div>
-          <div class="use-case fade-up" style="transition-delay:120ms">
-            <h3>Commercial signs &amp; small projects</h3>
-            <p>Sign ordinance, dimensional checks, district overlays — all the rules that exist only in the code books, applied consistently across applicants.</p>
-          </div>
-          <div class="use-case fade-up" style="transition-delay:180ms">
-            <h3>Pre-application screening</h3>
-            <p>Drop a sketch and an address; Genie tells the applicant what the code says before they submit. Fewer rejected packets. Fewer angry residents.</p>
-          </div>
-        </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 20px; border-top: 1px solid var(--line)">
+        <span style="font-size: 0.8125rem; color: var(--muted)">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</span>
+        <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: block; width: 190px"><img src="/esri-partner-startup.png" alt="Esri Partner Network Startup" style="width: 100%; height: auto; display: block"></a>
       </div>
-    </section>
-
-    <!-- ═══ BUILT ON ARCGIS ═════════════════════════════════════════ -->
-    <section class="section section--alt" id="arcgis" aria-labelledby="arcgis-title">
-      <div class="container built-on">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Built on Esri</p>
-          <h2 id="arcgis-title">Parcel facts straight from your city’s ArcGIS<sup>®</sup> layers.</h2>
-          <p>Zone Genie reads the ArcGIS map services your city already publishes, at the moment it reviews a permit. The facts in every finding come from the layers your GIS staff maintain, and the rules come from your code.</p>
-          <p class="built-on__tm">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
-        </div>
-        <div class="fade-up" style="transition-delay:80ms">
-          <a class="built-on__badge" href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
-            <img src="../esri-partner-startup.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
-            <span>Member of the Esri Partner Network Startup Program.</span>
-          </a>
-          <div class="built-on__ready">
-            <h3>Already on ArcGIS? You’re ready.</h3>
-            <ul>
-              <li><strong>Nothing to install or convert.</strong> We connect Genie to the ArcGIS map services you already publish.</li>
-              <li><strong>Your GIS team keeps its workflow.</strong> They update ArcGIS the way they do today, and Genie reads the current version at every review.</li>
-              <li><strong>Esri behind it, a startup beside you.</strong> Built with Esri’s tools and support, with direct access to the team that builds Genie.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ CTA ══════════════════════════════════════════════════════ -->
-    <section class="cta" id="demo">
-      <div class="container">
-        <div class="cta__inner fade-up">
-          <p class="eyebrow">Request a demo</p>
-          <h2>See it on your city's data.</h2>
-          <p>We'll walk through a live review using your zoning code and real permit applications from your queue — so you can see exactly what your staff gets back. No pitch deck. Just the product.</p>
-
-          <form class="cta__form" id="zg-form" novalidate>
-            <input type="email" required placeholder="Your contact email" aria-label="Contact email" autocomplete="email">
-            <button type="submit" class="btn btn--primary">Request Demo →</button>
-          </form>
-          <p class="cta__note">We'll never share your information.</p>
-          <p class="cta__success" id="zg-success">✓ Thanks, we'll be in touch.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ═══ FOOTER ═══════════════════════════════════════════════════ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <a class="footer__brand" href="../index.html" aria-label="ASAP home">
-          <img src="../asap-logo-official-transparent.webp" alt="ASAP" width="256" height="256" decoding="async">
-        </a>
-        <ul class="footer__links">
-          <li><a href="zone-genie.html">Zone Genie</a></li>
-          <li><a href="site-genie.html">Site Genie</a></li>
-          <li><a href="fence-genie.html">Fence Genie</a></li>
-          <li><a href="../index.html">Platform</a></li>
-          <li><a href="../security/">Security</a></li>
-          <li><a href="../privacy/">Privacy</a></li>
-        </ul>
-      </div>
-      <div class="footer__bottom">
-        <div class="footer__meta">
-          <p class="footer__copy">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</p>
-          <p class="footer__tag">Applied Spatial Analytics Platform</p>
-        </div>
-        <div class="footer__partner">
-          <span class="footer__partner-label">Partner</span>
-          <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
-            <img src="../esri-partner-startup.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
-          </a>
-        </div>
-      </div>
+      <p style="margin: 0; font-size: 0.75rem; color: var(--muted)">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
     </div>
   </footer>
 
-  <script>
-    // Fade-up on scroll
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
-    } else {
-      document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
-    }
-    // Form submit (mock)
-    const form = document.getElementById('zg-form');
-    const status = document.getElementById('zg-success');
-    const btn = form.querySelector('[type="submit"]');
-    const ENDPOINT = 'https://us-central1-zone-genie.cloudfunctions.net/contactEmail';
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const email = form.querySelector('[type="email"]').value.trim();
-      const label = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      try {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            firstName: 'Zone Genie Demo',
-            lastName: '',
-            email: email,
-            message: 'Demo request from the Zone Genie product page.'
-          })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        form.style.display = 'none';
-        status.style.color = '';
-        status.classList.add('show');
-        status.textContent = "✓ Thanks, we'll be in touch.";
-      } catch (err) {
-        btn.disabled = false;
-        btn.textContent = label;
-        status.style.color = '#c0392b';
-        status.classList.add('show');
-        status.textContent = "Something went wrong. Please try again in a few minutes.";
-      }
+</div>
+<script>
+
+function postContact(payload) {
+  return fetch("https://us-central1-zone-genie.cloudfunctions.net/contactEmail", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    .then(function (r) { if (r.status === 429) throw new Error("busy"); if (!r.ok) throw new Error("http"); });
+}
+function errText(e) { return e && e.message === "busy" ? "Too many requests. Please try again in a few minutes." : "Something went wrong. Please try again in a few minutes."; }
+
+(function () {
+  var form = document.getElementById("pg-form"), status = document.getElementById("pg-status");
+  var btn = form.querySelector('[type="submit"]');
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var v = function (n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; };
+    var label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…"; status.className = "form-status"; status.textContent = "";
+    postContact({ firstName: 'Zone Genie Demo', lastName: '', email: v('email'), message: 'Demo request from the Zone Genie product page.' }).then(function () {
+      form.outerHTML = '<p class="form-done" role="status">✓ Thanks. We\'ll be in touch.</p>';
+    }).catch(function (err) {
+      status.className = "form-status error"; status.textContent = errText(err);
+      btn.disabled = false; btn.textContent = label;
     });
-  </script>
+  });
+})();
+
+</script>
 </body>
 </html>

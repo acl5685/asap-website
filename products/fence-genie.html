@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBQ2R1QBDS"></script>
 <script>
@@ -63,657 +64,267 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="_landing.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <style>
-  /* Fence Genie theme — DESIGN.md §3C — dual-color orange + teal */
-  :root {
-    --p-primary:   #d4831c;
-    --p-dark:      #1a5a6b;
-    --p-mid:       #2a8a9a;
-    --p-accent:    #3bb8c8;
-    --p-bg:        #fdf6ef;
-    --p-text:      #2a1e14;
-  }
+:root {
+  --p: #d4831c;
+  --p-large: #b3680f;
+  --p-ink: #8a4f08;
+  --dark: #1a5a6b;
+  --bg: #fdf6ef;
+  --card: #ffffff;
+  --text: #2a1e14;
+  --muted: #5e5348;
+  --line: #ecdfd0;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+body { margin: 0; background: #ffffff; }
+a { color: #1a5a6b; }
+a:hover { color: #8a4f08; }
+:focus-visible { outline: 2px solid #1a5a6b; outline-offset: 2px; }
+.btn { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.btn:active { transform: scale(0.97); }
+.btn-solid { background: #1a5a6b; color: #ffffff; }
+.btn-line { background: #ffffff; color: #1a5a6b; border-color: #ecdfd0; }
+.btn-white { background: #ffffff; color: #1a5a6b; }
+.navlink { color: #5e5348; }
+.footlink { color: #5e5348; }
+.shot { border-color: #ecdfd0; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-solid:hover { background: #216e82; color: #ffffff; }
+  .btn-line:hover { border-color: #d4831c; color: #8a4f08; }
+  .btn-white:hover { background: #fdf6ef; color: #1a5a6b; }
+  .navlink:hover, .footlink:hover { color: #1a5a6b; }
+  .shot:hover { border-color: #d4831c; }
+}
+.field::placeholder { color: rgba(255, 255, 255, 0.78); }
+.field:focus { border-color: #ffffff; outline: none; }
+@media (max-width: 860px) { .nav-links { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 
-  /* Hero tagline strip */
-  .hero__pace {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 500;
-    color: var(--p-primary);
-    font-size: 1rem;
-    margin-bottom: 10px;
-    letter-spacing: 0.02em;
-  }
+@media (max-width: 860px) { .nav-links { display: none !important; } }
+@media (max-width: 560px) { nav[aria-label="Primary"] > div > span { display: none !important; } nav[aria-label="Primary"] .btn { padding: 10px 16px !important; font-size: 0.85rem !important; } }
+.form-status { margin: 0; font-size: 0.9rem; color: #ffffff; }
+.form-status:empty { display: none; }
+.form-status.error { color: #ffe0d9; font-weight: 600; }
+.form-done { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: #ffffff; }
 
-  /* Promise card — dark-teal lead block */
-  .promise {
-    position: relative;
-    background: var(--p-dark);
-    color: #fff;
-    border-radius: 16px;
-    padding: clamp(32px, 4vw, 48px);
-    margin-top: 56px;
-    overflow: hidden;
-  }
-  .promise::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 4px; height: 100%;
-    background: linear-gradient(180deg, var(--p-primary), var(--p-accent));
-  }
-  .promise::after {
-    content: '';
-    position: absolute;
-    top: -40%; right: -8%;
-    width: 320px; height: 320px;
-    background: radial-gradient(circle, color-mix(in srgb, var(--p-accent) 22%, transparent) 0%, transparent 68%);
-    pointer-events: none;
-  }
-  .promise h2 {
-    position: relative;
-    color: #fff;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 12px;
-  }
-  .promise p {
-    position: relative;
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.84);
-    line-height: 1.65;
-    max-width: 68ch;
-  }
-
-  /* Problem / Solution two-column */
-  .compare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-  }
-  @media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
-  .compare__col {
-    border-radius: 12px;
-    padding: 28px 30px;
-  }
-  .compare__col h3 {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-body);
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .compare__col ul { list-style: none; padding: 0; }
-  .compare__col li {
-    font-size: 0.92rem;
-    color: var(--p-text);
-    line-height: 1.55;
-    padding: 7px 0;
-    padding-left: 24px;
-    position: relative;
-  }
-
-  /* Problem column — muted, recessed */
-  .compare__col--problem {
-    background: #f6f2ee;
-    border: 1px solid #ece3d8;
-  }
-  .compare__col--problem h3 { color: var(--p-muted); }
-  .compare__col--problem li { color: var(--p-text-dim); }
-  .compare__col--problem li::before {
-    content: '';
-    position: absolute;
-    left: 2px; top: 14px;
-    width: 12px; height: 2px;
-    border-radius: 2px;
-    background: #c4b6a6;
-  }
-
-  /* Solution column — brand-forward, affirmative */
-  .compare__col--solution {
-    background: color-mix(in srgb, var(--p-accent) 7%, white);
-    border: 1px solid color-mix(in srgb, var(--p-mid) 24%, transparent);
-  }
-  .compare__col--solution h3 { color: var(--p-mid); }
-  .compare__col--solution li::before {
-    content: '✓';
-    position: absolute;
-    left: 0; top: 6px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--p-mid);
-  }
-
-  /* Feature pills (6 in 2 cols) */
-  .features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  @media (max-width: 760px) { .features { grid-template-columns: 1fr; } }
-  .feature-pill {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 18px 22px;
-    background: #fff;
-    border: 1px solid var(--p-border);
-    border-radius: 10px;
-    font-size: 0.92rem;
-    color: var(--p-text);
-    line-height: 1.5;
-    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .feature-pill:hover {
-      transform: translateY(-3px);
-      border-color: color-mix(in srgb, var(--p-primary) 38%, var(--p-border));
-      box-shadow: var(--shadow-md);
-    }
-  }
-  .feature-pill__dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--p-primary);
-    margin-top: 6px;
-    flex-shrink: 0;
-  }
-
-  /* Three audiences */
-  .audiences {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  @media (max-width: 880px) { .audiences { grid-template-columns: 1fr; } }
-  .audience {
-    padding: 28px 30px;
-    background: #fff;
-    border: 1px solid var(--p-border);
-    border-top: 3px solid var(--p-primary);
-    border-radius: 10px;
-    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .audience:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
-  }
-  .audience h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.1rem;
-    letter-spacing: -0.01em;
-    color: var(--p-dark);
-    margin-bottom: 8px;
-  }
-  .audience p {
-    font-size: 0.9rem;
-    color: var(--p-text-dim);
-    line-height: 1.6;
-  }
-
-  /* Logo sizing — match main platform pages */
-  .nav__logo img { height: 72px; }
-  .footer__brand img { height: 28px; }
-
-  /* CTA — direct email alternative */
-  .cta__alt {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    max-width: 560px;
-    margin: 30px 0 20px;
-  }
-  .cta__alt-rule {
-    flex: 1;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.18);
-  }
-  .cta__alt-label {
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
-    white-space: nowrap;
-  }
-  .btn--email {
-    padding: 14px 26px;
-    font-size: 0.95rem;
-    background: rgba(255, 255, 255, 0.10);
-    color: #fff;
-    border: 1.5px solid rgba(255, 255, 255, 0.30);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .btn--email:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.55);
-      transform: translateY(-1px);
-    }
-  }
-
-  /* Quote modal */
-  .modal {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .modal.open { display: flex; }
-  .modal__backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(18, 30, 36, 0.55);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    animation: modal-fade 220ms var(--ease-out);
-  }
-  .modal__dialog {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    background: #fff;
-    border-radius: 18px;
-    padding: clamp(28px, 4vw, 40px);
-    box-shadow: 0 24px 70px rgba(15, 43, 74, 0.32);
-    animation: modal-rise 260ms var(--ease-out);
-    max-height: calc(100vh - 48px);
-    overflow-y: auto;
-  }
-  @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes modal-rise { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .modal__backdrop, .modal__dialog { animation: none; }
-  }
-  .modal__close {
-    position: absolute;
-    top: 16px; right: 18px;
-    width: 32px; height: 32px;
-    display: flex; align-items: center; justify-content: center;
-    background: transparent;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.5rem;
-    line-height: 1;
-    color: var(--p-muted);
-    cursor: pointer;
-    transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
-  }
-  .modal__close:hover { background: #f1ece6; color: var(--p-text); }
-  .modal__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: var(--p-dark);
-    margin-bottom: 8px;
-  }
-  .modal__sub {
-    font-size: 0.94rem;
-    color: var(--p-text-dim);
-    line-height: 1.55;
-    margin-bottom: 24px;
-  }
-  .modal__form { display: flex; flex-direction: column; gap: 16px; }
-  .modal__field { display: flex; flex-direction: column; gap: 7px; }
-  .modal__label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--p-text);
-  }
-  .modal__label em { font-style: normal; font-weight: 400; color: var(--p-muted); }
-  .modal__field input,
-  .modal__field textarea {
-    width: 100%;
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    color: var(--p-text);
-    background: #fbf8f4;
-    border: 1.5px solid var(--p-border);
-    border-radius: 10px;
-    padding: 12px 16px;
-    outline: none;
-    transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out);
-  }
-  .modal__field textarea { resize: vertical; min-height: 76px; }
-  .modal__field input::placeholder,
-  .modal__field textarea::placeholder { color: var(--p-muted); }
-  .modal__field input:focus,
-  .modal__field textarea:focus {
-    border-color: var(--p-primary);
-    background: #fff;
-  }
-  .modal__submit { width: 100%; margin-top: 4px; padding: 15px 26px; }
-  .modal__note { font-size: 0.78rem; color: var(--p-muted); margin-top: 14px; text-align: center; }
-  .modal__success {
-    display: none;
-    font-size: 0.96rem;
-    color: var(--p-mid);
-    font-weight: 600;
-    line-height: 1.5;
-    text-align: center;
-    padding: 12px 0;
-  }
-  .modal__success.show { display: block; }
-
-  .cta__actions { display: flex; flex-wrap: wrap; gap: 14px; }
-  .btn--quote { padding: 15px 30px; font-size: 1rem; }
-
-  /* Almost-live status pill */
-  .status-pill--almost {
-    background: color-mix(in srgb, #5ec42a 12%, white);
-    border-color: color-mix(in srgb, #5ec42a 26%, transparent);
-    color: #1a7a4a;
-  }
-  .status-pill--almost .status-pill__dot {
-    background: #5ec42a;
-  }
 </style>
 </head>
 <body>
+<div style="background: var(--card); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased">
 
-  <!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
-  <nav class="nav" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <div class="nav__inner">
-        <a class="nav__logo" href="../index.html" aria-label="ASAP home">
-          <img src="../asap-logo-official-transparent.webp" alt="ASAP" width="256" height="256" decoding="async">
-        </a>
-        <div class="nav__crumb">
-          <span class="nav__crumb-sep"></span>
-          <span class="nav__crumb-product">Fence Genie</span>
-        </div>
-        <ul class="nav__links">
-          <li><a href="#problem">The problem</a></li>
-          <li><a href="#features">Key features</a></li>
-          <li><a href="#audiences">Who it's for</a></li>
-          <li><a href="../index.html#suite">Other products</a></li>
-        </ul>
-        <div class="nav__cta">
-          <a class="btn btn--primary" href="#quote" data-quote-open>Request a Quote</a>
-        </div>
+  <div style="background: var(--card); border-bottom: 1px solid var(--line)">
+    <nav aria-label="Primary" style="max-width: 1160px; margin: 0 auto; padding: 16px clamp(20px, 5vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 18px; min-width: 0">
+        <a href="/" aria-label="ASAP home" style="display: flex; align-items: center; text-decoration: none"><img src="/img/asap-logo-navy.webp" alt="ASAP, Applied Spatial Analytics Platform" style="height: 40px; width: auto; display: block"></a>
+        <span aria-hidden="true" style="width: 1px; height: 28px; background: var(--line); display: block"></span>
+        <span style="display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--dark); white-space: nowrap"><img src="/fence-genie-lamp.webp" alt="" aria-hidden="true" style="height: 30px; width: auto; display: block">Fence Genie</span>
       </div>
-    </div>
-  </nav>
-
-  <main>
-
-    <!-- ═══ HERO ════════════════════════════════════════════════════ -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero__inner">
-          <p class="hero__pace">The New Pace of Progress</p>
-          <h1>From Fence Plan to Approved Permit — <em>Without the Headache.</em></h1>
-          <p class="hero__sub">Fence Genie guides property owners and contractors through compliant fence plans, creating submission-ready application materials - saving time for everyone in the chain.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#quote" data-quote-open>Request a Quote</a>
-            <a class="btn btn--outline" href="#features">See key features</a>
-          </div>
-
-          <div class="promise">
-            <h2>One tool. Three sides of the same problem, solved.</h2>
-            <p>Property owners get a compliant plan without the legal jargon. Fence companies stop burning billable hours on paperwork. City permit offices stop chasing missing fields. Everyone moves faster.</p>
-          </div>
-        </div>
+      <div class="nav-links" style="display: flex; align-items: center; gap: 32px">
+        <a class="navlink" href="#how" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">How It Works</a>
+        <a class="navlink" href="#why" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">Why It Matters</a>
+        <a class="navlink" href="#audiences" style="font-size: 0.9rem; font-weight: 500; text-decoration: none">Who It's For</a>
       </div>
-    </section>
-
-    <!-- ═══ PROBLEM / WITH FENCE GENIE ═════════════════════════════ -->
-    <section class="section" id="problem">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Why it matters</p>
-          <h2>Fence permits are a small process with a big tax on everyone's time.</h2>
-          <p>Rules vary by zone, lot type, and material. Applications get rejected for fixable reasons. Projects get delayed and frustrations grow. </p>
-        </div>
-
-        <div class="compare">
-          <div class="compare__col compare__col--problem fade-up">
-            <h3>The problem</h3>
-            <ul>
-              <li>Fence permit rules are confusing for homeowners</li>
-              <li>Rules vary by zone, lot type, and material</li>
-              <li>Property owners do not have access to tools to draw accurate site plans</li>
-              <li>Incorrect applications lead to rejections and delays</li>
-              <li>Spending time on avoidable back-and-forth</li>
-              <li>Contractors waste billable hours on paperwork</li>
-            </ul>
-          </div>
-          <div class="compare__col compare__col--solution fade-up" style="transition-delay:80ms">
-            <h3>With Fence Genie</h3>
-            <ul>
-              <li>Step-by-step guided fence plan creation</li>
-              <li>Automatic compliance check before submission</li>
-              <li>Submission-ready permit package generated instantly</li>
-              <li>City-side review automated and accelerated</li>
-              <li>Fewer rejections, faster approvals</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ KEY FEATURES ═══════════════════════════════════════════ -->
-    <section class="section section--alt" id="features">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Key features</p>
-          <h2>The whole permit lifecycle, simplified end-to-end.</h2>
-        </div>
-
-        <div class="features">
-          <div class="feature-pill fade-up"><span class="feature-pill__dot"></span><span>Guided fence plan creation — walks users step by step</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:40ms"><span class="feature-pill__dot"></span><span>Automated zoning compliance: height, setbacks, materials</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:80ms"><span class="feature-pill__dot"></span><span>Instant permit readiness scoring before submission</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:120ms"><span class="feature-pill__dot"></span><span>Submission-ready permit package generated automatically</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:160ms"><span class="feature-pill__dot"></span><span>Applications cleared for faster municipal reviews</span></div>
-          <div class="feature-pill fade-up" style="transition-delay:200ms"><span class="feature-pill__dot"></span><span>Works for residential, commercial, and municipal projects</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ THREE AUDIENCES ════════════════════════════════════════ -->
-    <section class="section" id="audiences">
-      <div class="container">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Three audiences, one tool</p>
-          <h2>Built for everyone in the fence permit chain.</h2>
-          <p>Fence Genie isn't a homeowner tool with contractor crumbs bolted on. Each of the three sides has a workflow designed for it — and the data flows between them so nobody re-types anything.</p>
-        </div>
-
-        <div class="audiences">
-          <div class="audience fade-up">
-            <h3>Property Owners</h3>
-            <p>Homeowners who want to install a fence without navigating confusing permit requirements.</p>
-          </div>
-          <div class="audience fade-up" style="transition-delay:80ms">
-            <h3>Fence Companies</h3>
-            <p>Contractors who want to streamline permitting for every job and reduce costly rework.</p>
-          </div>
-          <div class="audience fade-up" style="transition-delay:160ms">
-            <h3>Municipalities</h3>
-            <p>City permit offices that want fewer incomplete applications and faster review cycles.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ BUILT ON ARCGIS ═════════════════════════════════════════ -->
-    <section class="section section--alt" id="arcgis" aria-labelledby="arcgis-title">
-      <div class="container built-on">
-        <div class="section__head fade-up">
-          <p class="eyebrow">Built on Esri</p>
-          <h2 id="arcgis-title">Every fence plan starts on an ArcGIS<sup>®</sup> map.</h2>
-          <p>Fence Genie finds the property with ArcGIS geocoding, outlines the lot from county parcel data and draws the plan over Esri basemaps, so the setbacks are measured from the real lot lines.</p>
-          <p class="built-on__tm">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
-        </div>
-        <div class="fade-up" style="transition-delay:80ms">
-          <a class="built-on__badge" href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
-            <img src="../esri-partner-startup.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
-            <span>Member of the Esri Partner Network Startup Program.</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ CTA ═════════════════════════════════════════════════════ -->
-    <section class="cta" id="quote">
-      <div class="container">
-        <div class="cta__inner fade-up">
-          <p class="eyebrow">Request a quote</p>
-          <h2>Get a quote for your fence project.</h2>
-          <p>Tell us the property address and your email. We'll send a quote and walk you through the compliant-permit process from there — no headaches.</p>
-
-          <div class="cta__actions">
-            <a class="btn btn--primary btn--quote" href="#quote" data-quote-open>Request a Quote →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ═══ QUOTE MODAL ══════════════════════════════════════════════ -->
-  <div class="modal" id="quote-modal" aria-hidden="true">
-    <div class="modal__backdrop" data-quote-close></div>
-    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="quote-title">
-      <button class="modal__close" type="button" data-quote-close aria-label="Close">&times;</button>
-      <p class="eyebrow">Request a quote</p>
-      <h2 class="modal__title" id="quote-title">Tell us about your fence project.</h2>
-      <p class="modal__sub">Share the property address and your email — we'll get back to you with a quote and next steps.</p>
-
-      <form class="modal__form" id="fg-form" novalidate>
-        <label class="modal__field">
-          <span class="modal__label">Contact email</span>
-          <input type="email" name="email" required placeholder="you@email.com" autocomplete="email">
-        </label>
-        <label class="modal__field">
-          <span class="modal__label">Property address</span>
-          <input type="text" name="address" required placeholder="123 Main St, City, State ZIP" autocomplete="street-address">
-        </label>
-        <label class="modal__field">
-          <span class="modal__label">Project details <em>(optional)</em></span>
-          <textarea name="details" rows="3" placeholder="Fence type, approximate length, timeline…"></textarea>
-        </label>
-        <button type="submit" class="btn btn--primary modal__submit">Request a Quote →</button>
-      </form>
-      <p class="modal__note">We'll only use your details to prepare your quote. No newsletter, no spam.</p>
-      <p class="modal__success" id="fg-success">✓ Thanks — your quote request is in. We'll be in touch shortly.</p>
-    </div>
+      <a class="btn btn-solid" href="https://fence-site-plan.web.app/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 10px 22px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Open Fence Genie</a>
+    </nav>
   </div>
 
-  <!-- ═══ FOOTER ═══════════════════════════════════════════════════ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <a class="footer__brand" href="../index.html" aria-label="ASAP home">
-          <img src="../asap-logo-official-transparent.webp" alt="ASAP" width="256" height="256" decoding="async">
-        </a>
-        <ul class="footer__links">
-          <li><a href="zone-genie.html">Zone Genie</a></li>
-          <li><a href="site-genie.html">Site Genie</a></li>
-          <li><a href="fence-genie.html">Fence Genie</a></li>
-          <li><a href="../index.html">Platform</a></li>
-          <li><a href="../security/">Security</a></li>
-          <li><a href="../privacy/">Privacy</a></li>
-        </ul>
+  <header style="background: var(--bg); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 48px) clamp(64px, 8vw, 110px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 900px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">For homeowners, businesses and fence companies</span>
+        <h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 5.8vw, 5rem); line-height: 1.04; letter-spacing: -0.035em; color: var(--dark)">Find out how tall your fence can be, <span style="color: var(--p-large)">before you buy it.</span></h1>
+        <p style="margin: 0; max-width: 58ch; font-size: 1.125rem; color: var(--muted)">Enter your address. Fence Genie pulls your real lot lines, colours the yard by what the zoning code allows and gives you a site plan you can hand to the permit counter.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 4px">
+          <a class="btn btn-solid" href="https://fence-site-plan.web.app/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Open Fence Genie</a>
+          <a class="btn btn-line" href="#quote" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; border-width: 1px; border-style: solid; border-radius: 50px; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap">Request a Quote</a>
+        </div>
       </div>
-      <div class="footer__bottom">
-        <p class="footer__copy">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</p>
-        <p class="footer__tag">asapgenie.com</p>
+      <a class="shot" href="https://fence-site-plan.web.app/" aria-label="Open the Fence Genie app" style="display: block; border-width: 1px; border-style: solid; border-radius: 16px; overflow: hidden; background: #ffffff; box-shadow: 0 30px 80px rgba(15, 43, 74, 0.16); text-decoration: none">
+        <span aria-hidden="true" style="display: flex; align-items: center; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--line); background: #ffffff">
+          <span style="display: flex; gap: 6px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #e3d6c6; display: block"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #e3d6c6; display: block"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #e3d6c6; display: block"></span></span>
+          <span style="font-size: 0.75rem; color: var(--muted)">fence-site-plan.web.app</span>
+        </span>
+        <img src="/img/fence-app-landing.webp" alt="The Fence Genie app: a five-step builder that starts with a street address" style="display: block; width: 100%; height: auto">
+      </a>
+    </div>
+  </header>
+
+  <section id="how" style="background: var(--card); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 64px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">How it works</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">From "I want a fence" to permit-ready in one sitting.</h2>
       </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px 72px; align-items: center">
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+          <img src="/img/fence-siteplan.webp" alt="An aerial view with the lot outlined in orange: the front yard is labelled ornamental up to 4 feet, the sides and rear up to 6 feet" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line)">
+          <figcaption style="font-size: 0.8125rem; color: var(--muted)">Your lot, with each yard labelled by the fence the code allows there.</figcaption>
+        </figure>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+          <li style="display: flex; gap: 20px; padding: 24px 0; border-top: 2px solid var(--dark)">
+            <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--p-ink); font-variant-numeric: tabular-nums; padding-top: 4px">01</span>
+            <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; color: var(--dark)">Find your lot</h3><p style="margin: 0; color: var(--muted)">Type your address or click your lot on the map. Fence Genie loads the real lot lines and the rules for your zone.</p></div>
+          </li>
+          <li style="display: flex; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line)">
+            <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--p-ink); font-variant-numeric: tabular-nums; padding-top: 4px">02</span>
+            <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; color: var(--dark)">Draw your fence</h3><p style="margin: 0; color: var(--muted)">Answer a few questions about material, style and height, then draw the fence where you want it. Compliance is checked as you go.</p></div>
+          </li>
+          <li style="display: flex; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+            <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--p-ink); font-variant-numeric: tabular-nums; padding-top: 4px">03</span>
+            <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; color: var(--dark)">Export the plan</h3><p style="margin: 0; color: var(--muted)">Download a site plan with your proposed fence drawn in, ready to hand to the permit counter.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px 72px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.18; letter-spacing: -0.02em; color: var(--dark)">The rules, in plain English.</h3>
+          <p style="margin: 0; max-width: 50ch; color: var(--muted)">No planning knowledge needed. Fence Genie turns the zoning code for your lot into a short list you can act on: where the fence can go, how tall it can be and what it can be made of.</p>
+        </div>
+        <img src="/img/fence-plain-english.webp" alt="Fence Genie's plain-English summary: build up to the property line, side and rear yards up to 6 feet, front yard ornamental only up to 4 feet, keep sight lines clear" style="display: block; width: 100%; max-width: 440px; height: auto; border-radius: 16px; box-shadow: 0 16px 48px rgba(15, 43, 74, 0.12); justify-self: center">
+      </div>
+    </div>
+  </section>
+
+  <section id="why" style="background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">Why it matters</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Fence permits are a small process with a big tax on everyone's time.</h2>
+        <p style="margin: 0; max-width: 60ch; color: var(--muted)">Rules vary by zone, lot type and material. Applications get rejected for fixable reasons. Projects get delayed and frustrations grow.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 36px); background: var(--card); border: 1px solid var(--line); border-radius: 16px">
+          <h3 style="margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted)">The problem</h3>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--text)">
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>Fence permit rules are confusing for homeowners</span></li>
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>Property owners lack tools to draw accurate site plans</span></li>
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>Incorrect applications lead to rejections and delays</span></li>
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>City staff spend time on avoidable back-and-forth</span></li>
+            <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 14px; height: 1px; margin-top: 13px; background: var(--muted); display: block"></span><span>Contractors waste billable hours on paperwork</span></li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 36px); background: var(--dark); border-radius: 16px">
+          <h3 style="margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #ffd9a8">With Fence Genie</h3>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #ffffff">
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc57a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Step-by-step guided fence plan creation</span></li>
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc57a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Automatic compliance check before submission</span></li>
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc57a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Submission-ready permit package generated instantly</span></li>
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc57a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>City-side review automated and accelerated</span></li>
+            <li style="display: flex; gap: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc57a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Fewer rejections, faster approvals</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="audiences" style="background: var(--card); padding: clamp(72px, 9vw, 128px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">Three audiences, one tool</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Built for everyone in the fence permit chain.</h2>
+        <p style="margin: 0; max-width: 60ch; color: var(--muted)">Each side has a workflow designed for it, and the data flows between them so nobody re-types anything.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px 48px">
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Property owners</h3>
+          <p style="margin: 0; color: var(--muted)">Homeowners who want to install a fence without navigating confusing permit requirements.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Fence companies</h3>
+          <p style="margin: 0; color: var(--muted)">Contractors who want to streamline permitting for every job and reduce costly rework.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--dark)">
+          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--dark)">Municipalities</h3>
+          <p style="margin: 0; color: var(--muted)">City permit offices that want fewer incomplete applications and faster review cycles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="arcgis" style="background: var(--bg); border-top: 1px solid var(--line); padding: clamp(64px, 8vw, 104px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 72px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+        <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink)">Built on Esri</span>
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--dark)">Every fence plan starts on an ArcGIS<sup style="font-size: 0.45em; vertical-align: super">®</sup> map.</h2>
+        <p style="margin: 0; max-width: 56ch; color: var(--muted)">Fence Genie finds the property with ArcGIS geocoding, outlines the lot from county parcel data and draws the plan over Esri basemaps, so the setbacks are measured from the real lot lines.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; padding: clamp(24px, 3vw, 36px); background: var(--card); border: 1px solid var(--line); border-radius: 16px">
+        <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: block; width: 100%; max-width: 300px"><img src="/esri-partner-startup.png" alt="Esri Partner Network Startup" style="width: 100%; height: auto; display: block"></a>
+        <span style="font-size: 0.875rem; color: var(--muted)">Member of the Esri Partner Network Startup Program.</span>
+      </div>
+    </div>
+  </section>
+
+<section id="quote" style="background: linear-gradient(135deg, #14495a 0%, #1a5a6b 50%, #8a4f08 100%); padding: clamp(72px, 9vw, 120px) 0">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+      <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #ffffff">Request a quote</span>
+      <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.025em; color: #ffffff">Get a quote for your fence project.</h2>
+      <p style="margin: 0; max-width: 56ch; font-size: 1.0625rem; color: rgba(255, 255, 255, 0.92)">Tell us the property address and your email. We'll send a quote and walk you through the compliant-permit process from there.</p>
+      <form id="pg-form" aria-label="Request a quote" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding-top: 8px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="fg-address" style="font-size: 0.8125rem; font-weight: 500; color: #ffffff">Property address</label>
+          <input class="field" id="fg-address" required name="address" type="text" autocomplete="street-address" placeholder="Street address" style="box-sizing: border-box; width: min(300px, 78vw); min-height: 50px; padding: 12px 18px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.12); color: #ffffff; font-family: var(--font-body); font-size: 0.95rem">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="fg-email" style="font-size: 0.8125rem; font-weight: 500; color: #ffffff">Email</label>
+          <input class="field" id="fg-email" required name="email" type="email" autocomplete="email" placeholder="you@example.com" style="box-sizing: border-box; width: min(260px, 78vw); min-height: 50px; padding: 12px 18px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.12); color: #ffffff; font-family: var(--font-body); font-size: 0.95rem">
+        </div>
+        <button class="btn btn-white" type="submit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 14px 28px; border: none; border-radius: 50px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1; cursor: pointer">Request a Quote</button>
+      </form>
+      <p class="form-status" id="pg-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer style="background: var(--card); padding: 48px 0 36px">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+        <a href="/" aria-label="ASAP home" style="display: flex; text-decoration: none"><img src="/img/asap-logo-navy.webp" alt="ASAP, Applied Spatial Analytics Platform" style="height: 44px; width: auto; display: block"></a>
+        <nav aria-label="Products" style="display: flex; flex-wrap: wrap; gap: 8px 28px">
+          <a class="footlink" href="/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Platform</a>
+          <a class="footlink" href="/products/zone-genie.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Zone Genie</a>
+          <a class="footlink" href="/products/site-genie.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Site Genie</a>
+          <a class="footlink" href="/security/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Security</a>
+          <a class="footlink" href="/privacy/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; text-decoration: none">Privacy</a>
+        </nav>
+      </div>
+      <p style="margin: 0; max-width: 80ch; font-size: 0.8125rem; color: var(--muted)">Draft estimate only, not an official permit or zoning approval. Always confirm with your municipality's zoning office before building.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 20px; border-top: 1px solid var(--line)">
+        <span style="font-size: 0.8125rem; color: var(--muted)">© 2026 Applied Spatial Analytics Platform LLC. All rights reserved.</span>
+        <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)" style="display: block; width: 190px"><img src="/esri-partner-startup.png" alt="Esri Partner Network Startup" style="width: 100%; height: auto; display: block"></a>
+      </div>
+      <p style="margin: 0; font-size: 0.75rem; color: var(--muted)">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
     </div>
   </footer>
 
-  <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
-    } else {
-      document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
-    }
-    const form = document.getElementById('fg-form');
-    const status = document.getElementById('fg-success');
-    const btn = form.querySelector('[type="submit"]');
+</div>
+<script>
 
-    /* ── Quote modal open/close ───────────────────────────────── */
-    const modal = document.getElementById('quote-modal');
-    let lastFocus = null;
-    function openModal() {
-      lastFocus = document.activeElement;
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      const firstInput = modal.querySelector('input:not([type=hidden])');
-      if (firstInput) setTimeout(() => firstInput.focus(), 60);
-    }
-    function closeModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    }
-    document.querySelectorAll('[data-quote-open]').forEach(el => {
-      el.addEventListener('click', e => { e.preventDefault(); openModal(); });
-    });
-    document.querySelectorAll('[data-quote-close]').forEach(el => {
-      el.addEventListener('click', closeModal);
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-    });
+function postContact(payload) {
+  return fetch("https://us-central1-zone-genie.cloudfunctions.net/contactEmail", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    .then(function (r) { if (r.status === 429) throw new Error("busy"); if (!r.ok) throw new Error("http"); });
+}
+function errText(e) { return e && e.message === "busy" ? "Too many requests. Please try again in a few minutes." : "Something went wrong. Please try again in a few minutes."; }
 
-    const ENDPOINT = 'https://us-central1-zone-genie.cloudfunctions.net/contactEmail';
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const email = form.querySelector('[name="email"]').value.trim();
-      const address = form.querySelector('[name="address"]').value.trim();
-      const details = form.querySelector('[name="details"]').value.trim();
-      const label = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      try {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            firstName: 'Fence Genie Quote',
-            lastName: '',
-            email: email,
-            message: 'Property address: ' + address + '\n\nProject details:\n' + (details || '(none provided)')
-          })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        form.style.display = 'none';
-        status.style.color = '';
-        status.classList.add('show');
-        status.textContent = "✓ Thanks — your quote request is in. We'll be in touch shortly.";
-      } catch (err) {
-        btn.disabled = false;
-        btn.textContent = label;
-        status.style.color = '#c0392b';
-        status.classList.add('show');
-        status.textContent = "Something went wrong. Please try again in a few minutes.";
-      }
+(function () {
+  var form = document.getElementById("pg-form"), status = document.getElementById("pg-status");
+  var btn = form.querySelector('[type="submit"]');
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var v = function (n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; };
+    var label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…"; status.className = "form-status"; status.textContent = "";
+    postContact({ firstName: 'Fence Genie Quote', lastName: '', email: v('email'), message: 'Quote request from the Fence Genie product page.\nProperty address: ' + (v('address') || '—') }).then(function () {
+      form.outerHTML = '<p class="form-done" role="status">✓ Thanks. We\'ll be in touch.</p>';
+    }).catch(function (err) {
+      status.className = "form-status error"; status.textContent = errText(err);
+      btn.disabled = false; btn.textContent = label;
     });
-  </script>
+  });
+})();
+
+</script>
 </body>
 </html>
