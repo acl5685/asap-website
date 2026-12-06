@@ -247,7 +247,7 @@
             var where = (j.name || place.name) + ", " + place.state;
             if (!x.ok) show("miss", "Try again", x.status === 429 ? "That's a lot of searches." : "We couldn't check that.", j.error || "Please try again in a minute.");
             else if (j.inLibrary) show("yes", "In the library", "Yes. " + where + " is in Genie's library.", "Genie can already read its zoning code section by section and cite it. Want to see it work on a real permit there?", "Talk to us");
-            else if (j.known) show("no", "Not yet", where + " isn't in the library yet.", "We've noted your search. If you're interested in having it added, ask us and we can start that conversation.", "Ask us to add it");
+            else if (j.known) show("no", "Not yet", where + " isn't in the library yet.", "Want it added? Ask us and we can start that conversation.", "Ask us to add it");
             else show("miss", "Not found", "We couldn't find " + where + ".", "Try the name as the Census lists it, with its state, like \"Parma, OH\" or \"Lake County, IL\".");
           })
           .catch(function () { show("miss", "Try again", "The lookup isn't responding.", "Please try again in a minute."); })
