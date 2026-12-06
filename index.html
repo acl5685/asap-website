@@ -12,18 +12,18 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASAP | Zone Genie — Zoning Review in 70 Seconds</title>
-  <meta name="description" content="Zone Genie by ASAP automates zoning and permit review for municipal planning departments. AI-powered compliance checks in minutes, not weeks.">
+  <title>ASAP | AI Zoning and Permit Review, Built on ArcGIS</title>
+  <meta name="description" content="Zone Genie, Site Genie and Fence Genie read the parcel, the zoning code and the city's ArcGIS map layers, then answer zoning questions in seconds, cited to the code.">
   <link rel="canonical" href="https://asapgenie.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://asapgenie.com/">
-  <meta property="og:title" content="ASAP | Zone Genie — Zoning Review in 70 Seconds">
-  <meta property="og:description" content="Zone Genie automates zoning and permit review so municipalities can process applications in minutes, not weeks.">
+  <meta property="og:title" content="ASAP | AI Zoning and Permit Review, Built on ArcGIS">
+  <meta property="og:description" content="Zone Genie, Site Genie and Fence Genie read the parcel, the zoning code and the city's ArcGIS map layers, then answer zoning questions in seconds, cited to the code.">
   <meta property="og:image" content="https://asapgenie.com/og-image.png">
   <meta property="og:site_name" content="ASAP — Applied Spatial Analytics Platform">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ASAP | Zone Genie — Zoning Review in 70 Seconds">
-  <meta name="twitter:description" content="AI-powered zoning and permit review for municipalities.">
+  <meta name="twitter:title" content="ASAP | AI Zoning and Permit Review, Built on ArcGIS">
+  <meta name="twitter:description" content="AI zoning and permit review for cities, developers and homeowners, built on Esri ArcGIS.">
   <meta name="twitter:image" content="https://asapgenie.com/og-image.png">
   <script type="application/ld+json">
   {
@@ -41,7 +41,7 @@
           "width": 1024,
           "height": 1024
         },
-        "description": "ASAP builds AI-powered spatial analytics software for zoning review, site selection, and permitting.",
+        "description": "ASAP builds AI software for zoning review, site selection and permitting, built on Esri ArcGIS. Member of the Esri Partner Network Startup Program.",
         "sameAs": [
           "https://www.linkedin.com/company/asapgenie/"
         ],
@@ -1328,23 +1328,37 @@
     }
 
     /* ─── Esri Partner band + footer badge ───────────────────── */
-    .partner-band {
-      padding: 36px 0;
+    .built-on {
+      padding: clamp(64px, 8vw, 104px) 0;
       background: var(--bg-surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
-    .partner-band__inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 16px 28px;
-      text-align: center;
+    .built-on__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px 72px;
+      align-items: start;
     }
-    .partner-band__inner img { height: 48px; width: auto; }
-    .partner-band__rule { width: 1px; height: 32px; background: var(--border-light); }
-    .partner-band__text { font-size: 0.95rem; color: rgba(232,240,244,0.70); }
+    .built-on__intro p { margin-top: 16px; max-width: 48ch; color: rgba(232,240,244,0.70); }
+    .built-on__badge { display: inline-flex; align-items: center; gap: 18px; margin-top: 28px; text-decoration: none; }
+    .built-on__badge img { height: 48px; width: auto; }
+    .built-on__badge span { max-width: 22ch; padding-left: 18px; border-left: 1px solid var(--border-light); font-size: 0.85rem; line-height: 1.45; color: rgba(232,240,244,0.70); }
+    .built-on__list { list-style: none; margin: 0; padding: 0; }
+    .built-on__list li { padding: 20px 0; border-top: 1px solid var(--border); }
+    .built-on__list li:last-child { border-bottom: 1px solid var(--border); }
+    .built-on__list h3 { font-size: 1.05rem; margin: 0 0 6px; }
+    .built-on__list p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: rgba(232,240,244,0.70); }
+    .built-on__intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    .built-on h2 sup { font-size: 0.42em; vertical-align: super; line-height: 0; }
+    .footer__tm { flex-basis: 100%; font-size: 0.75rem; color: rgba(232,240,244,0.50); }
     .footer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
     .footer__partner { display: flex; align-items: center; gap: 14px; }
     .footer__partner-label {
@@ -1356,7 +1370,7 @@
     }
     .footer__partner img { height: 44px; width: auto; }
     @media (max-width: 600px) {
-      .partner-band__rule { display: none; }
+      .built-on__badge span { display: none; }
     }
   </style>
 </head>
@@ -1374,6 +1388,7 @@
           <li><a href="#pillars">How It Works</a></li>
           <li><a href="#validation">Validation</a></li>
           <li><a href="#suite">Products</a></li>
+          <li><a href="#arcgis">ArcGIS</a></li>
         </ul>
 
         <div class="nav__cta">
@@ -1395,6 +1410,7 @@
     <a href="#pillars" class="mobile-menu__link">How It Works</a>
     <a href="#validation" class="mobile-menu__link">Validation</a>
     <a href="#suite" class="mobile-menu__link">Products</a>
+    <a href="#arcgis" class="mobile-menu__link">ArcGIS</a>
     <a class="btn btn--primary" href="#demo">Request Demo</a>
   </div>
 
@@ -1580,15 +1596,33 @@
       </div>
     </section>
 
-    <!-- ═══ ESRI PARTNER BAND ═════════════════════════════════════ -->
-    <section class="partner-band" aria-label="Esri partnership">
+    <!-- ═══ BUILT ON ARCGIS ═══════════════════════════════════════ -->
+    <section class="built-on" id="arcgis" aria-labelledby="arcgis-title">
       <div class="container">
-        <div class="partner-band__inner">
-          <a href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
-            <img src="esri-partner-startup-rev.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
-          </a>
-          <span class="partner-band__rule" aria-hidden="true"></span>
-          <p class="partner-band__text">Member of the Esri Partner Network Startup Program.</p>
+        <div class="built-on__grid">
+          <div class="built-on__intro fade-up">
+            <p class="eyebrow">Built on Esri</p>
+            <h2 id="arcgis-title">The map behind every answer is ArcGIS<sup>®</sup>.</h2>
+            <p>A zoning answer is only as good as the parcel, the district and the overlays it starts from. Each Genie reads that ground truth from ArcGIS, then checks it against the zoning code and cites the section.</p>
+            <a class="built-on__badge" href="https://www.esri.com/partners/applied-spatial-anal-a2TUU000001PM4n2AG" target="_blank" rel="noopener" aria-label="ASAP on the Esri Partner Network (Startup)">
+              <img src="esri-partner-startup-rev.png" alt="Esri Partner Network Startup" width="1119" height="286" loading="lazy" decoding="async">
+              <span>Member of the Esri Partner Network Startup Program.</span>
+            </a>
+          </div>
+          <ul class="built-on__list fade-up" style="transition-delay:80ms;">
+            <li>
+              <h3>Zone Genie</h3>
+              <p>Pulls parcels, zoning districts and overlays from the ArcGIS map services a city already publishes, at the moment of review, so every finding matches the official GIS.</p>
+            </li>
+            <li>
+              <h3>Site Genie</h3>
+              <p>Built with the ArcGIS Maps SDK and ArcGIS Location Services: address search, nearby places and drive-time areas around every site a developer weighs.</p>
+            </li>
+            <li>
+              <h3>Fence Genie</h3>
+              <p>Finds the property with ArcGIS geocoding, outlines the lot from county parcel data and draws the fence plan over Esri basemaps.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1731,8 +1765,9 @@
 
       <div class="footer__bottom">
         <div class="footer__meta">
-          <p class="footer__copy">© 2025 ASAP LLC. All rights reserved.</p>
+          <p class="footer__copy">© 2026 ASAP LLC. All rights reserved.</p>
           <p class="footer__tagline">Applied Spatial Analytics Platform</p>
+          <p class="footer__tm">Esri and ArcGIS are trademarks, service marks or registered marks of Esri in the United States and other countries.</p>
         </div>
         <div class="footer__partner">
           <span class="footer__partner-label">Partner</span>
